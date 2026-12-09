@@ -1,12 +1,16 @@
 'use client';
 
+import { useMemo } from 'react';
 import {
   ArrowRight,
   BookMarked,
   BookOpenCheck,
   CheckCircle2,
   Clock3,
+  Coins,
   Flame,
+  Layers,
+  Sparkles,
   Target,
   TrendingUp,
 } from 'lucide-react';
@@ -14,7 +18,8 @@ import { useApp } from '@/state/AppProvider';
 import { useAllArticles } from '@/lib/use-articles';
 import { CATEGORIES } from '@/lib/data';
 import { hrefFor } from '@/lib/router';
-import { dayLabel, formatMinutes, lastNDays, percent } from '@/lib/utils';
+import { dayLabel, formatMinutes, lastNDays, percent, todayKey } from '@/lib/utils';
+import { getProgress, getReciteStats, streakOf, todayCount } from '@/lib/recite';
 
 export default function StatsPage() {
   const articles = useAllArticles();
@@ -43,7 +48,23 @@ export default function StatsPage() {
     0,
   );
 
-  const hasData = totalMinutes > 0 || totalQuestions > 0 || vocab.length > 0 || completed > 0;
+  const recite = useMemo(() => {
+    const st = getReciteStats();
+    const pr = getProgress();
+    const boxes = Object.values(pr);
+    return {
+      stats: st,
+      mastered: boxes.filter((b) => b.box >= 2).length,
+      seen: boxes.length,
+      today: todayCount(st),
+      streak: streakOf(st),
+      heatDays: lastNDays(30),
+      heat: lastNDays(30).map((d) => st.days[d] || 0),
+    };
+  }, []);
+
+  const hasData =
+    totalMinutes > 0 || totalQuestions > 0 || vocab.length > 0 || completed > 0 || recite.seen > 0;
 
   return (
     <div className="page stats-page">
@@ -106,6 +127,56 @@ export default function StatsPage() {
               <small>{answeredTotal} 道题留下作答记录</small>
             </div>
           </div>
+
+          <section className="chart-card rct-stat-block">
+            <div className="chart-head">
+              <div>
+                <span className="eyebrow">Word arcade</span>
+                <h3>词块背诵</h3>
+              </div>
+              <a className="btn small ghost" href={hrefFor('/recite')}>
+                去背一局 <ArrowRight size={14} />
+              </a>
+            </div>
+            <div className="rct-stat-grid">
+              <div>
+                <Layers size={16} />
+                <b>{recite.seen}</b>
+                <span>背过的词块</span>
+              </div>
+              <div>
+                <Sparkles size={16} />
+                <b>{recite.mastered}</b>
+                <span>已掌握（间隔 3 天以上）</span>
+              </div>
+              <div>
+                <Flame size={16} />
+                <b>{recite.streak}</b>
+                <span>连续背诵天数</span>
+              </div>
+              <div>
+                <Coins size={16} />
+                <b>{recite.stats.coins}</b>
+                <span>金币</span>
+              </div>
+            </div>
+            <div className="rct-heat" role="img" aria-label="最近 30 天背诵条数">
+              {recite.heat.map((n, i) => {
+                const date = recite.heatDays[i];
+                return (
+                  <i
+                    key={date}
+                    title={`${date} · ${n} 条`}
+                    className={n === 0 ? 'l0' : n < 10 ? 'l1' : n < 20 ? 'l2' : n < 30 ? 'l3' : 'l4'}
+                  />
+                );
+              })}
+            </div>
+            <div className="rct-heat-foot">
+              <span>今天已背 {recite.today} 条</span>
+              <span>最近 30 天</span>
+            </div>
+          </section>
 
           <div className="stats-grid">
             <section className="chart-card">

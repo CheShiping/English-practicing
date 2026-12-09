@@ -1,14 +1,14 @@
 {
   "name": "moread-english",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "private": true,
-  "description": "墨读英语 · 沉浸式英语阅读、单选与完型训练、自动计时与背题模式",
+  "description": "墨读英语 · 沉浸式英语阅读、单选与完型训练、词块背诵街机与自动计时",
   "scripts": {
     "dev": "next dev",
     "build": "npm run content && next build",
     "build:static": "npm run content && next build",
     "start": "npx serve out",
-    "content": "node scripts/build-content.mjs && node scripts/build-practice.mjs && node scripts/build-grammar.mjs && node scripts/build-cloze.mjs",
+    "content": "node scripts/build-content.mjs && node scripts/build-practice.mjs && node scripts/build-grammar.mjs && node scripts/build-cloze.mjs && node scripts/build-recite.mjs",
     "dict:split": "node scripts/split-dict.mjs && node scripts/build-core-dict.mjs",
     "lint": "next lint"
   },

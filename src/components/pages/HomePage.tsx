@@ -138,14 +138,14 @@ export default function HomePage() {
         </a>
       </section>
 
-      <section className="cloze-banner recite-banner" aria-label="3.1 新增背题模式">
+      <section className="cloze-banner recite-banner" aria-label="3.3 新增词块街机">
         <div>
-          <span className="eyebrow">New in 3.1 · Recite</span>
-          <h2>背题模式上线：单选题直接看答案与解析</h2>
-          <p>不想做题时切到背题模式，正确选项、考点标签和中文解析一次性摊开，逐题过一遍最适合复习。</p>
+          <span className="eyebrow">New in 3.3 · Word arcade</span>
+          <h2>词块街机上线：三分钟一局，把词块背成条件反射</h2>
+          <p>动词短语、名词辨析、词汇辨析、固定搭配共 1264 条。连击翻倍、三颗心、到点结算，答错的题下一局优先找你。</p>
         </div>
-        <a className="btn primary" href={hrefFor('/practice')}>
-          去背题 <ArrowRight size={15} />
+        <a className="btn primary" href={hrefFor('/recite')}>
+          开一局 <ArrowRight size={15} />
         </a>
       </section>
 

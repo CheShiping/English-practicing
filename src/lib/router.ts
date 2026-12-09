@@ -7,6 +7,7 @@ export type Route =
   | { name: 'library'; catId?: string }
   | { name: 'reader'; id: string }
   | { name: 'practice'; tab?: 'wrong' | 'marked' }
+  | { name: 'recite' }
   | { name: 'cloze'; id?: string }
   | { name: 'grammar' }
   | { name: 'vocab' }
@@ -30,6 +31,8 @@ export function parseRoute(hash: string): Route {
         name: 'practice',
         tab: rest[0] === 'wrong' ? 'wrong' : rest[0] === 'marked' ? 'marked' : undefined,
       };
+    case 'recite':
+      return { name: 'recite' };
     case 'cloze':
       return { name: 'cloze', id: rest[0] };
     case 'grammar':

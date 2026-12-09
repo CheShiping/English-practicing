@@ -1,6 +1,6 @@
 'use client';
 
-import { BarChart3, BookOpen, GraduationCap, Home, Library, PenLine } from 'lucide-react';
+import { BarChart3, BookOpen, GraduationCap, Home, Library, PenLine, Sparkles } from 'lucide-react';
 import { hrefFor } from '@/lib/router';
 
 const ITEMS = [
@@ -8,6 +8,7 @@ const ITEMS = [
   { key: 'library', label: '文库', href: '/library', icon: Library },
   { key: 'cloze', label: '完型', href: '/cloze', icon: PenLine },
   { key: 'practice', label: '单选', href: '/practice', icon: GraduationCap },
+  { key: 'recite', label: '背诵', href: '/recite', icon: Sparkles },
   { key: 'grammar', label: '语法', href: '/grammar', icon: BookOpen },
   { key: 'stats', label: '数据', href: '/stats', icon: BarChart3 },
 ];
