@@ -70,7 +70,7 @@ export default function AppShell() {
         {route.name === 'library' && <LibraryPage catId={route.catId} />}
         {route.name === 'reader' && <ReaderPage articleId={route.id} />}
         {route.name === 'practice' && <PracticePage tab={route.tab} />}
-        {route.name === 'recite' && <RecitePage />}
+        {route.name === 'recite' && <RecitePage view={route.view} />}
         {route.name === 'cloze' && <ClozePage passageId={route.id} />}
         {route.name === 'grammar' && <GrammarPage />}
         {route.name === 'vocab' && <VocabPage />}

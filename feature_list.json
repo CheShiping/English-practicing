@@ -270,6 +270,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-09：新增 scripts/build-recite.mjs 解析根目录背诵清单 md → public/data/recite.json（1264 条 / 61 组，动词短语 304、名词辨析 235、词汇辨析 389、固定搭配 336；跳过 10 行非四选一的结构类条目），解析失败会直接退出；新增 src/lib/recite.ts（SRS 档位、组卷、结算、存储键 moread.recite.v1 / recite.session.v1 / recite.stats.v1）、src/components/pages/RecitePage.tsx 与 app/recite.css；路由 #/recite、顶栏与移动端 tabbar「背诵」、首页 3.3 横幅、StatsPage 背诵区块；版本 3.3.0。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；headless Chrome 断言——setup 4 个分类卡与 30 天热力条、开局 15 题 03:00 倒计时、答对 +10 金币且三心不掉、连对 4 题金币累计 45 且显示「连击 4 ×1.5」、刷新后出现「继续上一局：第 4/15 题 剩 02:55」并成功续局、退出结算「答对 4 题 / 最大连击 4 / 今天累计 4 条」、localStorage 三个键写入且 box=1、学习数据页读数 4 / 0 / 1 / 45、390px 无横向溢出（scrollWidth==innerWidth）、控制台零报错"
+    },
+    {
+      "id": "feat-028",
+      "name": "词条收集册 + 复仇关（3.4）",
+      "description": "在词块街机上补两条长线：①词条收集册 #/recite/book，每条词块按答对次数分 0-3 档点亮，语义场点亮 80% 收徽章，四册可切换、语义场可展开成卡片墙；②复仇关 #/recite/revenge，只出答错过的词条，不扣心不限时，答对即清、答错留着，结算显示清掉几条与池子剩余。setup 页新增两个模式入口，结算页按模式切换文案与按钮。",
+      "dependencies": [
+        "feat-027"
+      ],
+      "status": "done",
+      "evidence": "2026-12-09：lib/recite.ts 增加 revengePool / pickRevenge / poolSize / cardTier / groupProgress / catSummary 与 REVENGE_SIZE、REVENGE_COIN、BADGE_RATIO，ReciteSession 增加 mode（旧存档默认 arcade）；router 增加 #/recite/book 与 #/recite/revenge；RecitePage 增加 book / revenge 两个面板块，HUD 在复仇关隐藏心与倒计时并显示「复仇关 · 不扣心」，结算页切换成「清算结束 / 已清掉 / 池子剩余」；app/recite.css 增加模式入口、收集册、卡片墙、复仇关与空态样式，并清掉一次误重复的整段样式。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；headless Chrome——setup 两个入口显示「3 条等着你清算 / 已点亮 3 / 1264 条」，收集册四册读数 3/304、0/235、0/389、0/336，展开 break 组 8 张卡其中 3 张金卡，复仇关列 3 条并可从入口开局，复仇局无 hearts/无 timer 且显示「复仇关 · 不扣心」，答对 +5 金币且侧栏「已清掉 1 条」，结算「清算结束 / 清掉 1 条，复仇池还剩 2 条 / 已清掉 1 · 池子剩余 2 · 金币 +5」，控制台零报错，390px 收集册单列卡片且无横向溢出"
     }
   ]
 }

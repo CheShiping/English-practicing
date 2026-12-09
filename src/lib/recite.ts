@@ -43,6 +43,9 @@ export const SESSION_SIZE = 15;
 export const SESSION_SECONDS = 180;
 export const HEARTS = 3;
 export const DAILY_GOAL = 15;
+export const REVENGE_SIZE = 20;
+export const REVENGE_COIN = 5;
+export const BADGE_RATIO = 0.8;
 
 // 遗忘曲线：box 0~5 对应 0/1/3/7/15/30 天
 const INTERVALS = [0, 1, 3, 7, 15, 30];
@@ -66,7 +69,10 @@ export interface ReciteStats {
   bestCombo: number;
 }
 
+export type SessionMode = 'arcade' | 'revenge';
+
 export interface ReciteSession {
+  mode: SessionMode;
   ids: string[];
   index: number;
   hearts: number;
@@ -114,7 +120,8 @@ export function saveReciteStats(next: ReciteStats): void {
 export function getSession(): ReciteSession | null {
   const s = readJson<ReciteSession | null>(KEYS.reciteSession, null);
   if (!s || !Array.isArray(s.ids) || s.finished) return null;
-  if (s.deadline <= Date.now()) return null;
+  if (!s.mode) s.mode = 'arcade';
+  if (s.mode === 'arcade' && s.deadline <= Date.now()) return null;
   return s;
 }
 
@@ -282,4 +289,64 @@ export function settleSession(session: ReciteSession): ReciteStats {
   };
   saveReciteStats(next);
   return next;
+}
+
+/** 复仇池：答错过且还没有重新答对的词条（box 回到 0） */
+export function revengePool(items: ReciteItem[], progress: ReciteProgress): ReciteItem[] {
+  return items
+    .filter((i) => {
+      const p = progress[i.id];
+      return p && p.wrong > 0 && p.box === 0;
+    })
+    .sort((a, b) => (progress[a.id]?.lastAt || 0) - (progress[b.id]?.lastAt || 0));
+}
+
+export function poolSize(items: ReciteItem[], progress: ReciteProgress): number {
+  return revengePool(items, progress).length;
+}
+
+/** 复仇关：按最近答错时间排序，最多 20 条 */
+export function pickRevenge(
+  items: ReciteItem[],
+  progress: ReciteProgress,
+  size = REVENGE_SIZE,
+): ReciteItem[] {
+  return revengePool(items, progress).slice(0, size);
+}
+
+/** 词条卡点亮的档位：答对 1 / 2 / 3 次 */
+export function cardTier(p: ItemProgress | undefined): 0 | 1 | 2 | 3 {
+  if (!p) return 0;
+  return Math.min(3, p.right) as 0 | 1 | 2 | 3;
+}
+
+export interface GroupProgress {
+  total: number;
+  lit: number;
+  ratio: number;
+  badge: boolean;
+}
+
+export function groupProgress(
+  items: ReciteItem[],
+  progress: ReciteProgress,
+  group: string,
+): GroupProgress {
+  const list = items.filter((i) => i.group === group);
+  const lit = list.filter((i) => cardTier(progress[i.id]) >= 3).length;
+  const ratio = list.length ? lit / list.length : 0;
+  return { total: list.length, lit, ratio, badge: list.length > 0 && ratio >= BADGE_RATIO };
+}
+
+export function catSummary(
+  items: ReciteItem[],
+  progress: ReciteProgress,
+  cat: ReciteCat,
+): { total: number; lit: number; badge: number; groups: GroupProgress[] } {
+  const list = items.filter((i) => i.cat === cat);
+  const lit = list.filter((i) => cardTier(progress[i.id]) >= 3).length;
+  const groups = Array.from(new Set(list.map((i) => i.group))).map((g) =>
+    groupProgress(items, progress, g),
+  );
+  return { total: list.length, lit, badge: groups.filter((g) => g.badge).length, groups };
 }

@@ -870,3 +870,396 @@
     grid-template-columns: repeat(15, 1fr);
   }
 }
+
+/* ---------- 模式入口（复仇关 / 收集册） ---------- */
+
+.rct-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.rct-mode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.rct-mode:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-2);
+}
+
+.rct-mode-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.rct-mode-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.rct-mode-text b {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.rct-mode-text span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.rct-mode > svg {
+  color: var(--faint);
+}
+
+/* ---------- 子页面 ---------- */
+
+.rct-subhead {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.rct-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--muted);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.rct-back:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+/* ---------- 收集册 ---------- */
+
+.rct-book-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.rct-book-tabs button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.rct-book-tabs button b {
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.rct-book-tabs button span {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rct-book-tabs button.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.rct-book-tabs button.on span {
+  color: var(--accent);
+}
+
+.rct-groups {
+  display: grid;
+  gap: 8px;
+}
+
+.rct-group {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.rct-group.badge {
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
+}
+
+.rct-group-head {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto 120px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rct-group-head b {
+  font-size: 13.5px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.rct-group-badge {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--faint);
+}
+
+.rct-group.badge .rct-group-badge {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.rct-group-count {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rct-group-bar {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.rct-group-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width var(--dur-base) var(--ease);
+}
+
+.rct-group.badge .rct-group-bar i {
+  background: var(--gold);
+}
+
+.rct-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  padding: 4px 14px 14px;
+}
+
+.rct-carditem {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  opacity: 0.72;
+}
+
+.rct-carditem b {
+  font-size: 13px;
+  color: var(--ink-2);
+  font-family: var(--font-serif, Georgia, serif);
+  word-break: break-word;
+}
+
+.rct-carditem > span:not(.rct-carditem-dots) {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rct-carditem.t1,
+.rct-carditem.t2,
+.rct-carditem.t3 {
+  opacity: 1;
+  border-style: solid;
+}
+
+.rct-carditem.t1 {
+  border-color: color-mix(in srgb, var(--accent) 25%, var(--line));
+  background: var(--surface);
+}
+
+.rct-carditem.t2 {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  background: var(--surface);
+}
+
+.rct-carditem.t3 {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.rct-carditem.t3 b {
+  color: var(--ink);
+}
+
+.rct-carditem-dots {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.rct-carditem-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.rct-carditem-dots i.on {
+  background: var(--gold);
+}
+
+/* ---------- 复仇关 ---------- */
+
+.rct-revenge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(120deg, var(--surface), var(--accent-soft));
+}
+
+.rct-revenge-head b {
+  display: block;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.rct-revenge-head span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.rct-revenge-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rct-revenge-list li {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.rct-revenge-word {
+  font-family: var(--font-serif, Georgia, serif);
+  color: var(--ink);
+}
+
+.rct-revenge-note {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.rct-revenge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.rct-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 70px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+  color: var(--muted);
+}
+
+.rct-empty b {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.rct-empty p {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .rct-modes,
+  .rct-book-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rct-group-head {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+  }
+  .rct-group-bar {
+    display: none;
+  }
+  .rct-revenge-list li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+
+.rct-book-sum {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+}

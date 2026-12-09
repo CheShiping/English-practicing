@@ -2,37 +2,49 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   Coins,
   Flame,
   Heart,
   Layers,
+  Lock,
   Play,
   RotateCcw,
+  Shield,
   Sparkles,
   Target,
   Timer,
+  Trophy,
   X,
 } from 'lucide-react';
 import { hrefFor } from '@/lib/router';
 import { useApp } from '@/state/AppProvider';
 import {
+  BADGE_RATIO,
   CAT_META,
   DAILY_GOAL,
   HEARTS,
+  REVENGE_COIN,
   SESSION_SECONDS,
   SESSION_SIZE,
   applyAnswer,
+  cardTier,
+  catSummary,
   clearSession,
   dueCount,
   freshCount,
   getProgress,
   getReciteStats,
   getSession,
+  groupProgress,
   loadRecite,
   makeQuestion,
   pickItems,
+  pickRevenge,
+  poolSize,
   saveSession,
   settleSession,
   streakOf,
@@ -42,6 +54,7 @@ import {
   type ReciteData,
   type ReciteStats,
   type ReciteSession,
+  type SessionMode,
 } from '@/lib/recite';
 import { lastNDays, percent } from '@/lib/utils';
 
@@ -61,7 +74,9 @@ function clock(ms: number): string {
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 }
 
-export default function RecitePage() {
+type Panel = 'setup' | 'book' | 'revenge';
+
+export default function RecitePage({ view }: { view?: 'book' | 'revenge' }) {
   const { toast } = useApp();
   const [data, setData] = useState<ReciteData | null>(null);
   const [phase, setPhase] = useState<Phase>('loading');
@@ -77,6 +92,9 @@ export default function RecitePage() {
   const [summary, setSummary] = useState<{ session: ReciteSession; questions: Question[] } | null>(
     null,
   );
+  const [panel, setPanel] = useState<Panel>(view === 'book' ? 'book' : view === 'revenge' ? 'revenge' : 'setup');
+  const [bookCat, setBookCat] = useState<ReciteCat>('phrase');
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const advanceTimer = useRef<number | null>(null);
   const advanceRef = useRef<number | null>(null);
 
@@ -102,13 +120,49 @@ export default function RecitePage() {
     };
   }, []);
 
+  useEffect(() => {
+    if (phase === 'play') return;
+    setPanel(view === 'book' ? 'book' : view === 'revenge' ? 'revenge' : 'setup');
+  }, [view, phase]);
+
   const byId = useMemo(() => {
     const map = new Map<string, Question['item']>();
     data?.items.forEach((it) => map.set(it.id, it));
     return map;
   }, [data]);
 
-  const progress = useMemo(() => getProgress(), [phase]);
+  const progress = useMemo(() => getProgress(), [phase, panel, session?.index]);
+
+  const begin = useCallback(
+    (list: ReciteSession['ids'], mode: SessionMode, hearts: number, seconds: number) => {
+      const now = Date.now();
+      const next: ReciteSession = {
+        mode,
+        ids: list,
+        index: 0,
+        hearts,
+        combo: 0,
+        maxCombo: 0,
+        right: 0,
+        wrong: 0,
+        coins: 0,
+        startedAt: now,
+        deadline: seconds > 0 ? now + seconds * 1000 : 0,
+        wrongIds: [],
+        finished: false,
+      };
+      const first = byId.get(list[0]);
+      if (!first) return;
+      setSession(next);
+      setSummary(null);
+      setPicked(null);
+      setGain(0);
+      setQuestion(makeQuestion(first));
+      saveSession(next);
+      setPhase('play');
+    },
+    [byId],
+  );
 
   const start = useCallback(
     (list: ReciteCat[]) => {
@@ -118,32 +172,20 @@ export default function RecitePage() {
         toast('这个分类的题量太少，换一个分类试试');
         return;
       }
-      const now = Date.now();
-      const next: ReciteSession = {
-        ids: pickedItems.map((i) => i.id),
-        index: 0,
-        hearts: HEARTS,
-        combo: 0,
-        maxCombo: 0,
-        right: 0,
-        wrong: 0,
-        coins: 0,
-        startedAt: now,
-        deadline: now + SESSION_SECONDS * 1000,
-        wrongIds: [],
-        finished: false,
-      };
-      setSession(next);
-      setSummary(null);
-      setPicked(null);
-      setGain(0);
-      setQuestion(makeQuestion(pickedItems[0]));
-      saveSession(next);
-      clearInterval(advanceTimer.current ?? undefined);
-      setPhase('play');
+      begin(pickedItems.map((i) => i.id), 'arcade', HEARTS, SESSION_SECONDS);
     },
-    [data, toast],
+    [begin, data, toast],
   );
+
+  const startRevenge = useCallback(() => {
+    if (!data) return;
+    const pickedItems = pickRevenge(data.items, getProgress());
+    if (!pickedItems.length) {
+      toast('复仇池已经空了，去开一局新的吧');
+      return;
+    }
+    begin(pickedItems.map((i) => i.id), 'revenge', 99, 0);
+  }, [begin, data, toast]);
 
   // 计时：到点即结算
   const finish = useCallback(
@@ -166,7 +208,7 @@ export default function RecitePage() {
   );
 
   useEffect(() => {
-    if (phase !== 'play' || !session) return;
+    if (phase !== 'play' || !session || session.mode !== 'arcade') return;
     const tick = () => {
       const remaining = session.deadline - Date.now();
       setLeft(remaining);
@@ -188,7 +230,7 @@ export default function RecitePage() {
         window.clearTimeout(advanceRef.current);
         advanceRef.current = null;
       }
-      if (s.hearts <= 0) {
+      if (s.mode === 'arcade' && s.hearts <= 0) {
         toast('三颗心用完了，本局结束');
         finish({ ...s, finished: false });
         return;
@@ -218,10 +260,15 @@ export default function RecitePage() {
       if (!session || !question || picked) return;
       const correct = choice === question.answer;
       const combo = correct ? session.combo + 1 : 0;
-      const coins = correct ? Math.round(10 * multiplierOf(session.combo)) : 0;
+      const revenge = session.mode === 'revenge';
+      const coins = correct
+        ? revenge
+          ? REVENGE_COIN
+          : Math.round(10 * multiplierOf(session.combo))
+        : 0;
       const next: ReciteSession = {
         ...session,
-        hearts: correct ? session.hearts : session.hearts - 1,
+        hearts: correct || revenge ? session.hearts : session.hearts - 1,
         combo,
         maxCombo: Math.max(session.maxCombo, combo),
         right: session.right + (correct ? 1 : 0),
@@ -296,12 +343,165 @@ export default function RecitePage() {
     );
   }
 
+  if (phase === 'setup' && data && panel === 'book') {
+    const sum = catSummary(data.items, progress, bookCat);
+    const list = data.groups.filter((g) => g.cat === bookCat);
+    return (
+      <div className="page rct-page rct-book">
+        <div className="rct-subhead">
+          <a className="rct-back" href={hrefFor('/recite')}>
+            <ArrowLeft size={16} /> 返回
+          </a>
+          <div>
+            <span className="eyebrow">Collection</span>
+            <h1 className="section-title" style={{ marginTop: 8 }}>
+              词条收集册
+            </h1>
+            <p className="section-sub">
+              每条词块答对 3 次点亮；一个语义场点亮 {Math.round(BADGE_RATIO * 100)}% 收徽章。
+            </p>
+          </div>
+        </div>
+
+        <div className="rct-book-tabs">
+          {CAT_META.map((c) => {
+            const cs = catSummary(data.items, progress, c.key);
+            return (
+              <button
+                key={c.key}
+                className={bookCat === c.key ? 'on' : ''}
+                onClick={() => {
+                  setBookCat(c.key);
+                  setOpenGroup(null);
+                }}
+              >
+                <b>{c.label}</b>
+                <span>
+                  {cs.lit} / {cs.total}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="rct-book-sum">
+          当前这一册点亮 {sum.lit} / {sum.total} 条，已收徽章 {sum.badge} / {sum.groups.length} 个
+        </div>
+
+        <div className="rct-groups">
+          {list.map((g) => {
+            const gp = groupProgress(data.items, progress, g.id);
+            const open = openGroup === g.id;
+            return (
+              <div key={g.id} className={gp.badge ? 'rct-group badge' : 'rct-group'}>
+                <button
+                  className="rct-group-head"
+                  aria-expanded={open}
+                  onClick={() => setOpenGroup(open ? null : g.id)}
+                >
+                  <span className="rct-group-badge">
+                    {gp.badge ? <Trophy size={14} /> : <Lock size={14} />}
+                  </span>
+                  <b>{g.label.replace(/^\d+\.\s*/, '')}</b>
+                  <span className="rct-group-count">
+                    {gp.lit} / {gp.total}
+                  </span>
+                  <span className="rct-group-bar">
+                    <i style={{ width: `${Math.round(gp.ratio * 100)}%` }} />
+                  </span>
+                </button>
+                {open && (
+                  <div className="rct-cards">
+                    {data.items
+                      .filter((i) => i.group === g.id)
+                      .map((i) => {
+                        const tier = cardTier(progress[i.id]);
+                        const title = i.front || (i.options || []).join(' · ') || i.answer || '';
+                        const sub = i.short || i.back || i.note || '';
+                        return (
+                          <div key={i.id} className={`rct-carditem t${tier}`} title={i.back || i.note}>
+                            <b>{title}</b>
+                            <span>{sub}</span>
+                            <span className="rct-carditem-dots" aria-label={`点亮 ${tier} / 3`}>
+                              {[1, 2, 3].map((n) => (
+                                <i key={n} className={n <= tier ? 'on' : ''} />
+                              ))}
+                            </span>
+                          </div>
+                        );
+                      })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  if (phase === 'setup' && data && panel === 'revenge') {
+    const pool = pickRevenge(data.items, progress);
+    const total = poolSize(data.items, progress);
+    return (
+      <div className="page rct-page rct-revenge">
+        <div className="rct-subhead">
+          <a className="rct-back" href={hrefFor('/recite')}>
+            <ArrowLeft size={16} /> 返回
+          </a>
+          <div>
+            <span className="eyebrow">Revenge</span>
+            <h1 className="section-title" style={{ marginTop: 8 }}>
+              复仇关
+            </h1>
+            <p className="section-sub">
+              这里只出你答错过的词条。不扣心、不限时，答对一条清一条；再答错，就继续留着。
+            </p>
+          </div>
+        </div>
+
+        {pool.length === 0 ? (
+          <div className="rct-empty">
+            <Shield size={26} />
+            <b>复仇池是空的</b>
+            <p>答错过的题都已经被你清掉了。去开一局新的，制造点新仇。</p>
+            <a className="btn primary" href={hrefFor('/recite')}>
+              去开一局 <ArrowRight size={15} />
+            </a>
+          </div>
+        ) : (
+          <>
+            <div className="rct-revenge-head">
+              <div>
+                <b>{total} 条待清算</b>
+                <span>本次最多出 {pool.length} 条，答对即清</span>
+              </div>
+              <button className="btn primary" onClick={startRevenge}>
+                <Play size={15} /> 开始清算
+              </button>
+            </div>
+            <ul className="rct-revenge-list">
+              {pool.map((i) => (
+                <li key={i.id}>
+                  <span className="rct-revenge-word">{i.front || i.answer}</span>
+                  <span className="rct-revenge-note">{i.short || i.back || i.note}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    );
+  }
+
   if (phase === 'setup' && data) {
     const done = stats ? todayCount(stats) : 0;
     const streak = stats ? streakOf(stats) : 0;
     const due = data ? dueCount(data.items, progress, cats) : 0;
     const fresh = data ? freshCount(data.items, progress, cats) : 0;
     const goalRatio = Math.min(1, done / DAILY_GOAL);
+    const pool = poolSize(data.items, progress);
+    const litTotal = data.items.filter((i) => cardTier(progress[i.id]) >= 3).length;
     return (
       <div className="page rct-page">
         <div className="page-head">
@@ -387,6 +587,31 @@ export default function RecitePage() {
           </div>
         </section>
 
+        <section className="rct-modes">
+          <a className="rct-mode" href={hrefFor('/recite/revenge')}>
+            <span className="rct-mode-icon">
+              <Shield size={17} />
+            </span>
+            <span className="rct-mode-text">
+              <b>复仇关</b>
+              <span>{pool > 0 ? `${pool} 条等着你清算` : '暂时没有错题，干净'}</span>
+            </span>
+            <ArrowRight size={15} />
+          </a>
+          <a className="rct-mode" href={hrefFor('/recite/book')}>
+            <span className="rct-mode-icon">
+              <Trophy size={17} />
+            </span>
+            <span className="rct-mode-text">
+              <b>词条收集册</b>
+              <span>
+                已点亮 {litTotal} / {data.total} 条
+              </span>
+            </span>
+            <ArrowRight size={15} />
+          </a>
+        </section>
+
         <section className="rct-heatwrap">
           <div className="rct-heat-head">
             <b>最近 30 天</b>
@@ -447,19 +672,27 @@ export default function RecitePage() {
               style={{ width: `${((session.index + 1) / total) * 100}%` }}
             />
           </div>
-          <div className="rct-hearts" aria-label={`剩余 ${session.hearts} 颗心`}>
-            {Array.from({ length: HEARTS }).map((_, i) => (
-              <Heart
-                key={i}
-                size={16}
-                className={i < session.hearts ? 'on' : 'off'}
-                fill={i < session.hearts ? 'currentColor' : 'none'}
-              />
-            ))}
-          </div>
-          <div className={urgent ? 'rct-timer urgent' : 'rct-timer'}>
-            <Timer size={15} /> {clock(remain)}
-          </div>
+          {session.mode === 'arcade' ? (
+            <>
+              <div className="rct-hearts" aria-label={`剩余 ${session.hearts} 颗心`}>
+                {Array.from({ length: HEARTS }).map((_, i) => (
+                  <Heart
+                    key={i}
+                    size={16}
+                    className={i < session.hearts ? 'on' : 'off'}
+                    fill={i < session.hearts ? 'currentColor' : 'none'}
+                  />
+                ))}
+              </div>
+              <div className={urgent ? 'rct-timer urgent' : 'rct-timer'}>
+                <Timer size={15} /> {clock(remain)}
+              </div>
+            </>
+          ) : (
+            <div className="rct-revenge-tag">
+              <Shield size={14} /> 复仇关 · 不扣心
+            </div>
+          )}
           <div className={session.combo >= 3 ? 'rct-combo hot' : 'rct-combo'}>
             {session.combo > 0 ? `连击 ${session.combo}` : '连击 0'}
             {mult > 1 && <b>×{mult}</b>}
@@ -530,9 +763,11 @@ export default function RecitePage() {
               <b>{session.coins}</b>
             </div>
             <div className="rct-side-item">
-              <span>正确</span>
+              <span>{session.mode === 'revenge' ? '已清掉' : '正确'}</span>
               <b>
-                {session.right}/{session.right + session.wrong}
+                {session.mode === 'revenge'
+                  ? `${session.right} 条`
+                  : `${session.right}/${session.right + session.wrong}`}
               </b>
             </div>
             <div className="rct-side-item">
@@ -547,8 +782,10 @@ export default function RecitePage() {
 
   if (phase === 'result' && summary) {
     const { session: s, questions } = summary;
+    const revenge = s.mode === 'revenge';
     const answered = s.right + s.wrong;
     const acc = percent(s.right, Math.max(1, answered));
+    const rest = data ? poolSize(data.items, getProgress()) : 0;
     const missed = s.wrongIds
       .map((id) => questions.find((q) => q.item.id === id))
       .filter((q): q is Question => Boolean(q));
@@ -556,38 +793,67 @@ export default function RecitePage() {
       <div className="page rct-page rct-result">
         <div className="rct-result-head">
           <span className="eyebrow">Session settled</span>
-          <h1 className="section-title">{s.hearts > 0 ? '本局结算' : '心用完了'}</h1>
+          <h1 className="section-title">
+            {revenge ? '清算结束' : s.hearts > 0 ? '本局结算' : '心用完了'}
+          </h1>
           <p className="section-sub">
-            {answered === 0
-              ? '这一局还没作答就结束了，下次先把 15 题走完。'
-              : `答对 ${s.right} 题，最大连击 ${s.maxCombo}，今天累计 ${stats ? todayCount(stats) : 0} 条。`}
+            {revenge
+              ? answered === 0
+                ? '一条都没清掉，复仇池原样留着。'
+                : `清掉 ${s.right} 条，复仇池还剩 ${rest} 条。`
+              : answered === 0
+                ? '这一局还没作答就结束了，下次先把 15 题走完。'
+                : `答对 ${s.right} 题，最大连击 ${s.maxCombo}，今天累计 ${stats ? todayCount(stats) : 0} 条。`}
           </p>
         </div>
 
         <div className="rct-score-grid">
-          <div>
-            <span>正确率</span>
-            <b>{acc}%</b>
-          </div>
-          <div>
-            <span>最大连击</span>
-            <b>{s.maxCombo}</b>
-          </div>
-          <div>
-            <span>本局金币</span>
-            <b>+{s.coins}</b>
-          </div>
-          <div>
-            <span>错题</span>
-            <b>{s.wrongIds.length}</b>
-          </div>
+          {revenge ? (
+            <>
+              <div>
+                <span>已清掉</span>
+                <b>{s.right}</b>
+              </div>
+              <div>
+                <span>池子剩余</span>
+                <b>{rest}</b>
+              </div>
+              <div>
+                <span>本局金币</span>
+                <b>+{s.coins}</b>
+              </div>
+              <div>
+                <span>还是没记住</span>
+                <b>{s.wrong}</b>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <span>正确率</span>
+                <b>{acc}%</b>
+              </div>
+              <div>
+                <span>最大连击</span>
+                <b>{s.maxCombo}</b>
+              </div>
+              <div>
+                <span>本局金币</span>
+                <b>+{s.coins}</b>
+              </div>
+              <div>
+                <span>错题</span>
+                <b>{s.wrongIds.length}</b>
+              </div>
+            </>
+          )}
         </div>
 
         {missed.length > 0 && (
           <section className="rct-missed">
             <div className="rct-missed-head">
-              <b>这些已经回到复仇池</b>
-              <span>下一局会优先出现</span>
+              <b>{revenge ? '这几条还留在池里' : '这些已经回到复仇池'}</b>
+              <span>{revenge ? '下一轮继续清' : '下一局会优先出现'}</span>
             </div>
             <ul>
               {missed.map((q) => (
@@ -601,12 +867,31 @@ export default function RecitePage() {
         )}
 
         <div className="rct-result-actions">
-          <button className="btn primary" onClick={() => start(cats)}>
-            <Play size={15} /> 再来一局
-          </button>
-          <button className="btn" onClick={() => setPhase('setup')}>
-            <Layers size={15} /> 换分类
-          </button>
+          {revenge ? (
+            <>
+              <button className="btn primary" onClick={startRevenge}>
+                <Shield size={15} /> 再清一轮
+              </button>
+              <a className="btn" href={hrefFor('/recite/book')}>
+                <Trophy size={15} /> 收集册
+              </a>
+              <a className="btn ghost" href={hrefFor('/recite')}>
+                回街机 <ArrowRight size={14} />
+              </a>
+            </>
+          ) : (
+            <>
+              <button className="btn primary" onClick={() => start(cats)}>
+                <Play size={15} /> 再来一局
+              </button>
+              <button className="btn" onClick={() => setPhase('setup')}>
+                <Layers size={15} /> 换分类
+              </button>
+              <a className="btn ghost" href={hrefFor('/recite/book')}>
+                <Trophy size={14} /> 收集册
+              </a>
+            </>
+          )}
           <a className="btn ghost" href={hrefFor('/stats')}>
             看学习数据 <ArrowRight size={14} />
           </a>

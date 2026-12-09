@@ -3,7 +3,16 @@
 ## 当前状态
 
 **最后更新：** 2026-12-09
-**当前功能：** feat-027 词块街机 · 背诵页（已完成）
+**当前功能：** feat-028 词条收集册 + 复仇关（已完成）
+
+## 2026-12-09 词条收集册 + 复仇关（feat-028）
+
+- **用户需求**：把上一版留的坑一起补上——词条收集册与复仇关入口
+- **收集册**：新路由 `#/recite/book`。每条词块按答对次数分 0–3 档（`cardTier` = min(3, right)），语义场点亮 ≥80% 收徽章（`BADGE_RATIO`）；四册切换（动词短语 / 名词辨析 / 词汇辨析 / 固定搭配），点语义场展开卡片墙，金卡 = 已点亮、三点显示档位，未点亮为虚线灰卡
+- **复仇关**：新路由 `#/recite/revenge`。池子 = `wrong > 0 && box === 0` 的词条（答对即升到 box 1 出池），按最近答错时间排序，一次最多 20 条；不扣心、不限时，答对 +5 金币，HUD 隐藏心与倒计时并显示「复仇关 · 不扣心」，结算改「清算结束 / 已清掉 / 池子剩余 / 还是没记住」，可「再清一轮」
+- **接线**：`ReciteSession` 增加 `mode: 'arcade' | 'revenge'`（旧存档缺 mode 时按街机局处理，避免上一局存档失效）；setup 页新增两张模式入口卡（显示待清算条数与已点亮总数）；`lib/recite.ts` 新增 `revengePool / pickRevenge / poolSize / cardTier / groupProgress / catSummary`
+- **证据**：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；headless Chrome——入口显示「3 条等着你清算 / 已点亮 3 / 1264 条」；收集册四册读数 3/304、0/235、0/389、0/336，展开 break 组 8 张卡（3 张金卡）；复仇关列表 3 条、开局后无 hearts/无 timer、答对 +5 且侧栏「已清掉 1 条」；结算「清掉 1 条，复仇池还剩 2 条」；390px 收集册单列、无横向溢出；控制台零报错
+- **本次改动文件**：`src/lib/recite.ts`、`src/components/pages/RecitePage.tsx`、`src/lib/router.ts`、`src/components/AppShell.tsx`、`app/recite.css`、`README.md`、`package.json`、`feature_list.json`、`progress.md`
 
 ## 2026-12-09 词块街机：背诵页（feat-027）
 
