@@ -2,8 +2,19 @@
 
 ## 当前状态
 
-**最后更新：** 2026-11-21
+**最后更新：** 2026-12-09
 **当前功能：** feat-026 阅读 / 完型自动计时（已完成）
+
+## 2026-12-09 单选背诵清单：动词短语 + 名词辨析 + 固定搭配
+
+- **用户需求**：把单选里「动词短语辨析」涉及的动词短语、「名词辨析」涉及的辨析，以及「固定搭配」题型涉及的搭配，整理成一份分门别类的 md，供单独背诵（固定搭配为追加需求）
+- **产出**：根目录 `背诵清单-动词短语、名词辨析与固定搭配.md`（不属于站点内容，`article/` 未改动，内容管线不受影响）
+  - 一、动词短语：按 30 个核心动词分组（break / bring / call / carry / catch / come / count / cut / do / drop-fall / figure-fit-grow / get / give / go / hand-hang-hear / hold / keep / lay / leave-let / look / make / pass-pay-pick / pull-put / result-lead-lie / run-seek-set / stand-take / throw-turn / wear-work + 高频固定搭配），末尾附「形近陷阱对照表」与「三条通用规则（代词位置 / doing 还是 to do / 及物动词不加介词）」
+  - 二、名词辨析：按 12 个语义场分组（钱款收入、商业职场、竞赛文娱、地点空间、痕迹线索、抽象性质、缺陷错误、变化进程、数量份额、身份陪伴、零散实体、易混动词辨析）
+  - 三、固定搭配：按结构六层（动词＋介词 / 动词＋名词 / 名词＋介词 / 形容词＋介词 / 介词短语 / 习语与句型），498 题覆盖约 330 条
+  - 四、附：易错名词的数与所有格（furniture / clothing / hair / room / phenomenon / a year or two's 等）
+- **取数方式**：`public/data/practice.json` 按 `sub` 取题（动词短语 190、词汇辨析 546、固定搭配 498），名词部分再用 `public/dict/words/*.json` 的 ECDICT 词性标注筛选选项全为名词的题，人工剔除误判（notice / mend / wrap / burst 等实为动词、形容词题）
+- **证据**：脚本比对答案短语覆盖率，动词短语仅剩屈折变体（broke down → break down）与 3 道非短语误标题（15-108 watch sb doing、16-112 语序、10-034 jogging 辨析）；md 表格列数校验全部一致；固定搭配章节标注了「原答案字母有误、以解析为准」的约 20 题
 
 ## 2026-11-21 阅读与完型自动计时（feat-026）
 
