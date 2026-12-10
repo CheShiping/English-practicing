@@ -22,6 +22,7 @@ export interface ReciteItem {
   prompt?: string;
   note?: string;
   distractors?: string[];
+  forms?: string[];
 }
 
 export interface ReciteData {
@@ -103,7 +104,7 @@ export function loadRecite(): Promise<ReciteData> {
     return {
       generatedAt: main.generatedAt,
       total: main.total + exam.total,
-      counts: { ...main.counts, exam: exam.total },
+      counts: { ...main.counts, ...exam.counts },
       groups: [...main.groups, ...exam.groups],
       items: [...main.items, ...exam.items],
     };
@@ -342,15 +343,34 @@ export interface GroupProgress {
   badge: boolean;
 }
 
+/** 收集册按「一个词一张卡」计数：exam 分类的英→中 / 中→英合并成一张 */
+export function cardUnits(list: ReciteItem[]): { item: ReciteItem; ids: string[] }[] {
+  const map = new Map<string, { item: ReciteItem; ids: string[] }>();
+  for (const item of list) {
+    const key =
+      item.cat === 'exam'
+        ? `exam|${(item.front || item.answer || '').toLowerCase()}`
+        : `${item.cat}|${item.id}`;
+    const cur = map.get(key);
+    if (cur) cur.ids.push(item.id);
+    else map.set(key, { item, ids: [item.id] });
+  }
+  return [...map.values()];
+}
+
+export function unitTier(ids: string[], progress: ReciteProgress): number {
+  return Math.max(0, ...ids.map((id) => cardTier(progress[id])));
+}
+
 export function groupProgress(
   items: ReciteItem[],
   progress: ReciteProgress,
   group: string,
 ): GroupProgress {
-  const list = items.filter((i) => i.group === group);
-  const lit = list.filter((i) => cardTier(progress[i.id]) >= 3).length;
-  const ratio = list.length ? lit / list.length : 0;
-  return { total: list.length, lit, ratio, badge: list.length > 0 && ratio >= BADGE_RATIO };
+  const units = cardUnits(items.filter((i) => i.group === group));
+  const lit = units.filter((u) => unitTier(u.ids, progress) >= 3).length;
+  const ratio = units.length ? lit / units.length : 0;
+  return { total: units.length, lit, ratio, badge: units.length > 0 && ratio >= BADGE_RATIO };
 }
 
 export function catSummary(
@@ -359,9 +379,10 @@ export function catSummary(
   cat: ReciteCat,
 ): { total: number; lit: number; badge: number; groups: GroupProgress[] } {
   const list = items.filter((i) => i.cat === cat);
-  const lit = list.filter((i) => cardTier(progress[i.id]) >= 3).length;
+  const units = cardUnits(list);
+  const lit = units.filter((u) => unitTier(u.ids, progress) >= 3).length;
   const groups = Array.from(new Set(list.map((i) => i.group))).map((g) =>
     groupProgress(items, progress, g),
   );
-  return { total: list.length, lit, badge: groups.filter((g) => g.badge).length, groups };
+  return { total: units.length, lit, badge: groups.filter((g) => g.badge).length, groups };
 }

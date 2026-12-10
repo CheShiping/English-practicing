@@ -32,7 +32,7 @@ import {
   SESSION_SECONDS,
   SESSION_SIZE,
   applyAnswer,
-  cardTier,
+  cardUnits,
   catSummary,
   clearSession,
   dueCount,
@@ -50,6 +50,7 @@ import {
   settleSession,
   streakOf,
   todayCount,
+  unitTier,
   type Question,
   type ReciteCat,
   type ReciteData,
@@ -108,6 +109,7 @@ function itemHaystack(item: ReciteItem, catLabel: string): string {
     item.groupLabel,
     catLabel,
     (item.options || []).join(' '),
+    (item.forms || []).join(' '),
   ]
     .filter(Boolean)
     .join(' ')
@@ -415,12 +417,13 @@ export default function RecitePage({
     const catLabel = (cat: ReciteCat) => CAT_META.find((c) => c.key === cat)?.label || '';
     const q = bookQuery.trim().toLowerCase();
     const scope = bookScopeAll ? data.items : data.items.filter((i) => i.cat === bookCat);
+    const units = cardUnits(scope);
     const matched = q
-      ? scope
-          .map((i) => ({ item: i, score: itemScore(i, q, catLabel(i.cat)) }))
+      ? units
+          .map((u) => ({ unit: u, score: itemScore(u.item, q, catLabel(u.item.cat)) }))
           .filter((x) => x.score > 0)
           .sort((a, b) => b.score - a.score)
-          .map((x) => x.item)
+          .map((x) => x.unit)
       : [];
     const shown = matched.slice(0, 80);
     const locate = (item: ReciteItem) => {
@@ -507,8 +510,8 @@ export default function RecitePage({
 
         {q ? (
           <div className="rct-search-results">
-            {shown.map((i) => {
-              const tier = cardTier(progress[i.id]);
+            {shown.map(({ item: i, ids }) => {
+              const tier = unitTier(ids, progress);
               return (
                 <button key={i.id} className="rct-search-row" onClick={() => locate(i)}>
                   <span className="rct-search-main">
@@ -564,10 +567,8 @@ export default function RecitePage({
                 </button>
                 {open && (
                   <div className="rct-cards">
-                    {data.items
-                      .filter((i) => i.group === g.id)
-                      .map((i) => {
-                        const tier = cardTier(progress[i.id]);
+                    {cardUnits(data.items.filter((i) => i.group === g.id)).map(({ item: i, ids }) => {
+                        const tier = unitTier(ids, progress);
                         return (
                           <div
                             key={i.id}
@@ -657,7 +658,7 @@ export default function RecitePage({
     const fresh = data ? freshCount(data.items, progress, cats) : 0;
     const goalRatio = Math.min(1, done / DAILY_GOAL);
     const pool = poolSize(data.items, progress);
-    const litTotal = data.items.filter((i) => cardTier(progress[i.id]) >= 3).length;
+    const litTotal = cardUnits(data.items).filter((u) => unitTier(u.ids, progress) >= 3).length;
     return (
       <div className="page rct-page">
         <div className="page-head">

@@ -310,6 +310,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-10：RecitePage 收集册增加 bookQuery / bookScopeAll / focusId；新增 itemTitle / itemSub / itemScore / itemHaystack，修正中→英卡在卡片墙只显示四个选项的问题；搜索框含清空与「当前分类 / 全部分类」切换，结果最多显示 80 条并提示总数；locate 切册、展开 group、滚动到 book-item-<id> 并高亮 2.6s；分组与卡片加 DOM id；app/recite.css 新增搜索框、结果行、focus 动画与 640px 适配。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；headless Chrome 实测收集册搜索框与「当前分类」默认值、当前分类搜 abandon 为 0 条并显示空态、切全部分类后 8 条、点首条自动切到「真题包含的辨析题」、展开 1 个语义场、focus 卡 1 张且滚动到视口内 y=412、搜索词自动清空；搜 enjoy 命中 17 条并成功定位；全部分类搜 deduced 首条为 deduced（词条命中优先于选项命中）且定位到「真题包含的辨析题」；390px scrollWidth==clientWidth；控制台零报错"
+    },
+    {
+      "id": "feat-032",
+      "name": "真题辨析词按原形合并去重（3.7.1）",
+      "description": "修复真题辨析词重复：把 adopted / adopting / attacks 等变形按词典原形合并，双空选项拆成独立词，收集册改为一个词一张卡（英→中与中→英共用点亮进度），搜索支持变形词命中，释义按题型取对应词性。",
+      "dependencies": [
+        "feat-031"
+      ],
+      "status": "done",
+      "evidence": "2026-12-10：extract-exam-discrimination.py 为每个选项输出 lemma（按词典还原、不规则动词表、独立复数停用词表 besides/customs/contents 等），双空选项逐段取原形与释义；dict_meaning 增加词性提示（名词取 n.、动词取 v.、形容词取 a. 等），kind_of 改为按题型词最先出现位置定性（company 不再取到「陪伴」）。build-exam-recite.mjs 按 lemma 合并、拆开「superior; adopted」类双空选项，1800 个词 / 3600 题（英→中与中→英各 1800），保留 forms 供搜索变形词。recite.ts 新增 cardUnits / unitTier，groupProgress / catSummary 对 exam 按词计数；RecitePage 卡片墙与搜索结果按词去重，英→中与中→英共用一张卡的最高点亮档。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；headless 实测收集册「真题包含的辨析题」0/1800、代词组 39 张卡且标题 39 个唯一、无「a; b」复合卡；搜索 adopted 命中 1 条「adopt」；游戏分类卡与模式卡显示 1800 条、开局正常出「选出正确的释义」；390px 无横向溢出、控制台零报错"
     }
   ]
 }

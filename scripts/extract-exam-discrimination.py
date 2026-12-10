@@ -31,6 +31,13 @@ for p in DICT_DIR.glob("*.json"):
     DICT.update(json.loads(p.read_text(encoding="utf-8"))["words"])
 
 
+# 这些 -s 形式是独立词，不能并回单数
+STOP_LEMMA = {
+    "besides", "customs", "contents", "manners", "arms", "goods", "clothes",
+    "savings", "surroundings", "belongings", "earnings", "outskirts", "remains",
+    "stairs", "thanks", "congratulations", "means", "series", "species", "news",
+}
+
 IRREG = {
     "came": "come", "broke": "break", "got": "get", "took": "take", "went": "go",
     "made": "make", "said": "say", "saw": "see", "found": "find", "gave": "give",
@@ -42,6 +49,8 @@ IRREG = {
 
 def lemma(word: str) -> str:
     w = word.strip().lower().strip(".,;:!?")
+    if w in STOP_LEMMA:
+        return w
     if w in IRREG and IRREG[w] in DICT:
         return IRREG[w]
     # 先还原到原形，避免「ranged → ring 的过去式 / changed → a. 变化的」这类错义
@@ -89,7 +98,19 @@ def variants(word: str):
     return [x for x in out if x]
 
 
-def dict_meaning(word: str):
+POS_HINT = {
+    "名词辨析": "n",
+    "动词辨析": "v",
+    "动词短语辨析": "v",
+    "形容词辨析": "a",
+    "副词辨析": "adv",
+    "介词辨析": "prep",
+    "连词辨析": "conj",
+    "代词辨析": "pron",
+}
+
+
+def dict_meaning(word: str, pos: str = ""):
     entry = DICT.get(lemma(word))
     if not entry:
         return None
@@ -97,9 +118,10 @@ def dict_meaning(word: str):
     lines = [x.strip() for x in raw.split("\n") if x.strip()]
     if not lines:
         return None
-    # 变形词优先给动词义，避免单选里的 ranged / separated 取到名词或过去式标签
+    # 按题型取对应词性的那一行，避免 company 取到动词「陪伴」、range 取到名词
+    matched_pos = next((x for x in lines if re.match(rf"^{pos}\.\s", x)), None) if pos else None
     verb = next((x for x in lines if re.match(r"^(vt?|vi)\.\s", x)), None)
-    chosen = verb or lines[0]
+    chosen = matched_pos or verb or lines[0]
     full = re.sub(r"\[[^\]]+\]", "", chosen).strip()
     body = re.sub(r"^[a-zA-Z]+\.\s*", "", full)
     parts = [p.strip() for p in body.split(",") if p.strip()]
@@ -137,15 +159,15 @@ def text_meaning(word: str, explanation: str):
     return None
 
 
-def resolve_word(word: str, explanation: str):
+def resolve_word(word: str, explanation: str, pos: str = ""):
     """支持「supreme; adopted」这类双空选项，逐段取义再拼起来。"""
     parts = [x.strip() for x in re.split(r"[;；]", word) if x.strip()]
     if len(parts) <= 1:
-        return dict_meaning(word) or text_meaning(word, explanation)
+        return dict_meaning(word, pos) or text_meaning(word, explanation)
     meanings = []
     shorts = []
     for part in parts:
-        got = dict_meaning(part) or text_meaning(part, explanation)
+        got = dict_meaning(part, pos) or text_meaning(part, explanation)
         if not got:
             return None
         meanings.append(got[0])
@@ -155,22 +177,26 @@ def resolve_word(word: str, explanation: str):
 
 def kind_of(point: str, stem: str) -> str:
     p = point
-    if "短语" in p:
+    if "动词短语" in p:
         return "动词短语辨析"
-    if "动词" in p:
-        return "动词辨析"
-    if "名词" in p:
-        return "名词辨析"
-    if "形容词" in p:
-        return "形容词辨析"
-    if "副词" in p:
-        return "副词辨析"
-    if "介词" in p:
-        return "介词辨析"
-    if "连词" in p:
-        return "连词辨析"
-    if "代词" in p:
-        return "代词辨析"
+    # 一句话里常同时提到两个词性，按最先出现的那个定性：
+    # 「名词词义与动词搭配」算名词，「动词辨析与名词搭配」算动词
+    best = None
+    best_pos = len(p) + 1
+    for label, key in [
+        ("动词辨析", "动词"),
+        ("名词辨析", "名词"),
+        ("形容词辨析", "形容词"),
+        ("副词辨析", "副词"),
+        ("介词辨析", "介词"),
+        ("连词辨析", "连词"),
+        ("代词辨析", "代词"),
+    ]:
+        idx = p.find(key)
+        if 0 <= idx < best_pos:
+            best, best_pos = label, idx
+    if best:
+        return best
     if "词义" in p or "词语" in p:
         return "词语辨析"
     return "其他辨析"
@@ -234,14 +260,24 @@ for path, blocks in parsed:
         answer = ans_m.group(1)
         if any(k not in b["options"] for k in "ABCD"):
             continue
+        qtype = kind_of(point, b["stem"])
+        pos = POS_HINT.get(qtype, "")
         items = []
         for letter in "ABCD":
             word = b["options"][letter].strip()
-            got = resolve_word(word, explanation)
+            got = resolve_word(word, explanation, pos)
             if not got:
                 break
             full, short = got
-            items.append({"letter": letter, "word": word, "full": full, "short": short})
+            items.append(
+                {
+                    "letter": letter,
+                    "word": word,
+                    "lemma": "；".join(lemma(x) for x in re.split(r"[;；]", word) if x.strip()),
+                    "full": full,
+                    "short": short,
+                }
+            )
         if len(items) < 4:
             stats["skip_no_meaning"] += 1
             continue
@@ -265,7 +301,7 @@ for path, blocks in parsed:
                 "province": province,
                 "year": b["year"],
                 "section": b["section"],
-                "type": kind_of(point, b["stem"]),
+                "type": qtype,
                 "stem": b["stem"],
                 "point": point,
                 "answer": answer,

@@ -21,28 +21,54 @@ const questions = JSON.parse(fs.readFileSync(SRC, 'utf8'));
 if (!Array.isArray(questions) || !questions.length) die('源数据为空');
 
 const key = (w) => w.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.,;:!?]$/, '');
+const split = (s) => s.split(/[;；]/).map((x) => x.trim()).filter(Boolean);
+
+// 「supreme; adopted」这类双空选项拆成两个词，各自的释义也拆开
+function optionUnits(o) {
+  const parts = split(o.word);
+  if (parts.length <= 1) {
+    return [{ word: o.word, lemma: (o.lemma || o.word).trim(), short: o.short, full: o.full }];
+  }
+  const lemmas = split(o.lemma || o.word);
+  const shorts = split(o.short);
+  const fulls = split(o.full);
+  return parts.map((word, i) => ({
+    word,
+    lemma: lemmas[i] || word,
+    short: shorts[i] || o.short,
+    full: fulls[i] || o.full,
+  }));
+}
+
 const words = new Map();
 for (const q of questions) {
   for (const o of q.options) {
-    const k = key(o.word);
-    if (!k) continue;
-    const prev = words.get(k);
-    if (prev) {
-      if (!prev.types.includes(q.type)) prev.types.push(q.type);
-      prev.count += 1;
-      continue;
+    for (const u of optionUnits(o)) {
+      // 按原形合并：adopted / adopting → adopt，避免同一个词反复出现
+      const lemma = u.lemma || u.word;
+      const k = key(lemma);
+      if (!k) continue;
+      const display = lemma || u.word;
+      const prev = words.get(k);
+      if (prev) {
+        if (!prev.types.includes(q.type)) prev.types.push(q.type);
+        if (!prev.forms.includes(u.word)) prev.forms.push(u.word);
+        prev.count += 1;
+        continue;
+      }
+      words.set(k, {
+        word: display,
+        forms: [u.word],
+        short: u.short,
+        full: u.full,
+        types: [q.type],
+        province: q.province,
+        year: q.year,
+        stem: q.stem,
+        qid: q.id,
+        count: 1,
+      });
     }
-    words.set(k, {
-      word: o.word,
-      short: o.short,
-      full: o.full,
-      types: [q.type],
-      province: q.province,
-      year: q.year,
-      stem: q.stem,
-      qid: q.id,
-      count: 1,
-    });
   }
 }
 
@@ -86,6 +112,7 @@ all.forEach((w, idx) => {
     short: w.short,
     back: w.full,
     tip: `${note} · ${w.qid}`,
+    forms: w.forms,
     distractors: others.map((i) => all[i].short),
     note: w.full,
   });
@@ -98,6 +125,7 @@ all.forEach((w, idx) => {
     prompt: w.short,
     options: [w.word, ...others.map((i) => all[i].word)],
     answer: w.word,
+    forms: w.forms,
     note: `${note} · ${w.qid}`,
   });
 });
@@ -112,7 +140,7 @@ const groups = [...byType.entries()].map(([type, idxs], i) => ({
 const data = {
   generatedAt: new Date().toISOString(),
   total: items.length,
-  counts: { exam: items.length },
+  counts: { exam: all.length }, // 卡片按「词」计数，题目数看 total
   groups,
   items,
 };

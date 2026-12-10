@@ -3,7 +3,16 @@
 ## 当前状态
 
 **最后更新：** 2026-12-10
-**当前功能：** feat-031 词条收集册分类搜索与一键定位（已完成）
+**当前功能：** feat-032 真题辨析词按原形合并去重（已完成）
+
+## 2026-12-10 真题辨析词按原形合并去重（feat-032）
+
+- **用户反馈**：真题的辨析词都在重复
+- **原因**：① 同一词的变形被当成不同词收录（adopt / adopted / adopting、accept / accepted、attack / attacks 等 200 多组）；② 双空选项「superior; adopted」整串当一个词；③ 游戏每个词有英→中 / 中→英两条，收集册卡片墙按题目渲染，同词出现两次
+- **修复**：抽取脚本为每个选项输出 lemma（词典还原、不规则动词表、besides/customs/contents 等独立复数停用表），双空选项逐段取原形与释义；build 脚本按 lemma 合并并按 `；` 拆开双空选项；收集册新增 cardUnits / unitTier，按「一个词一张卡」统计与渲染，英→中与中→英共用最高点亮档；搜索把 forms 纳入匹配，搜 adopted 也能命中 adopt；释义按题型取对应词性（company 从「陪伴」修正为「公司」）
+- **结果**：2076 → **1800 个词**、4152 → **3600 题**；收集册真题册 0/1800，代词组 39 张卡且标题全部唯一，无复合卡
+- **证据**：tsc exit 0；npm run build exit 0（导出 2/2）；headless 实测搜索 adopted 命中 1 条 adopt、分类卡与模式卡 1800 条、开局正常、390px 无溢出、控制台零报错
+- **本次改动文件**：`scripts/extract-exam-discrimination.py`、`scripts/build-exam-recite.mjs`、`src/lib/recite.ts`、`src/components/pages/RecitePage.tsx`、`src/data/exam-discrimination.source.json`、`public/data/exam-recite.json`、`package.json`、`package-lock.json`、`README.md`、`feature_list.json`、`progress.md`
 
 ## 2026-12-10 词条收集册分类搜索与一键定位（feat-031）
 
@@ -261,6 +270,7 @@
 - [x] 非谓语闯关：127 条真题归纳文档 + 三选一闯关与速查表，3.5 上线（feat-029）
 - [x] 真题包含的辨析题：25 省真题抽 912 题 / 2076 词，两种题面速记，3.6 上线（feat-030）
 - [x] 词条收集册搜索：分类 / 全部范围、结果排序与一键定位高亮，3.7 上线（feat-031）
+- [x] 真题辨析词按原形合并去重：1800 词 / 3600 题，收集册一词一卡，3.7.1 修复（feat-032）
 
 ### 进行中
 
