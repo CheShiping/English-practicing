@@ -30,6 +30,10 @@
 | `scripts/build-content.mjs` | 内容管线：解析文章 → `src/data/articles.generated.json` |
 | `scripts/build-cloze.mjs` | 完型管线：解析两份完型 md + `answers/cloze*.json` → `public/data/cloze.json` |
 | `scripts/extract-cloze-pdf.py` | 一次性工具：把 `article/完型/*.pdf` 提取成 markdown（需 PyMuPDF，产物需人工校对） |
+| `article/英语真题Word/*.docx` | 25 省专升本真题只读源（12,981 题），不进入文章管线 |
+| `scripts/extract-exam-discrimination.py` | 一次性工具：只读解析真题 docx，抽出辨析类单选 → `src/data/exam-discrimination.source.json` |
+| `src/data/exam-discrimination.source.json` | 真题辨析词内容源（题源、四个选项词与中文释义） |
+| `scripts/build-exam-recite.mjs` | 真题辨析游戏管线：内容源 → `public/data/exam-recite.json`（每个词两种题面） |
 | `非谓语用法分类-to do与doing.md` | 非谓语闯关唯一内容源：三类表格「词条 / 提示 / 规则 / 题库例句 / 题号」 |
 | `scripts/build-nonfinite.mjs` | 非谓语管线：解析上述 md + `practice.json` 的答案 → `public/data/nonfinite.json` |
 | `src/data/answers/*.json` | 阅读题答案、解析、原文依据；`danxuan.json` 为单选练习答案与考点；`cloze-*.json` 为完型逐空答案与解析 |
@@ -39,12 +43,13 @@
 | `public/data/practice.json` | 单选练习题库（生成产物，按需 fetch） |
 | `public/data/cloze.json` | 完型填空题库（生成产物，按需 fetch） |
 | `public/data/nonfinite.json` | 非谓语闯关题库（生成产物，按需 fetch） |
+| `public/data/exam-recite.json` | 真题辨析速记题库（生成产物，按需 fetch） |
 | `public/dict/` | 离线词典块（生成产物，勿手改） |
 
 ## 内容管线
 
 - **新增/修改文章**：只改 `article/阅读/*.md`，然后跑 `npm run content`；不要手改 `src/data/articles.generated.json`。
-- **目录边界**：`build-content.mjs` 递归扫描 `article/`，但跳过 `语法框架` / `单选` / `完型`；`build-practice.mjs` 依次尝试 `article/单选/` 与顶层，找不到时保留现有 `practice.json`。
+- **目录边界**：`build-content.mjs` 递归扫描 `article/`，但跳过 `语法框架` / `单选` / `完型` / `英语真题Word`；`build-practice.mjs` 依次尝试 `article/单选/` 与顶层，找不到时保留现有 `practice.json`。
 - **文件名决定分类**：映射表在 `scripts/build-content.mjs` 顶部的 `CATEGORY_MAP`；新增分类还需同步 `src/data/article-meta.ts` 的 `CATEGORY_META`。
 - **答案与解析**：写 `src/data/answers/*.json`，按文章 id 与题号 `num` 合并；每项含 `answer`、`explanation`、`evidence`（可定位的英文原句）。
 - **译文**：写 `src/data/translations-part*.json`，键为文章 id，值为按 `blocks` 顺序排列的译文数组，长度必须与 `blocks` 一致。
@@ -54,6 +59,7 @@
 - **完型全文翻译**：写 `src/data/translations-cloze*.json`（键为篇 id，值为与 `blocks` 等长的译文数组），空格处按正确答案翻译、不要跳过；「全文翻译」抽屉里英文行会用正确答案补全并标绿。段数不一致时管线会报警。
 - **完型标注**：复用阅读器的批注存储（`moread.annotations.v1`），`articleId` 用 `cloze:<篇 id>`，偏移以整段 `blocks` 文本为坐标、空格按 `___N___` 宽度计；渲染时按空格胶囊切段，注意一条标注会被切成多段，小圆点只在标注末尾输出一次。
 - **非谓语闯关**：只改根目录 `非谓语用法分类-to do与doing.md` 的三个一级章节（1.1 只接 to / 1.2 只接 doing / 1.3 两者都可）与五列表格，然后跑 `npm run content` 生成 `public/data/nonfinite.json`；题号必须能在 `practice.json` 中找到（答案由管线按字母取回），同一词条不能跨类重复，否则管线报错。
+- **真题辨析速记**：重抽真题用 `python scripts/extract-exam-discrimination.py`（只读 docx，生成 `src/data/exam-discrimination.source.json`），再跑 `npm run content` 生成 `public/data/exam-recite.json`；新分类 `exam` 独立于原有四类，每个词自动生成英→中 / 中→英两种题面，中文释义取自本地词典与真题解析。
 - **词典**：`npm run dict:split` 重建 `public/dict/`，成本高，非必要不跑。
 - `articles.generated.json` 每次生成都会更新 `generatedAt` 时间戳，该文件出现 diff 属正常。
 
@@ -84,7 +90,7 @@
 ## 范围边界
 
 - **一次只做一个功能**：从 `feature_list.json` 挑一个 `in-progress`，或首个依赖已满足的 `not-started` 功能。
-- **不改生成物**：`src/data/articles.generated.json`、`src/data/grammar.generated.json`、`public/data/practice.json`、`public/dict/`、`.next/`、`out/`、`node_modules/`。
+- **不改生成物**：`src/data/articles.generated.json`、`src/data/grammar.generated.json`、`public/data/practice.json`、`public/data/exam-recite.json`、`public/dict/`、`.next/`、`out/`、`node_modules/`。
 - **不回滚用户改动**：已有的未提交修改可能属于用户，只做加法或明确要求的修改。
 - **架构/需求不清**：先查 `README.md` 与 `src/lib/types.ts`；仍不明确就问用户。
 - **范围模糊**：回到 `feature_list.json` 的完成定义收敛。

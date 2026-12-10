@@ -7,7 +7,7 @@ export type Route =
   | { name: 'library'; catId?: string }
   | { name: 'reader'; id: string }
   | { name: 'practice'; tab?: 'wrong' | 'marked' }
-  | { name: 'recite'; view?: 'book' | 'revenge' | 'nonfinite' }
+  | { name: 'recite'; view?: 'book' | 'revenge' | 'nonfinite' | 'exam' }
   | { name: 'cloze'; id?: string }
   | { name: 'grammar' }
   | { name: 'vocab' }
@@ -41,7 +41,9 @@ export function parseRoute(hash: string): Route {
               ? 'revenge'
               : rest[0] === 'nonfinite'
                 ? 'nonfinite'
-                : undefined,
+                : rest[0] === 'exam'
+                  ? 'exam'
+                  : undefined,
       };
     case 'cloze':
       return { name: 'cloze', id: rest[0] };

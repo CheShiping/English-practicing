@@ -3,7 +3,16 @@
 ## 当前状态
 
 **最后更新：** 2026-12-10
-**当前功能：** feat-029 非谓语闯关（已完成）
+**当前功能：** feat-030 真题包含的辨析题（已完成）
+
+## 2026-12-10 真题包含的辨析题（feat-030）
+
+- **用户需求**：把 25 省专升本真题 Word 里的单选辨析题（动词 / 名词 / 词语）涉及的词提取出来，做到游戏上，和原有辨析词分开单开「真题包含的辨析题」，页面两种形式都做（英→中 / 中→英）速记
+- **抽取**：新增 `scripts/extract-exam-discrimination.py`，python-docx 只读解析（tencent-docx 逐份读取约 3 分钟/份，25 份不现实，故用只读解析；未改动任何 Word）；25 省 / 211 套 / 12981 题里抽出 912 道考点含辨析或词义的词汇语法单选，22 省覆盖；四选项词去重 2076 个，释义来自本地 26489 词词典（还原原形、优先动词义）＋全真题解析「X 表示…」索引；源数据 `src/data/exam-discrimination.source.json`
+- **题库**：新增 `scripts/build-exam-recite.mjs` 接入 `npm run content`，生成 `public/data/exam-recite.json` 4152 条（英→中 / 中→英各 2076）、10 个题型分组；`loadRecite` 合并两个题库（旧构建缺真题题库时自动降级）
+- **游戏页**：`ReciteCat` 增加 `exam`，分类卡与模式卡都叫「真题包含的辨析题」，独立路由 `#/recite/exam` 自动只选该分类；收集册第五册可用；干扰项取自同题型真题词；`.rct-cats` 改 auto-fit 容纳第五张卡；`build-content.mjs` 跳过 `英语真题Word` 目录（避免把 README.md 当文章）
+- **证据**：`npx tsc --noEmit` exit 0；`npm run build` exit 0（内容管线无警告，导出 2/2）；headless Chrome 实测 5 张分类卡、模式卡 1 个、真题分类计数 4152、开局题面同时含「选出正确的释义」与「选出对应的单词」、四选项、localStorage 写入 3 条、收集册第五册、390px 无横向溢出；题面切换「两种都练 / 只看英→中 / 只看中→英」生效；控制台无应用报错（仅 Google Fonts 外链超时）
+- **本次改动文件**：`scripts/extract-exam-discrimination.py`（新增）、`scripts/build-exam-recite.mjs`（新增）、`src/data/exam-discrimination.source.json`（新增）、`public/data/exam-recite.json`（新增）、`article/英语真题Word/`（用户提供的真题源）、`src/lib/recite.ts`、`src/lib/router.ts`、`src/components/pages/RecitePage.tsx`、`scripts/build-content.mjs`、`app/recite.css`、`package.json`、`package-lock.json`、`README.md`、`AGENTS.md`、`feature_list.json`、`progress.md`
 
 ## 2026-12-10 非谓语闯关：to do / doing 三类用法（feat-029）
 
@@ -242,6 +251,7 @@
 - [x] 单选背题模式：可切「做题 / 背题」，背题直接显示答案与解析，3.1 上线（feat-025）
 - [x] 移动端划句标记：整句选区工具条避让浏览器复制气泡，单词选区与桌面端保持原位（feat-023）
 - [x] 非谓语闯关：127 条真题归纳文档 + 三选一闯关与速查表，3.5 上线（feat-029）
+- [x] 真题包含的辨析题：25 省真题抽 912 题 / 2076 词，两种题面速记，3.6 上线（feat-030）
 
 ### 进行中
 

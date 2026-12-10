@@ -25,7 +25,7 @@ const PRACTICE_FILES = new Set(['专升本词汇语法试题_单选题']);
 
 // article/ 已按题型分目录：语法笔记、单选与完型题源不进入阅读文章管线，
 // 其余子目录（当前为「阅读」）与顶层 md 都作为文章源。
-const SKIP_DIRS = new Set(['语法框架', '单选', '完型']);
+const SKIP_DIRS = new Set(['语法框架', '单选', '完型', '英语真题Word']);
 
 function collectMarkdown(dir, prefix = '') {
   const out = [];

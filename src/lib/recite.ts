@@ -4,7 +4,7 @@ import { KEYS } from '@/lib/storage';
 import { readJson, writeJson } from '@/lib/storage';
 import { escapeRegExp, todayKey } from '@/lib/utils';
 
-export type ReciteCat = 'phrase' | 'noun' | 'discrim' | 'fixed';
+export type ReciteCat = 'phrase' | 'noun' | 'discrim' | 'fixed' | 'exam';
 
 export interface ReciteItem {
   id: string;
@@ -37,6 +37,7 @@ export const CAT_META: { key: ReciteCat; label: string; note: string }[] = [
   { key: 'noun', label: '名词辨析', note: '按语义场分组，考“同场挑最贴切”' },
   { key: 'discrim', label: '词汇辨析', note: '四词一组，考“想到该用哪个”' },
   { key: 'fixed', label: '固定搭配', note: '介词与动宾搭配，考“顺手”' },
+  { key: 'exam', label: '真题包含的辨析题', note: '各省专升本真题，英→中 / 中→英两种形式' },
 ];
 
 export const SESSION_SIZE = 15;
@@ -89,9 +90,23 @@ export interface ReciteSession {
 
 export function loadRecite(): Promise<ReciteData> {
   const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
-  return fetch(`${base}/data/recite.json`).then((r) => {
-    if (!r.ok) throw new Error(`题库加载失败（${r.status}）`);
-    return r.json() as Promise<ReciteData>;
+  const load = (file: string) =>
+    fetch(`${base}/data/${file}`).then((r) => {
+      if (!r.ok) throw new Error(`题库加载失败（${r.status}）`);
+      return r.json() as Promise<ReciteData>;
+    });
+  return Promise.all([
+    load('recite.json'),
+    load('exam-recite.json').catch(() => null), // 旧构建产物可以没有真题分类
+  ]).then(([main, exam]) => {
+    if (!exam) return main;
+    return {
+      generatedAt: main.generatedAt,
+      total: main.total + exam.total,
+      counts: { ...main.counts, exam: exam.total },
+      groups: [...main.groups, ...exam.groups],
+      items: [...main.items, ...exam.items],
+    };
   });
 }
 

@@ -80,13 +80,14 @@ type Panel = 'setup' | 'book' | 'revenge' | 'nonfinite';
 export default function RecitePage({
   view,
 }: {
-  view?: 'book' | 'revenge' | 'nonfinite';
+  view?: 'book' | 'revenge' | 'nonfinite' | 'exam';
 }) {
   const { toast } = useApp();
   const [data, setData] = useState<ReciteData | null>(null);
   const [phase, setPhase] = useState<Phase>('loading');
   const [error, setError] = useState('');
-  const [cats, setCats] = useState<ReciteCat[]>(['phrase']);
+  const [cats, setCats] = useState<ReciteCat[]>(view === 'exam' ? ['exam'] : ['phrase']);
+  const [examForm, setExamForm] = useState<'all' | 'en2cn' | 'cn2en'>('all');
   const [session, setSession] = useState<ReciteSession | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
@@ -129,6 +130,7 @@ export default function RecitePage({
 
   useEffect(() => {
     if (phase === 'play') return;
+    if (view === 'exam') setCats(['exam']);
     setPanel(
       view === 'book'
         ? 'book'
@@ -182,14 +184,17 @@ export default function RecitePage({
   const start = useCallback(
     (list: ReciteCat[]) => {
       if (!data) return;
-      const pickedItems = pickItems(data.items, getProgress(), list, SESSION_SIZE);
+      const pool = data.items.filter(
+        (i) => i.cat !== 'exam' || examForm === 'all' || i.kind === examForm,
+      );
+      const pickedItems = pickItems(pool, getProgress(), list, SESSION_SIZE);
       if (pickedItems.length < 4) {
         toast('这个分类的题量太少，换一个分类试试');
         return;
       }
       begin(pickedItems.map((i) => i.id), 'arcade', HEARTS, SESSION_SECONDS);
     },
-    [begin, data, toast],
+    [begin, data, examForm, toast],
   );
 
   const startRevenge = useCallback(() => {
@@ -606,6 +611,31 @@ export default function RecitePage({
           </div>
         </section>
 
+        {cats.includes('exam') && (
+          <section className="nf-form-picker" aria-label="真题辨析题面形式">
+            <b>真题辨析题面</b>
+            <div>
+              {(
+                [
+                  { key: 'all', label: '两种都练' },
+                  { key: 'en2cn', label: '只看英→中' },
+                  { key: 'cn2en', label: '只看中→英' },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.key}
+                  className={examForm === f.key ? 'on' : ''}
+                  aria-pressed={examForm === f.key}
+                  onClick={() => setExamForm(f.key)}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+            <span>选中的形式只影响「真题包含的辨析题」，其他分类照常出题</span>
+          </section>
+        )}
+
         <section className="rct-modes">
           <a className="rct-mode" href={hrefFor('/recite/revenge')}>
             <span className="rct-mode-icon">
@@ -625,6 +655,18 @@ export default function RecitePage({
               <b>词条收集册</b>
               <span>
                 已点亮 {litTotal} / {data.total} 条
+              </span>
+            </span>
+            <ArrowRight size={15} />
+          </a>
+          <a className="rct-mode" href={hrefFor('/recite/exam')}>
+            <span className="rct-mode-icon">
+              <Target size={17} />
+            </span>
+            <span className="rct-mode-text">
+              <b>真题包含的辨析题</b>
+              <span>
+                {data.counts.exam || 0} 条 · 英→中 / 中→英两种形式
               </span>
             </span>
             <ArrowRight size={15} />

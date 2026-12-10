@@ -290,6 +290,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-10：新增根目录《非谓语用法分类-to do与doing.md》共 127 条（to 42 / ing 65 / both 20），每条含中文提示、规则、真题挖空句与题号；题号全部可在 practice.json 定位，答案由管线按字母取回。新增 scripts/build-nonfinite.mjs 并接入 npm run content，缺列/题号不存在/同词跨类直接报错。新增 src/components/NonfiniteArena.tsx、#/recite/nonfinite 路由、街机页模式卡、首页 3.5 横幅、app/recite.css 的 .nf-* 样式与 KEYS.nonfinite；README / AGENTS 同步。验证：npx tsc --noEmit exit 0；npm run build exit 0（120 篇 / 588 题、2774 单选、65 篇完型、1264 词块、127 条非谓语，导出 2/2）；headless Chrome 实测闯关页标题与三类计数 42/65/20、街机页模式卡 1 个、开局 12 题、选项 3 个、选错显示正确答案与补全真题句、localStorage moread.nonfinite.v1 写入、空格跳到第 2/12 题、中途退出结算「本轮结束 · 正确率 67% · 最大连击 2」、速查表三组且搜 enjoy 命中 1 条并展开规则与题源、390px scrollWidth==clientWidth、控制台零报错"
+    },
+    {
+      "id": "feat-030",
+      "name": "真题包含的辨析题：真题词两种形式速记（3.6）",
+      "description": "从 article/英语真题Word/ 的 25 省专升本真题 docx 中只读抽取词汇语法类的动词/名词/词语辨析单选，去重成词；在游戏页单开独立分类「真题包含的辨析题」，每个词同时做英→中与中→英两种题面，不与原有辨析词混合。版本升到 3.6.0",
+      "dependencies": [
+        "feat-029"
+      ],
+      "status": "done",
+      "evidence": "2026-12-10：新增 scripts/extract-exam-discrimination.py（python-docx 只读解析，不修改 Word），从 25 省 211 套 / 12981 题里抽出 912 道辨析单选（动词 303 / 名词 180 / 动词短语 179 / 形容词 119 等，22 省），去重 2076 个词，中文释义由本地 26489 词词典与真题解析「X 表示…」索引补全，写出 src/data/exam-discrimination.source.json。新增 scripts/build-exam-recite.mjs 接入 npm run content，生成 public/data/exam-recite.json 共 4152 条（英→中 2076 / 中→英 2076）、10 个题型分组；loadRecite 合并两个题库，ReciteCat 增加 exam，CAT_META 与街机分类卡/模式卡新增「真题包含的辨析题」独立入口 #/recite/exam，收集册支持第五册，rct-cats 改 auto-fit 五卡布局，build-content 跳过英语真题Word 目录避免误收 README.md。验证：npx tsc --noEmit exit 0；npm run build exit 0（内容管线无警告，120 篇 / 588 题、2774 单选、65 篇完型、1264 词块、127 非谓语、4152 真题辨析，导出 2/2）；headless Chrome 实测街机 5 张分类卡与 1 个真题模式卡、进入 #/recite/exam 后只选中真题分类且计数 4152、开局前 3 题同时出现「选出正确的释义」与「选出对应的单词」两种题面且各 4 选项、localStorage moread.recite.v1 写入 3 条、收集册第五册「真题包含的辨析题」可见、390px scrollWidth==clientWidth；题面切换「两种都练 / 只看英→中 / 只看中→英」生效（只看中→英时题面均为「选出对应的单词」）；仅 Google Fonts 外链超时，控制台无应用报错"
     }
   ]
 }
