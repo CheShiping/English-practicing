@@ -13,6 +13,7 @@ import {
   Lock,
   Play,
   RotateCcw,
+  Search,
   Shield,
   Sparkles,
   Target,
@@ -52,6 +53,7 @@ import {
   type Question,
   type ReciteCat,
   type ReciteData,
+  type ReciteItem,
   type ReciteStats,
   type ReciteSession,
   type SessionMode,
@@ -73,6 +75,43 @@ function multiplierOf(combo: number): number {
 function clock(ms: number): string {
   const total = Math.max(0, Math.ceil(ms / 1000));
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+}
+
+function itemTitle(item: ReciteItem): string {
+  return item.front || item.answer || (item.options || [])[0] || '';
+}
+
+function itemSub(item: ReciteItem): string {
+  if (item.front) return item.short || item.back || item.note || '';
+  return [item.prompt, item.short || item.back].filter(Boolean).join('　');
+}
+
+function itemScore(item: ReciteItem, query: string, catLabel: string): number {
+  const title = itemTitle(item).toLowerCase();
+  if (title === query) return 100;
+  if (title.startsWith(query)) return 80;
+  if (title.includes(query)) return 60;
+  if (itemHaystack(item, catLabel).includes(query)) return 40;
+  return 0;
+}
+
+function itemHaystack(item: ReciteItem, catLabel: string): string {
+  return [
+    itemTitle(item),
+    item.front,
+    item.answer,
+    item.prompt,
+    item.short,
+    item.back,
+    item.note,
+    item.tip,
+    item.groupLabel,
+    catLabel,
+    (item.options || []).join(' '),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
 }
 
 type Panel = 'setup' | 'book' | 'revenge' | 'nonfinite';
@@ -103,6 +142,9 @@ export default function RecitePage({
   );
   const [bookCat, setBookCat] = useState<ReciteCat>('phrase');
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [bookQuery, setBookQuery] = useState('');
+  const [bookScopeAll, setBookScopeAll] = useState(false);
+  const [focusId, setFocusId] = useState<string | null>(null);
   const advanceTimer = useRef<number | null>(null);
   const advanceRef = useRef<number | null>(null);
 
@@ -370,6 +412,30 @@ export default function RecitePage({
   if (phase === 'setup' && data && panel === 'book') {
     const sum = catSummary(data.items, progress, bookCat);
     const list = data.groups.filter((g) => g.cat === bookCat);
+    const catLabel = (cat: ReciteCat) => CAT_META.find((c) => c.key === cat)?.label || '';
+    const q = bookQuery.trim().toLowerCase();
+    const scope = bookScopeAll ? data.items : data.items.filter((i) => i.cat === bookCat);
+    const matched = q
+      ? scope
+          .map((i) => ({ item: i, score: itemScore(i, q, catLabel(i.cat)) }))
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .map((x) => x.item)
+      : [];
+    const shown = matched.slice(0, 80);
+    const locate = (item: ReciteItem) => {
+      setBookCat(item.cat);
+      setOpenGroup(item.group);
+      setBookQuery('');
+      setFocusId(item.id);
+      window.setTimeout(() => {
+        document.getElementById(`book-item-${item.id}`)?.scrollIntoView({
+          block: 'center',
+          behavior: 'smooth',
+        });
+      }, 120);
+      window.setTimeout(() => setFocusId(null), 2600);
+    };
     return (
       <div className="page rct-page rct-book">
         <div className="rct-subhead">
@@ -397,6 +463,8 @@ export default function RecitePage({
                 onClick={() => {
                   setBookCat(c.key);
                   setOpenGroup(null);
+                  setBookQuery('');
+                  setFocusId(null);
                 }}
               >
                 <b>{c.label}</b>
@@ -408,16 +476,76 @@ export default function RecitePage({
           })}
         </div>
 
-        <div className="rct-book-sum">
-          当前这一册点亮 {sum.lit} / {sum.total} 条，已收徽章 {sum.badge} / {sum.groups.length} 个
+        <div className="rct-book-search">
+          <Search size={16} />
+          <input
+            value={bookQuery}
+            onChange={(e) => setBookQuery(e.target.value)}
+            placeholder="搜词条、释义或题源，点结果一键定位"
+            aria-label="搜索词条"
+          />
+          {bookQuery && (
+            <button className="rct-search-clear" aria-label="清空搜索" onClick={() => setBookQuery('')}>
+              <X size={14} />
+            </button>
+          )}
+          <span className="rct-scope-label">范围</span>
+          <button
+            className={bookScopeAll ? 'rct-scope on' : 'rct-scope'}
+            aria-pressed={bookScopeAll}
+            onClick={() => setBookScopeAll((v) => !v)}
+          >
+            {bookScopeAll ? '全部分类' : '当前分类'}
+          </button>
         </div>
 
+        <div className="rct-book-sum">
+          {q
+            ? `在${bookScopeAll ? '全部分类' : `「${catLabel(bookCat)}」`}中搜到 ${matched.length} 条${matched.length > shown.length ? `，先显示前 ${shown.length} 条` : ''}`
+            : `当前这一册点亮 ${sum.lit} / ${sum.total} 条，已收徽章 ${sum.badge} / ${sum.groups.length} 个`}
+        </div>
+
+        {q ? (
+          <div className="rct-search-results">
+            {shown.map((i) => {
+              const tier = cardTier(progress[i.id]);
+              return (
+                <button key={i.id} className="rct-search-row" onClick={() => locate(i)}>
+                  <span className="rct-search-main">
+                    <b>{itemTitle(i)}</b>
+                    <span>{itemSub(i) || '—'}</span>
+                  </span>
+                  <span className="rct-search-meta">
+                    {catLabel(i.cat)} · {i.groupLabel.replace(/^\d+\.\s*/, '')}
+                  </span>
+                  <span className="rct-carditem-dots" aria-label={`点亮 ${tier} / 3`}>
+                    {[1, 2, 3].map((n) => (
+                      <i key={n} className={n <= tier ? 'on' : ''} />
+                    ))}
+                  </span>
+                  <ArrowRight size={14} />
+                </button>
+              );
+            })}
+            {matched.length === 0 && (
+              <div className="rct-empty">
+                <Search size={24} />
+                <b>没有找到这个词</b>
+                <p>换个拼写或释义试试；也可以切到「全部分类」再搜。</p>
+              </div>
+            )}
+          </div>
+        ) : (
         <div className="rct-groups">
           {list.map((g) => {
             const gp = groupProgress(data.items, progress, g.id);
             const open = openGroup === g.id;
             return (
-              <div key={g.id} className={gp.badge ? 'rct-group badge' : 'rct-group'}>
+              <div
+                key={g.id}
+                id={`book-group-${g.id}`}
+                className={gp.badge ? 'rct-group badge' : 'rct-group'}
+              >
                 <button
                   className="rct-group-head"
                   aria-expanded={open}
@@ -440,12 +568,15 @@ export default function RecitePage({
                       .filter((i) => i.group === g.id)
                       .map((i) => {
                         const tier = cardTier(progress[i.id]);
-                        const title = i.front || (i.options || []).join(' · ') || i.answer || '';
-                        const sub = i.short || i.back || i.note || '';
                         return (
-                          <div key={i.id} className={`rct-carditem t${tier}`} title={i.back || i.note}>
-                            <b>{title}</b>
-                            <span>{sub}</span>
+                          <div
+                            key={i.id}
+                            id={`book-item-${i.id}`}
+                            className={`rct-carditem t${tier}${focusId === i.id ? ' focus' : ''}`}
+                            title={i.back || i.note}
+                          >
+                            <b>{itemTitle(i)}</b>
+                            <span>{itemSub(i) || '—'}</span>
                             <span className="rct-carditem-dots" aria-label={`点亮 ${tier} / 3`}>
                               {[1, 2, 3].map((n) => (
                                 <i key={n} className={n <= tier ? 'on' : ''} />
@@ -460,6 +591,7 @@ export default function RecitePage({
             );
           })}
         </div>
+        )}
       </div>
     );
   }
