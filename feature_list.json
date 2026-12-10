@@ -330,6 +330,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-10：build-exam-recite.mjs 的分组键从 lemma 改回 word（只合并完全相同的拼写），词形独立保留；保留双空选项按「；」拆开。RecitePage 的 itemHaystack 移除 tip / note / options / forms，搜索只匹配词条与释义，避免搜 accepted 带出同题的 finally / formerly / partly / widely。recite.ts 的 cardUnits / unitTier 继续按 exam 分类的 front||answer 折叠英→中与中→英。结果：2040 个拼写 / 4080 题（英→中 2040 / 中→英 2040），收集册真题册 0/2040，代词组 40 张卡、标题 40 个唯一，无重复卡。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；headless 实测 tab 0/2040、卡片 40/40 唯一、搜 accepted 仅 1 条并定位成功、无控制台报错"
+    },
+    {
+      "id": "feat-034",
+      "name": "全站回到顶部按钮（3.7.3）",
+      "description": "新增全局悬浮「回到顶部」按钮：滚过 480px 后出现，点击平滑回顶；顶部时隐藏且不可聚焦；移动端避让底部导航，支持减少动效偏好。",
+      "dependencies": [
+        "feat-033"
+      ],
+      "status": "done",
+      "evidence": "2026-12-10：新增 src/components/BackToTop.tsx（scroll 监听、prefers-reduced-motion 判断），AppShell 全局挂载；app/globals.css 新增 .back-top 样式、显示/隐藏过渡、hover 与 focus-visible、980px 下抬到底部导航上方（bottom 78px），reduced-motion 关闭过渡。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；headless 实测顶部 scrollY=0 时按钮隐藏且 aria-hidden=true，滚到 900 后 1 个按钮出现、aria-label=回到顶部、桌面位置 (1212,828)，点击后 scrollY 回到 0 且按钮隐藏；390px 下按钮底部 766、底部导航顶部 783（留 17px 间距），页面无横向溢出；控制台零报错"
     }
   ]
 }

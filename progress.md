@@ -3,7 +3,14 @@
 ## 当前状态
 
 **最后更新：** 2026-12-10
-**当前功能：** feat-033 收集册按拼写去重、词形保持独立（已完成）
+**当前功能：** feat-034 全站回到顶部按钮（已完成）
+
+## 2026-12-10 全站回到顶部按钮（feat-034）
+
+- **用户需求**：提供一个一键回到顶部的按钮
+- **实现**：新增 `src/components/BackToTop.tsx`，全局挂在 AppShell；滚动超过 480px 出现，点击平滑回顶；顶部时 `aria-hidden=true` 且 `tabIndex=-1`；移动端 bottom 抬到 78px 避让底部导航；支持 `prefers-reduced-motion` 关闭动画；`.back-top` 使用主题变量、hover 与 focus-visible
+- **证据**：tsc exit 0；npm run build exit 0（导出 2/2）；headless 实测顶部隐藏、滚到 900 出现、桌面按钮 (1212,828)、点击后 scrollY=0 并隐藏；390px 按钮底部 766 / 底栏顶部 783，无横向溢出；控制台零报错
+- **本次改动文件**：`src/components/BackToTop.tsx`（新增）、`src/components/AppShell.tsx`、`app/globals.css`、`README.md`、`feature_list.json`、`progress.md`、`package.json`、`package-lock.json`
 
 ## 2026-12-10 收集册按拼写去重、词形保持独立（feat-033）
 
@@ -280,6 +287,7 @@
 - [x] 词条收集册搜索：分类 / 全部范围、结果排序与一键定位高亮，3.7 上线（feat-031）
 - [x] 真题辨析词按原形合并去重：1800 词 / 3600 题，收集册一词一卡，3.7.1（feat-032，后按用户口径调整）
 - [x] 收集册去重修正：词形独立保留 2040 个拼写 / 4080 题，同拼写只显示一张卡，3.7.2（feat-033）
+- [x] 全站回到顶部按钮：滚过一屏出现、平滑回顶、移动端避让底栏，3.7.3（feat-034）
 
 ### 进行中
 
