@@ -30,12 +30,15 @@
 | `scripts/build-content.mjs` | 内容管线：解析文章 → `src/data/articles.generated.json` |
 | `scripts/build-cloze.mjs` | 完型管线：解析两份完型 md + `answers/cloze*.json` → `public/data/cloze.json` |
 | `scripts/extract-cloze-pdf.py` | 一次性工具：把 `article/完型/*.pdf` 提取成 markdown（需 PyMuPDF，产物需人工校对） |
+| `非谓语用法分类-to do与doing.md` | 非谓语闯关唯一内容源：三类表格「词条 / 提示 / 规则 / 题库例句 / 题号」 |
+| `scripts/build-nonfinite.mjs` | 非谓语管线：解析上述 md + `practice.json` 的答案 → `public/data/nonfinite.json` |
 | `src/data/answers/*.json` | 阅读题答案、解析、原文依据；`danxuan.json` 为单选练习答案与考点；`cloze-*.json` 为完型逐空答案与解析 |
 | `src/data/cloze-meta.ts` | 完型中文小标题（英文标题由管线取首句生成） |
 | `src/data/translations-cloze*.json` | 完型逐段中文译文，空格按正确答案翻译 |
 | `src/data/translations-part*.json` | 逐段中文译文，数组下标对应 `blocks` 索引 |
 | `public/data/practice.json` | 单选练习题库（生成产物，按需 fetch） |
 | `public/data/cloze.json` | 完型填空题库（生成产物，按需 fetch） |
+| `public/data/nonfinite.json` | 非谓语闯关题库（生成产物，按需 fetch） |
 | `public/dict/` | 离线词典块（生成产物，勿手改） |
 
 ## 内容管线
@@ -50,6 +53,7 @@
 - **完型答案完整性**：每篇每个空都要有 `a`（A-D）与 `n`（中文解析），管线会逐空报「无答案 / 选项数不对」；交卷页的「原句」由管线自动从正文截取。
 - **完型全文翻译**：写 `src/data/translations-cloze*.json`（键为篇 id，值为与 `blocks` 等长的译文数组），空格处按正确答案翻译、不要跳过；「全文翻译」抽屉里英文行会用正确答案补全并标绿。段数不一致时管线会报警。
 - **完型标注**：复用阅读器的批注存储（`moread.annotations.v1`），`articleId` 用 `cloze:<篇 id>`，偏移以整段 `blocks` 文本为坐标、空格按 `___N___` 宽度计；渲染时按空格胶囊切段，注意一条标注会被切成多段，小圆点只在标注末尾输出一次。
+- **非谓语闯关**：只改根目录 `非谓语用法分类-to do与doing.md` 的三个一级章节（1.1 只接 to / 1.2 只接 doing / 1.3 两者都可）与五列表格，然后跑 `npm run content` 生成 `public/data/nonfinite.json`；题号必须能在 `practice.json` 中找到（答案由管线按字母取回），同一词条不能跨类重复，否则管线报错。
 - **词典**：`npm run dict:split` 重建 `public/dict/`，成本高，非必要不跑。
 - `articles.generated.json` 每次生成都会更新 `generatedAt` 时间戳，该文件出现 diff 属正常。
 

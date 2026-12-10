@@ -57,6 +57,7 @@ import {
   type SessionMode,
 } from '@/lib/recite';
 import { lastNDays, percent } from '@/lib/utils';
+import NonfiniteArena from '@/components/NonfiniteArena';
 
 type Phase = 'loading' | 'setup' | 'play' | 'result' | 'error';
 
@@ -74,9 +75,13 @@ function clock(ms: number): string {
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
 }
 
-type Panel = 'setup' | 'book' | 'revenge';
+type Panel = 'setup' | 'book' | 'revenge' | 'nonfinite';
 
-export default function RecitePage({ view }: { view?: 'book' | 'revenge' }) {
+export default function RecitePage({
+  view,
+}: {
+  view?: 'book' | 'revenge' | 'nonfinite';
+}) {
   const { toast } = useApp();
   const [data, setData] = useState<ReciteData | null>(null);
   const [phase, setPhase] = useState<Phase>('loading');
@@ -92,7 +97,9 @@ export default function RecitePage({ view }: { view?: 'book' | 'revenge' }) {
   const [summary, setSummary] = useState<{ session: ReciteSession; questions: Question[] } | null>(
     null,
   );
-  const [panel, setPanel] = useState<Panel>(view === 'book' ? 'book' : view === 'revenge' ? 'revenge' : 'setup');
+  const [panel, setPanel] = useState<Panel>(
+    view === 'book' ? 'book' : view === 'revenge' ? 'revenge' : view === 'nonfinite' ? 'nonfinite' : 'setup',
+  );
   const [bookCat, setBookCat] = useState<ReciteCat>('phrase');
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const advanceTimer = useRef<number | null>(null);
@@ -122,7 +129,15 @@ export default function RecitePage({ view }: { view?: 'book' | 'revenge' }) {
 
   useEffect(() => {
     if (phase === 'play') return;
-    setPanel(view === 'book' ? 'book' : view === 'revenge' ? 'revenge' : 'setup');
+    setPanel(
+      view === 'book'
+        ? 'book'
+        : view === 'revenge'
+          ? 'revenge'
+          : view === 'nonfinite'
+            ? 'nonfinite'
+            : 'setup',
+    );
   }, [view, phase]);
 
   const byId = useMemo(() => {
@@ -341,6 +356,10 @@ export default function RecitePage({ view }: { view?: 'book' | 'revenge' }) {
         </div>
       </div>
     );
+  }
+
+  if (phase === 'setup' && panel === 'nonfinite') {
+    return <NonfiniteArena />;
   }
 
   if (phase === 'setup' && data && panel === 'book') {
@@ -607,6 +626,16 @@ export default function RecitePage({ view }: { view?: 'book' | 'revenge' }) {
               <span>
                 已点亮 {litTotal} / {data.total} 条
               </span>
+            </span>
+            <ArrowRight size={15} />
+          </a>
+          <a className="rct-mode" href={hrefFor('/recite/nonfinite')}>
+            <span className="rct-mode-icon">
+              <BookOpen size={17} />
+            </span>
+            <span className="rct-mode-text">
+              <b>非谓语闯关</b>
+              <span>只接 to do / doing / 两者都可，三选一判断</span>
             </span>
             <ArrowRight size={15} />
           </a>

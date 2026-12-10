@@ -149,6 +149,17 @@ export default function HomePage() {
         </a>
       </section>
 
+      <section className="cloze-banner recite-banner" aria-label="3.5 新增非谓语闯关">
+        <div>
+          <span className="eyebrow">New in 3.5 · Non-finite verbs</span>
+          <h2>非谓语闯关上线：to do 还是 doing，三选一判断</h2>
+          <p>从题库真题归纳 127 条用法：只接 to do、只接 doing、两者都可（含义有别）。答错的下一轮优先出现。</p>
+        </div>
+        <a className="btn primary" href={hrefFor('/recite/nonfinite')}>
+          去闯关 <ArrowRight size={15} />
+        </a>
+      </section>
+
       <section className="stat-strip" aria-label="学习概览">
         <div className="stat-cell">
           <b>{articles.length}</b>

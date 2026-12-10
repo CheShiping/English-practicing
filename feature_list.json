@@ -280,6 +280,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-09：lib/recite.ts 增加 revengePool / pickRevenge / poolSize / cardTier / groupProgress / catSummary 与 REVENGE_SIZE、REVENGE_COIN、BADGE_RATIO，ReciteSession 增加 mode（旧存档默认 arcade）；router 增加 #/recite/book 与 #/recite/revenge；RecitePage 增加 book / revenge 两个面板块，HUD 在复仇关隐藏心与倒计时并显示「复仇关 · 不扣心」，结算页切换成「清算结束 / 已清掉 / 池子剩余」；app/recite.css 增加模式入口、收集册、卡片墙、复仇关与空态样式，并清掉一次误重复的整段样式。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；headless Chrome——setup 两个入口显示「3 条等着你清算 / 已点亮 3 / 1264 条」，收集册四册读数 3/304、0/235、0/389、0/336，展开 break 组 8 张卡其中 3 张金卡，复仇关列 3 条并可从入口开局，复仇局无 hearts/无 timer 且显示「复仇关 · 不扣心」，答对 +5 金币且侧栏「已清掉 1 条」，结算「清算结束 / 清掉 1 条，复仇池还剩 2 条 / 已清掉 1 · 池子剩余 2 · 金币 +5」，控制台零报错，390px 收集册单列卡片且无横向溢出"
+    },
+    {
+      "id": "feat-029",
+      "name": "非谓语闯关：to do / doing 三类用法（3.5）",
+      "description": "从 2774 道单选题里抽出非谓语相关题目，按「只接 to do / 只接 doing / 两者都可（含义有别）」三类整理成文档；在游戏页新增独立闯关模式：三选一判断、12 题一轮、三颗心、错题优先、三类速查表，进度存 localStorage。版本升到 3.5.0",
+      "dependencies": [
+        "feat-028"
+      ],
+      "status": "done",
+      "evidence": "2026-12-10：新增根目录《非谓语用法分类-to do与doing.md》共 127 条（to 42 / ing 65 / both 20），每条含中文提示、规则、真题挖空句与题号；题号全部可在 practice.json 定位，答案由管线按字母取回。新增 scripts/build-nonfinite.mjs 并接入 npm run content，缺列/题号不存在/同词跨类直接报错。新增 src/components/NonfiniteArena.tsx、#/recite/nonfinite 路由、街机页模式卡、首页 3.5 横幅、app/recite.css 的 .nf-* 样式与 KEYS.nonfinite；README / AGENTS 同步。验证：npx tsc --noEmit exit 0；npm run build exit 0（120 篇 / 588 题、2774 单选、65 篇完型、1264 词块、127 条非谓语，导出 2/2）；headless Chrome 实测闯关页标题与三类计数 42/65/20、街机页模式卡 1 个、开局 12 题、选项 3 个、选错显示正确答案与补全真题句、localStorage moread.nonfinite.v1 写入、空格跳到第 2/12 题、中途退出结算「本轮结束 · 正确率 67% · 最大连击 2」、速查表三组且搜 enjoy 命中 1 条并展开规则与题源、390px scrollWidth==clientWidth、控制台零报错"
     }
   ]
 }

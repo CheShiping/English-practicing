@@ -24,6 +24,7 @@ export const KEYS = {
   recite: PREFIX + 'recite.v1',
   reciteSession: PREFIX + 'recite.session.v1',
   reciteStats: PREFIX + 'recite.stats.v1',
+  nonfinite: PREFIX + 'nonfinite.v1',
 } as const;
 
 const memory = new Map<string, string>();

@@ -2,8 +2,17 @@
 
 ## 当前状态
 
-**最后更新：** 2026-12-09
-**当前功能：** feat-028 词条收集册 + 复仇关（已完成）
+**最后更新：** 2026-12-10
+**当前功能：** feat-029 非谓语闯关（已完成）
+
+## 2026-12-10 非谓语闯关：to do / doing 三类用法（feat-029）
+
+- **用户需求**：从题库里看非谓语「只用 to do / 只用 doing / 两者都可」的情况，总结成文档，并做到网站游戏页；确认后选择「新增闯关小游戏」的呈现形式
+- **内容梳理**：扫描 2774 道单选题，其中「非谓语」子类 303 道、含 to/doing 对照选项 171 道、解释里谈到不定式或动名词 332 道；按三类归纳 127 条，写成根目录《非谓语用法分类-to do与doing.md》，每条含词条、中文提示、规则、题库挖空例句与题号（只接 to 42 / 只接 doing 65 / 两者都可 20）
+- **数据管线**：新增 `scripts/build-nonfinite.mjs`，解析三个一级章节的五列表格，按题号从 `practice.json` 取回正确选项填入「补全句」；缺列、题号不存在、同词跨类重复直接报错；接入 `npm run content` 生成 `public/data/nonfinite.json`，不改生成物
+- **玩法**：路由 `#/recite/nonfinite`（view='nonfinite'），街机页模式卡与首页 3.5 横幅可达；`NonfiniteArena` 独立组件，一轮 12 题、三颗心、三选一判断，答对 900ms 自动下一题、答错留原地看规则与补全真题、扣完心结算；键盘 1-3 / 空格；进度存 `moread.nonfinite.v1`，答错过下一轮优先出现；另有可搜索的三类速查表
+- **证据**：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2，日志含「非谓语闯关 127 条」）；headless Chrome 实测标题与 42/65/20 计数、模式卡 1 个、开局 12 题与 3 选项、反馈含正确答案与补全句、localStorage 写入、空格到第 2/12 题、结算「本轮结束 · 67% · 连击 2」、速查表三组且搜 enjoy 命中 1 条、390px 无横向溢出、控制台零报错
+- **本次改动文件**：`非谓语用法分类-to do与doing.md`（新增）、`scripts/build-nonfinite.mjs`（新增）、`src/components/NonfiniteArena.tsx`（新增）、`src/components/pages/RecitePage.tsx`、`src/components/pages/HomePage.tsx`、`src/lib/router.ts`、`src/lib/storage.ts`、`app/recite.css`、`package.json`、`README.md`、`AGENTS.md`、`feature_list.json`、`progress.md`
 
 ## 2026-12-09 词条收集册 + 复仇关（feat-028）
 
@@ -232,6 +241,7 @@
 - [x] 完型填空：65 篇 / 1065 空题库、内联空格作答页、答题卡与结果页，3.0 上线（feat-024）
 - [x] 单选背题模式：可切「做题 / 背题」，背题直接显示答案与解析，3.1 上线（feat-025）
 - [x] 移动端划句标记：整句选区工具条避让浏览器复制气泡，单词选区与桌面端保持原位（feat-023）
+- [x] 非谓语闯关：127 条真题归纳文档 + 三选一闯关与速查表，3.5 上线（feat-029）
 
 ### 进行中
 
