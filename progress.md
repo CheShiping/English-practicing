@@ -3,7 +3,15 @@
 ## 当前状态
 
 **最后更新：** 2026-12-10
-**当前功能：** feat-032 真题辨析词按原形合并去重（已完成）
+**当前功能：** feat-033 收集册按拼写去重、词形保持独立（已完成）
+
+## 2026-12-10 收集册按拼写去重、词形保持独立（feat-033）
+
+- **用户口径**：adopt / adopted / adopting、accept / accepted 作为不同词收录是对的，不要按原形合并；只需要修「收集册里看起来重复」
+- **修正**：`build-exam-recite.mjs` 分组键从 lemma 改回 word，只合并完全相同的拼写，词形全部保留；双空选项仍拆开；`cardUnits / unitTier` 继续把 exam 分类的英→中与中→英折叠成一张卡；搜索去掉 tip / note / options / forms，只匹配词条与释义，搜 accepted 不再带出同题的 finally / formerly / partly / widely
+- **结果**：2040 个拼写 / 4080 题（英→中与中→英各 2040）；收集册真题册 0/2040，代词组 40 张卡且标题 40 个唯一；搜 accepted 仅 1 条并定位成功
+- **证据**：tsc exit 0；npm run build exit 0（导出 2/2）；headless 实测上述计数、卡片唯一性、搜索结果与定位，控制台零报错
+- **本次改动文件**：`scripts/build-exam-recite.mjs`、`src/components/pages/RecitePage.tsx`、`src/lib/recite.ts`（沿用）、`public/data/exam-recite.json`、`README.md`、`AGENTS.md`、`feature_list.json`、`progress.md`、`package.json`、`package-lock.json`
 
 ## 2026-12-10 真题辨析词按原形合并去重（feat-032）
 
@@ -270,7 +278,8 @@
 - [x] 非谓语闯关：127 条真题归纳文档 + 三选一闯关与速查表，3.5 上线（feat-029）
 - [x] 真题包含的辨析题：25 省真题抽 912 题 / 2076 词，两种题面速记，3.6 上线（feat-030）
 - [x] 词条收集册搜索：分类 / 全部范围、结果排序与一键定位高亮，3.7 上线（feat-031）
-- [x] 真题辨析词按原形合并去重：1800 词 / 3600 题，收集册一词一卡，3.7.1 修复（feat-032）
+- [x] 真题辨析词按原形合并去重：1800 词 / 3600 题，收集册一词一卡，3.7.1（feat-032，后按用户口径调整）
+- [x] 收集册去重修正：词形独立保留 2040 个拼写 / 4080 题，同拼写只显示一张卡，3.7.2（feat-033）
 
 ### 进行中
 

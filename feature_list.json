@@ -320,6 +320,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-10：extract-exam-discrimination.py 为每个选项输出 lemma（按词典还原、不规则动词表、独立复数停用词表 besides/customs/contents 等），双空选项逐段取原形与释义；dict_meaning 增加词性提示（名词取 n.、动词取 v.、形容词取 a. 等），kind_of 改为按题型词最先出现位置定性（company 不再取到「陪伴」）。build-exam-recite.mjs 按 lemma 合并、拆开「superior; adopted」类双空选项，1800 个词 / 3600 题（英→中与中→英各 1800），保留 forms 供搜索变形词。recite.ts 新增 cardUnits / unitTier，groupProgress / catSummary 对 exam 按词计数；RecitePage 卡片墙与搜索结果按词去重，英→中与中→英共用一张卡的最高点亮档。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；headless 实测收集册「真题包含的辨析题」0/1800、代词组 39 张卡且标题 39 个唯一、无「a; b」复合卡；搜索 adopted 命中 1 条「adopt」；游戏分类卡与模式卡显示 1800 条、开局正常出「选出正确的释义」；390px 无横向溢出、控制台零报错"
+    },
+    {
+      "id": "feat-033",
+      "name": "收集册按拼写去重、词形保持独立（3.7.2）",
+      "description": "按用户口径修正：adopt / adopted / adopting 等词形应各自成条，不做原形合并；只修收集册重复——同一拼写的英→中与中→英只显示一张卡，搜索不再因题源句子把同题其他选项带出来。",
+      "dependencies": [
+        "feat-032"
+      ],
+      "status": "done",
+      "evidence": "2026-12-10：build-exam-recite.mjs 的分组键从 lemma 改回 word（只合并完全相同的拼写），词形独立保留；保留双空选项按「；」拆开。RecitePage 的 itemHaystack 移除 tip / note / options / forms，搜索只匹配词条与释义，避免搜 accepted 带出同题的 finally / formerly / partly / widely。recite.ts 的 cardUnits / unitTier 继续按 exam 分类的 front||answer 折叠英→中与中→英。结果：2040 个拼写 / 4080 题（英→中 2040 / 中→英 2040），收集册真题册 0/2040，代词组 40 张卡、标题 40 个唯一，无重复卡。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；headless 实测 tab 0/2040、卡片 40/40 唯一、搜 accepted 仅 1 条并定位成功、无控制台报错"
     }
   ]
 }

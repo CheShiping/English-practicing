@@ -44,11 +44,10 @@ const words = new Map();
 for (const q of questions) {
   for (const o of q.options) {
     for (const u of optionUnits(o)) {
-      // 按原形合并：adopted / adopting → adopt，避免同一个词反复出现
-      const lemma = u.lemma || u.word;
-      const k = key(lemma);
+      // 词形保持独立：adopt / adopted / adopting 各自成条，只合并完全相同的拼写
+      const k = key(u.word);
       if (!k) continue;
-      const display = lemma || u.word;
+      const display = u.word;
       const prev = words.get(k);
       if (prev) {
         if (!prev.types.includes(q.type)) prev.types.push(q.type);

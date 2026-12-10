@@ -104,12 +104,8 @@ function itemHaystack(item: ReciteItem, catLabel: string): string {
     item.prompt,
     item.short,
     item.back,
-    item.note,
-    item.tip,
     item.groupLabel,
     catLabel,
-    (item.options || []).join(' '),
-    (item.forms || []).join(' '),
   ]
     .filter(Boolean)
     .join(' ')
@@ -484,7 +480,7 @@ export default function RecitePage({
           <input
             value={bookQuery}
             onChange={(e) => setBookQuery(e.target.value)}
-            placeholder="搜词条、释义或题源，点结果一键定位"
+            placeholder="搜词条或释义，点结果一键定位"
             aria-label="搜索词条"
           />
           {bookQuery && (

@@ -59,7 +59,7 @@
 - **完型全文翻译**：写 `src/data/translations-cloze*.json`（键为篇 id，值为与 `blocks` 等长的译文数组），空格处按正确答案翻译、不要跳过；「全文翻译」抽屉里英文行会用正确答案补全并标绿。段数不一致时管线会报警。
 - **完型标注**：复用阅读器的批注存储（`moread.annotations.v1`），`articleId` 用 `cloze:<篇 id>`，偏移以整段 `blocks` 文本为坐标、空格按 `___N___` 宽度计；渲染时按空格胶囊切段，注意一条标注会被切成多段，小圆点只在标注末尾输出一次。
 - **非谓语闯关**：只改根目录 `非谓语用法分类-to do与doing.md` 的三个一级章节（1.1 只接 to / 1.2 只接 doing / 1.3 两者都可）与五列表格，然后跑 `npm run content` 生成 `public/data/nonfinite.json`；题号必须能在 `practice.json` 中找到（答案由管线按字母取回），同一词条不能跨类重复，否则管线报错。
-- **真题辨析速记**：重抽真题用 `python scripts/extract-exam-discrimination.py`（只读 docx，生成 `src/data/exam-discrimination.source.json`），再跑 `npm run content` 生成 `public/data/exam-recite.json`；新分类 `exam` 独立于原有四类，每个词自动生成英→中 / 中→英两种题面，中文释义取自本地词典与真题解析。选项必须带 `lemma`（原形）并按 `lemma` 合并，双空选项用 `；` 拆开，否则同一词会以变形形式重复；收集册按「一个词一张卡」展示，两种题面共用点亮档。
+- **真题辨析速记**：重抽真题用 `python scripts/extract-exam-discrimination.py`（只读 docx，生成 `src/data/exam-discrimination.source.json`），再跑 `npm run content` 生成 `public/data/exam-recite.json`；新分类 `exam` 独立于原有四类，每个词自动生成英→中 / 中→英两种题面，中文释义取自本地词典与真题解析。选项保留各自拼写（adopt / adopted / adopting 分开收录），只合并完全相同的拼写；双空选项用 `；` 拆开；收集册按拼写去重，同一拼写的英→中与中→英共用一张卡与点亮档，搜索只匹配词条与释义。
 - **词典**：`npm run dict:split` 重建 `public/dict/`，成本高，非必要不跑。
 - `articles.generated.json` 每次生成都会更新 `generatedAt` 时间戳，该文件出现 diff 属正常。
 
