@@ -960,6 +960,26 @@ html[data-theme='dark'] .hero-paper-text .hl {
   max-width: 520px;
 }
 
+.banner-sub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--accent);
+  padding-bottom: 1px;
+  transition: color 140ms ease;
+}
+.banner-sub-link:hover {
+  color: var(--accent-deep);
+}
+.banner-sub-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 @media (max-width: 640px) {
   .cloze-banner {
     flex-direction: column;

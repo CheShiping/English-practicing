@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BarChart3,
   BookOpen,
   Check,
   Coins,
@@ -668,6 +669,15 @@ export default function RecitePage({
             </p>
           </div>
           <div className="rct-head-side">
+            <a
+              className="rct-stats-link"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tools/cloze-vocab-stats.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="真题完形填空高频词汇与固定搭配统计（新窗口打开）"
+            >
+              <BarChart3 size={15} /> 高频统计
+            </a>
             <div className="rct-coin">
               <Coins size={15} /> {stats?.coins || 0}
             </div>

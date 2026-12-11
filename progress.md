@@ -421,3 +421,17 @@
 ## 给下一会话的备注
 
 本次提交后工作树应保持干净；开工前先 `git status --short` 确认。
+
+
+## 2026-12-11 真题完形词汇统计页接入站点
+
+- 目标：让独立统计页能在「大网站」里访问，词块街机页有跳转按钮。
+- 澄清：用户说的「游戏那页」= 背诵页（词块街机）；接入方式 = 文件放进 public 走站内路径。
+- 产出：
+  - `public/tools/cloze-vocab-stats.html` 与 `cloze-vocab-stats.md`（从仓库根目录同名中文文件复制）
+  - `src/components/pages/RecitePage.tsx`：顶部加「高频统计」按钮（BarChart3，target=_blank，rel=noopener noreferrer，href 带 NEXT_PUBLIC_BASE_PATH）
+  - `src/components/pages/HomePage.tsx`：词块街机横幅加次级入口「真题完形填空高频词与固定搭配统计」
+  - `app/recite.css`：`.rct-stats-link` 药丸样式 + hover/focus-visible
+  - `app/globals.css`：`.banner-sub-link` 虚线下划线条目 + hover/focus-visible
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2），`out/tools/` 含两文件；浏览器实测背诵页按钮存在且点击后新标签打开统计页（400 行、8 标签、指南在），首页横幅入口存在，控制台 0 错误。
+- 说明：`npm run build` 更新了 7 个生成物的 `generatedAt`，内容未变，未纳入提交。

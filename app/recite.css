@@ -33,7 +33,8 @@
 }
 
 .rct-coin,
-.rct-streak {
+.rct-streak,
+.rct-stats-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -44,6 +45,21 @@
   font-size: 13px;
   color: var(--ink-2);
   box-shadow: var(--shadow-sm);
+}
+
+.rct-stats-link {
+  text-decoration: none;
+  border-color: var(--line-strong);
+  color: var(--accent);
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.rct-stats-link:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.rct-stats-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .rct-coin svg {
