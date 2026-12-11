@@ -45,6 +45,8 @@
 | `public/data/nonfinite.json` | 非谓语闯关题库（生成产物，按需 fetch） |
 | `public/data/exam-recite.json` | 真题辨析速记题库（生成产物，按需 fetch） |
 | `public/dict/` | 离线词典块（生成产物，勿手改） |
+| `真题短语提炼/<省份>.md` | 真题重难点短语/词汇提炼文档：一省一文档、逐年累积；纯交付物，不进内容管线 |
+| `article/2027专升本英语你还在背单词吗.md` | 4449 词大纲词表：判定「超纲」的唯一基准 |
 
 ## 内容管线
 
@@ -60,6 +62,9 @@
 - **完型标注**：复用阅读器的批注存储（`moread.annotations.v1`），`articleId` 用 `cloze:<篇 id>`，偏移以整段 `blocks` 文本为坐标、空格按 `___N___` 宽度计；渲染时按空格胶囊切段，注意一条标注会被切成多段，小圆点只在标注末尾输出一次。
 - **非谓语闯关**：只改根目录 `非谓语用法分类-to do与doing.md` 的三个一级章节（1.1 只接 to / 1.2 只接 doing / 1.3 两者都可）与五列表格，然后跑 `npm run content` 生成 `public/data/nonfinite.json`；题号必须能在 `practice.json` 中找到（答案由管线按字母取回），同一词条不能跨类重复，否则管线报错。
 - **真题辨析速记**：重抽真题用 `python scripts/extract-exam-discrimination.py`（只读 docx，生成 `src/data/exam-discrimination.source.json`），再跑 `npm run content` 生成 `public/data/exam-recite.json`；新分类 `exam` 独立于原有四类，每个词自动生成英→中 / 中→英两种题面，中文释义取自本地词典与真题解析。选项保留各自拼写（adopt / adopted / adopting 分开收录），只合并完全相同的拼写；双空选项用 `；` 拆开；收集册按拼写去重，同一拼写的英→中与中→英共用一张卡与点亮档，搜索只匹配词条与释义。
+- **真题短语提炼**：写在仓库根目录 `真题短语提炼/<省份>.md`，**一省一文档、文档内逐年累积**（新整理的年份往下接，不要给同省建第二个文件）。每节结构固定：`# 1.x <年份> 年 · <题型>（题号）` → `## 1.x.1 原文（答案已填入）` / `## 1.x.2 重难点短语（英中对照）` / `## 1.x.3 大纲内重难点词` / `## 1.x.4 超纲词`。**不要放进 `article/`**：`build-content.mjs` 会把 `article/` 顶层 md 当文章源，放进去会污染文章管线。
+- **超纲判定**：词条不在 `article/2027专升本英语你还在背单词吗.md` 的 4449 词表内即超纲；派生形式（readers / informed / quickly / printed / advertising）只要原形在表内算大纲内。释义与词表序号一律从词表原文取，不要自行意译。注意 `outer`（表内只有 out）、`circulation`、`telegraph` 这类「前后缀还原能命中、但精确词条不存在」的词，要按超纲处理。
+- **真题原文来源**：同省 `article/英语真题Word/*.docx` 每题【解析】里的 `定位：` 句就是该空所在原句，按题号顺序拼起来即完整原文，不必另找全文。
 - **词典**：`npm run dict:split` 重建 `public/dict/`，成本高，非必要不跑。
 - `articles.generated.json` 每次生成都会更新 `generatedAt` 时间戳，该文件出现 diff 属正常。
 
@@ -74,6 +79,7 @@
 
 - `npm run lint` 当前不可用：仓库没有 ESLint 配置，`next lint` 会进入交互式初始化。不要把它当作验证门槛。
 - UI 改动需手动确认：`npm run dev` 后打开 http://localhost:3000。
+- 纯文档类改动（`真题短语提炼/` 下的 md）不改源码、不进管线：**不必**跑 `tsc` / `build`，但必须核对每条词的超纲结论与词表序号是否与词表原文一致。
 
 ## 完成定义
 
@@ -84,6 +90,7 @@
 - [ ] 证据（命令 + 结果）写入 `feature_list.json` 的 `evidence` 或 `progress.md`
 - [ ] 内容类改动已跑 `npm run content`，生成文件与源文件一致
 - [ ] 内容类改动已核对四件套：每题 `answer` / `explanation` / `evidence` 非空，所有 `block` 有 `translation`，`ARTICLE_META` 有对应条目
+- [ ] 真题短语提炼：一省一文档、年份只往下接；每条词都标注了是否超纲，释义与序号取自 4449 词表原文
 - [ ] 仓库仍可从干净状态按启动路径恢复
 - [ ] 验证通过后直接 commit 并 push，无需等待用户手动提交或推送
 

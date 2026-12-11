@@ -350,6 +350,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-11：public/tools/cloze-vocab-stats.html 与 .md（源为根目录同名中文文件，匿名化后 638 条正确项×原文搭配，无省/年/题号）；RecitePage.tsx 顶部 rct-head-side 加 rct-stats-link 按钮（BarChart3 图标、target=_blank、rel=noopener、basePath 前缀），HomePage.tsx 街机 banner 加 banner-sub-link；app/recite.css 与 app/globals.css 新增对应样式含 hover/focus-visible。证据：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2），out/tools/ 含两文件；浏览器实测 http://127.0.0.1:8899/#/recite 按钮 href=/tools/cloze-vocab-stats.html target=_blank，点击后新标签打开统计页（400 行、8 标签、指南在），首页 banner-sub-link 同样存在且可跳转；控制台 0 错误。7 个生成物仅 generatedAt 时间戳变化，未纳入提交。"
+    },
+    {
+      "id": "feat-036",
+      "name": "真题短语提炼系列：一省一文档 + 超纲判定口径（3.8）",
+      "description": "为真题重难点短语/词汇建立独立交付文档系列：仓库根目录 真题短语提炼/<省份>.md，一省一文档、文档内逐年累积，每节固定为「原文（答案已填入）/ 重难点短语英中对照 / 大纲内重难点词（带词表序号）/ 超纲词」四段。确立超纲判定口径：词条不在 article/2027专升本英语你还在背单词吗.md 的 4449 词表内即超纲，派生形式按原形判断。首个文件为河南 2016 完形（41–60）。",
+      "dependencies": [
+        "feat-035"
+      ],
+      "status": "done",
+      "evidence": "2026-12-11：新建 真题短语提炼/河南.md（82 行），含 1.1 2016 年·完形填空（41–60）：原文 20 空答案已补全、33 条重难点短语（英中+原文语境）、19 个大纲内重难点词（释义与序号取自 4449 词表原文）、3 个超纲词（circulation / telegraph / outer，其中 outer 表内只有 out）。原文由 docx 每题【解析】→定位 句按 41–60 拼出，与题面逐空核对一致。超纲结论用脚本比对词表（精确匹配 + 后缀还原 + 不规则表）复核：144 个去重原文词中仅上述 3 个超纲，readers / informed / quickly / printed / advertising 等派生形式判为大纲内。AGENTS.md 同步补 项目地图 2 行、内容管线 3 条（含目录边界：不得放进 article/ 以免污染文章管线）、验证命令说明、完成定义勾选项；.workbuddy/memory/MEMORY.md 与当日日志记录该口径。验证：纯文档改动不改源码，未跑 tsc/build；commit 1053bdc 已推送 origin/main。"
     }
   ]
 }

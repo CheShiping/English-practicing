@@ -191,6 +191,8 @@ article/单选/         单选练习题库源文件
 article/完型/         完型填空题源（基础 30 篇 md + PDF 提取的进阶 35 篇 md，原件 PDF 保留存档）
 article/英语真题Word/  25 个省份专升本真题 docx（只读源文件，不进入文章管线）
 非谓语用法分类-to do与doing.md  非谓语闯关的内容源（三类动词/结构 + 真题例句）
+真题短语提炼/          真题重难点短语与词汇提炼文档（一省一文档、逐年累积；超纲以 4449 词表为准，不进内容管线）
+article/2027专升本英语你还在背单词吗.md  4449 词大纲词表（判定超纲的唯一基准）
 scripts/              文章解析、练习/完型数据、语法数据、词典、非谓语与真题辨析生成脚本（extract-cloze-pdf.py / extract-exam-discrimination.py 为一次性提取工具）
 src/components/       页面与阅读器组件
 src/lib/              解析、词典、翻译、存储、路由
