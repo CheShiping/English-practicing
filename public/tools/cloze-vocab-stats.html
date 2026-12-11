@@ -144,10 +144,73 @@ section.help h3{font-size:15px;color:var(--ink);margin:20px 0 6px}
 section.help ul{margin:6px 0;padding-left:22px}
 section.help li{margin:5px 0}
 section.help code{background:#f3f0f9;border-radius:5px;padding:1px 6px;font-size:12.5px;color:var(--purple)}
+html{-webkit-text-size-adjust:100%}
 @media(max-width:720px){
-  .wrap{padding:20px 12px 60px} .hero h1{font-size:22px}
-  .mean{max-width:120px} .detailbox{padding-left:16px}
-  thead th,tbody td{padding:9px 8px;font-size:12.5px}
+  .wrap{padding:16px 10px 56px}
+  .hero{padding:22px 18px 20px;border-radius:16px}
+  .hero h1{font-size:21px;line-height:1.35}
+  .hero .sub{font-size:13.5px}
+  .chips{gap:8px;margin-top:16px}
+  .chip{padding:6px 12px;font-size:12px}
+  .chip b{font-size:14px}
+  .guide{padding:14px 16px;margin-top:14px}
+  .guide>summary{font-size:14px;gap:6px}
+  .guide-hint{display:none}
+  .steps li{font-size:13px}
+  .stepno{width:22px;height:22px;font-size:12px;margin-top:1px}
+  .guide-tip{font-size:12.5px;padding:9px 12px}
+
+  nav.tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    padding-bottom:6px;margin:18px 0 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs button{flex:0 0 auto;padding:8px 14px;font-size:13px}
+
+  .toolbar{gap:8px;margin-bottom:12px}
+  .toolbar input[type=search]{flex:1 1 100%;font-size:16px;padding:11px 14px}
+  .toolbar .count{width:100%;order:-1;font-size:12px}
+  .btn{flex:1 1 auto;text-align:center;padding:10px 12px;font-size:13px}
+
+  .tablecard{border-radius:14px}
+
+  /* 表格 → 卡片 */
+  table,tbody,tbody tr.row,tbody tr.detail{display:block;width:auto}
+  thead{display:none}
+  tbody tr.row{position:relative;padding:12px 14px 11px;border-bottom:1px solid #f1eef7;cursor:pointer}
+  tbody tr.row>td{display:block;border:0;padding:0;width:auto}
+  tbody tr.row>td.rk{position:absolute;right:14px;top:12px;font-size:12px;color:var(--ink-3)}
+  tbody tr.row>td.rk::before{content:"#";opacity:.7;margin-right:1px}
+  tbody tr.row>td:nth-child(2){padding-right:38px;line-height:1.4}
+  .word{font-size:16px}
+  .var{display:block;margin:3px 0 0;font-size:11.5px;line-height:1.5;word-break:break-word}
+  tbody tr.row>td.mean{max-width:none;font-size:12.5px;line-height:1.55;margin-top:3px;color:var(--ink-2)}
+  tbody tr.row>td.num{display:inline-flex;align-items:center;gap:5px;width:auto;text-align:left;
+    margin:9px 14px 0 0;font-size:12.5px;white-space:nowrap}
+  tbody tr.row>td.num::before{color:var(--ink-3);font-size:11px;font-weight:400}
+  tbody tr.row>td:nth-child(4)::before{content:"出现"}
+  tbody tr.row>td:nth-child(5)::before{content:"正答"}
+  tbody tr.row>td:nth-child(6)::before{content:"干扰"}
+  tbody tr.row>td:nth-child(7)::before{content:"正答率"}
+  tbody tr.row>td.num.na{display:none}
+  .bar{width:44px;height:5px;margin-right:3px}
+  .tag{font-size:11px;padding:2px 7px}
+
+  tbody tr.detail>td{display:block;padding:0}
+  .detailbox{padding:12px 14px 14px}
+  .detailbox .hint{font-size:12px}
+  .locgrid{grid-template-columns:1fr;gap:8px}
+  .loc{padding:10px 11px}
+  .loc .top{flex-wrap:wrap;gap:6px}
+  .ansline{font-size:12px;padding:5px 8px}
+  .opts{gap:5px}
+  .opts>span{font-size:11.5px;padding:3px 7px}
+  .full{font-size:12px;line-height:1.75}
+  .why{font-size:11.5px}
+
+  section.help{padding:18px 16px;font-size:13.5px}
+  section.help h2{font-size:16px}
+  section.help h3{font-size:14px}
+  section.help ul{padding-left:19px}
+  footer{font-size:12px;line-height:1.8}
 }
 @media print{
   body{background:#fff} nav.tabs,.toolbar{display:none}
@@ -160,7 +223,7 @@ section.help code{background:#f3f0f9;border-radius:5px;padding:1px 6px;font-size
 <div class="wrap">
   <header class="hero">
     <h1>真题完形填空 · 高频词汇与固定搭配统计</h1>
-    <p class="sub">统计对象是<span class="hl">四个选项里的词与短语</span>（正确项 + 干扰项），不是完形文章正文。每条频次都可展开查看真实题目出处。</p>
+    <p class="sub">统计对象是<span class="hl">四个选项里的词与短语</span>（正确项 + 干扰项），不是完形文章正文。每条频次都能展开看它在真题里的语境、正确答案和理由。</p>
     <div class="chips">
       <span class="chip pink"><b>2220</b>道完形题</span>
       <span class="chip"><b>8880</b>个选项</span>
@@ -247,9 +310,9 @@ function tableHTML(cfg,key){
       <td><span class="word">${esc(r.disp)}</span>${variants?`<span class="var">${esc(variants)}</span>`:''}</td>
       <td class="mean">${esc(r.mean)}</td>
       <td class="num">${r.total}</td>
-      <td class="num">${r.right!=null?`<span class="tag r">${r.right}</span>`:"—"}</td>
-      <td class="num">${r.wrong!=null?`<span class="tag w">${r.wrong}</span>`:"—"}</td>
-      <td class="num">${r.rate!=null?`<span class="bar"><i style="width:${r.rate}%"></i></span>${r.rate}%`:"—"}</td>
+      <td class="num${r.right==null?' na':''}">${r.right!=null?`<span class="tag r">${r.right}</span>`:"—"}</td>
+      <td class="num${r.wrong==null?' na':''}">${r.wrong!=null?`<span class="tag w">${r.wrong}</span>`:"—"}</td>
+      <td class="num${r.rate==null?' na':''}">${r.rate!=null?`<span class="bar"><i style="width:${r.rate}%"></i></span>${r.rate}%`:"—"}</td>
     </tr>`;
     let locs=(r.locs||[]);
     let lh=`<div class="hint">真实出处 ${locs.length} 条`;
