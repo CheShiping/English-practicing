@@ -18,10 +18,15 @@ const CATEGORY_MAP = {
   '文化与历史': { catId: 'culture', catName: '文化与历史', order: 8 },
   '人物与故事': { catId: 'story', catName: '人物与故事', order: 9 },
   '实用文书': { catId: 'practical', catName: '实用文书', order: 10 },
+  // 线下机构材料单开一类，不与题材分类混排；各机构各占一个 catId
+  '线下机构': { catId: 'offline', catName: '线下机构', order: 11 },
 };
 
 // 由 scripts/build-practice.mjs 处理的纯题目练习文件，不进入文章管线
 const PRACTICE_FILES = new Set(['专升本词汇语法试题_单选题']);
+
+// 4449 词大纲词表是「超纲」判定的基准文件，只读参考，不作为文章源
+const REFERENCE_FILES = new Set(['2027专升本英语你还在背单词吗']);
 
 // article/ 已按题型分目录：语法笔记、单选与完型题源不进入阅读文章管线，
 // 其余子目录（当前为「阅读」）与顶层 md 都作为文章源。
@@ -369,7 +374,7 @@ function main() {
 
   for (const entry of files) {
     const base = path.basename(entry.rel, '.md');
-    if (PRACTICE_FILES.has(base)) continue;
+    if (PRACTICE_FILES.has(base) || REFERENCE_FILES.has(base)) continue;
     let cat = CATEGORY_MAP[base];
     if (!cat) {
       const name = base.replace(/专项训练$/, '') || base;

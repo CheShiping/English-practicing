@@ -498,3 +498,26 @@
 - 折叠交互三连调整（2026-12-12，用户逐条追加）：①「短语、大纲单词、超纲词都要能收缩」→ 四个小节全部做成 `.blk` 可折叠块；②「原文默认缩起来 + 默认打开重难点」→ 生成时只有「重难点短语」带 `open`，原文/词表/超纲默认收起；③「一个放开，其他的都缩」→ 手风琴：同一张年份卡内点开某小节会先收掉另外三个，展开某个年份会收掉其它年份（搜索态例外，命中的表自动展开）。事件统一走 `listEl` 委托，`setOpen()` 同步 `aria-expanded`。小节标题对比度上调（--ink-2 / 展开时 --ink）。验证：默认态「原文0 短语1 词0 超纲0」；点词表 → 短语收、词表开；点短语 → 反向；陕西点 2017 → 2016 收、2017 开；内联脚本 node --check 通过；390px 无横向溢出；构建后 out 与 public md5 一致。
 - 折叠交互三连调整（2026-12-12，用户逐条追加）：①「短语、大纲单词、超纲词都要能收缩」→ 四个小节全部做成 `.blk` 可折叠块；②「原文默认缩起来 + 默认打开重难点」→ 生成时只有「重难点短语」带 `open`，原文/词表/超纲默认收起；③「一个放开，其他的都缩」→ 手风琴：同一张年份卡内点开某小节会先收掉另外三个，展开某个年份会收掉其它年份（搜索态例外，命中的表自动展开）。事件统一走 `listEl` 委托，`setOpen()` 同步 `aria-expanded`。小节标题对比度上调（--ink-2 / 展开时 --ink）。验证：默认态「原文0 短语1 词0 超纲0」；点词表 → 短语收、词表开；点短语 → 反向；陕西点 2017 → 2016 收、2017 开；内联脚本 node --check 通过；390px 无横向溢出；构建后 out 与 public md5 一致。
 - 站内入口补全（2026-12-12）：首页「词块街机」横幅的次级链接原来只有「高频统计」，改为 `.banner-sub-links` 容器同时放「真题完形填空高频词与固定搭配统计」与「真题短语提炼·分省速查」两条（`flex-wrap`，桌面并排、390px 自动上下排列，`gap:6px 18px`）；背诵页头部已有第 3 个按钮。验证：构建后起本地 http 服务实测，首页两条 `a.banner-sub-link` href 分别为 `/tools/cloze-vocab-stats.html` 与 `/tools/phrase-digest.html`，点击新窗口打开短语提炼页（2 省、1 张年份卡）；背诵页三个 `a.rct-stats-link` 依次为 cloze-discrim / cloze-vocab-stats / phrase-digest；两处断点 scrollWidth===innerWidth。
+
+## 2026-12-12 线下机构材料单开分类（feat-039）
+
+- 需求：新增四川线下机构的两份 PDF（阅读理解 30 篇 + 完形填空 30 篇），但**不要和原有文章混合**，单开一个分类，分类名统一叫「线下机构」。
+- 口径（用户确认）：
+  - 分类名统一叫「线下机构」；后续接入别的机构时**另建分类**（`线下机构-XX` → 新 catId），不并进现有 `offline`。
+  - 两个 PDF 都是学生版、没有答案页 → 由我**逐篇推导**全部答案、中文解析、原文依据与逐段译文。
+- 提取：`scripts/extract-offline-sichuan.py`（新增，一次性工具）
+  - 阅读：按首行缩进（x0>80）还原段落；同一行里粘连的 A/B/C/D 用正则拆开；选项续行（跨行/跨页）并回上一选项 —— 这条修掉了 Passage 24 选项 B 被截断的 bug。
+  - 完型：选项表是 Word 表格，按表头列中心（A 184.4 / B 279.9 / C 376.0 / D 470.9）归列；正文按 x0>90 判段首。
+  - **页脚陷阱**：阅读 PDF 页脚是 `- 3 -`，完型 PDF 页脚是右下角孤零零的数字（y≈777），后者曾被当成正文混进文章（「So I decided to tell / 5 / her the ___5___」），已按 y>700 + 纯数字过滤。
+  - 保真度核对脚本：阅读逐句比对 0 漏句；完型 600 空选项数与字母全对。
+- 管线改动：
+  - `build-content.mjs`：`CATEGORY_MAP` 加 `'线下机构' → { catId: 'offline', order: 11 }`；新增 `REFERENCE_FILES` 跳过 4449 词表（它只是超纲判定基准，之前被当文章源扫描并刷警告）。
+  - `build-cloze.mjs`：抽出 `collectNumberedHeads()` 复用，第三个源 `线下机构完型提取.md`，bank 名「线下机构」、篇 id 前缀 `o`；`readMeta` 正则 `[bj]` → `[bjo]`；banks 列表加「线下机构」。
+  - `article-meta.ts`：`CATEGORY_META.offline` + 30 条 `ARTICLE_META`（offline-01..30，标题/副标题/标签/摘要）；`cloze-meta.ts` 加 o01–o30 中文小标题。
+- 内容四件套：
+  - `src/data/answers/offline-01-30.json` — 120 题 answer + explanation + evidence；**evidence 逐条校验可在正文定位**（按 ReaderPage 的 needle 规则取前 50 字符比对，0 处失效）。
+  - `src/data/answers/cloze-offline-{01-10,11-20,21-30}.json` — 600 空 a + n。
+  - `src/data/translations-part16.json` / `part17.json` — 30 篇阅读逐段译文。
+  - `src/data/translations-cloze-offline-{01-15,16-23,24-30}.json` — 30 篇完型全文译文，段数与 blocks 全部一致。
+- 验证：`npm run content` 全流程 exit 0 **零警告**（文章 150 篇 / 708 题 / 150 篇有译文；完型 95 篇 / 1665 空 / 95 篇有全文翻译 / 含解析 1665 空）；`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；浏览器实测：`#/library/offline` 30 篇带中文副标题/标签/摘要；`#/read/offline-01` 判分正确（正确答案 D/B/D/B、「回答正确」、正确率 25%）并显示中文解析；`#/cloze` 出现第三个 bank「线下机构 30 篇 / 600 空」，`#/cloze/o01` 作答后显示「正确」+ 中文解析 + 原句依据。
+- 教训：① PDF 页脚格式不统一（`- 3 -` vs 纯数字），提取脚本要按 y 坐标兜底，不能只靠正则；② 选项可能被拆到下一行甚至下一页，续行必须并回上一选项而不是丢弃；③ `build-content.mjs` 递归扫 `article/`，任何参考资料放进去都会被当文章源，参考资料要在脚本里显式跳过。

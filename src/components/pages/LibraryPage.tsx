@@ -8,6 +8,7 @@ import {
   BookmarkCheck,
   Brain,
   Briefcase,
+  Building2,
   CheckCircle2,
   Clock3,
   Feather,
@@ -40,6 +41,7 @@ const CAT_ICONS: Record<string, ComponentType<{ size?: number; strokeWidth?: num
   culture: Landmark,
   story: Feather,
   practical: FileText,
+  offline: Building2,
 };
 
 type SortKey = 'default' | 'words' | 'questions' | 'progress';

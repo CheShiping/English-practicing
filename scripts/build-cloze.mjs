@@ -10,6 +10,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SRC_BASIC = path.join(ROOT, 'article', '完型', '完形填空_题目提取.md');
 const SRC_ADV = path.join(ROOT, 'article', '完型', '完型填空_PDF提取.md');
+// 线下机构材料单开一个 bank，不与基础/进阶混排
+const SRC_OFFLINE = path.join(ROOT, 'article', '完型', '线下机构完型提取.md');
 const ANSWERS_DIR = path.join(ROOT, 'src', 'data', 'answers');
 const META = path.join(ROOT, 'src', 'data', 'cloze-meta.ts');
 const TR_DIR = path.join(ROOT, 'src', 'data');
@@ -118,8 +120,17 @@ function collectBasic() {
 }
 
 function collectAdvanced() {
-  if (!fs.existsSync(SRC_ADV)) return [];
-  const lines = fs.readFileSync(SRC_ADV, 'utf8').split(/\r?\n/);
+  return collectNumberedHeads(SRC_ADV, 'j', '进阶');
+}
+
+// 线下机构材料：与进阶篇同为「## 第 N 篇」结构，但单独一个 bank 与 id 前缀
+function collectOffline() {
+  return collectNumberedHeads(SRC_OFFLINE, 'o', '线下机构');
+}
+
+function collectNumberedHeads(file, idPrefix, bank) {
+  if (!fs.existsSync(file)) return [];
+  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
   const out = [];
   let cur = null;
   let optionLines = [];
@@ -136,8 +147,8 @@ function collectAdvanced() {
     if (head) {
       flush();
       cur = {
-        id: `j${String(Number(head[1])).padStart(2, '0')}`,
-        bank: '进阶',
+        id: `${idPrefix}${String(Number(head[1])).padStart(2, '0')}`,
+        bank,
         label: `第 ${head[1]} 篇`,
         paras: [],
       };
@@ -179,7 +190,7 @@ function readMeta() {
   if (!fs.existsSync(META)) return {};
   const text = fs.readFileSync(META, 'utf8');
   const out = {};
-  for (const m of text.matchAll(/'?([bj]\d{2})'?:\s*\{\s*zh:\s*'((?:[^'\\]|\\.)*)'/g)) {
+  for (const m of text.matchAll(/'?([bjo]\d{2})'?:\s*\{\s*zh:\s*'((?:[^'\\]|\\.)*)'/g)) {
     out[m[1]] = { zh: m[2].replace(/\\'/g, "'") };
   }
   return out;
@@ -212,7 +223,7 @@ function sentenceAround(block, num) {
 }
 
 function main() {
-  const sources = [...collectBasic(), ...collectAdvanced()];
+  const sources = [...collectBasic(), ...collectAdvanced(), ...collectOffline()];
   const answers = loadAnswers();
   const meta = readMeta();
   const translations = readTranslations();
@@ -295,7 +306,7 @@ function main() {
     generatedAt: new Date().toISOString(),
     total: passages.length,
     blankTotal: passages.reduce((n, p) => n + p.blanks.length, 0),
-    banks: ['基础', '进阶']
+    banks: ['基础', '进阶', '线下机构']
       .map((name) => {
         const list = passages.filter((p) => p.bank === name);
         return { name, count: list.length, blanks: list.reduce((n, p) => n + p.blanks.length, 0) };

@@ -380,6 +380,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-12：新增 scripts/build-phrase-digest.mjs（解析 `# 1.x <年> 年 · <题型>（起–止）` 与 `## 1.x.1~4`，按表头识别短语/词/超纲列，兼容 3/4/5 列两种写法），生成 public/tools/phrase-digest.html（38.0KB，2 省 / 3 年 / 110 短语 / 64 词 / 7 超纲，数据内嵌零外部依赖）；主题按用户要求改为蓝色 + 白底玻璃拟态（--blue #2f6fed / --sky #0ea5e9 / 卡片 rgba(255,255,255,.62)+blur24 / 白色底+淡蓝径向光晕），标记角标〔重〕玫红、〔半重〕天蓝。RecitePage.tsx 在「高频统计」后加 rct-stats-link「短语提炼」（BookOpen、target=_blank、basePath 前缀）。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2），out/tools/phrase-digest.html 与 public 版 md5 一致（b29bde4…）；本地 http 服务实测 #/recite 三个工具入口存在、新链接 href=/tools/phrase-digest.html target=_blank、直接访问 /tools/phrase-digest.html 返回 200 且渲染 1 张年份卡；headless 交互实测：省份切换 2 卡（陕西）、搜索 apologize 跨省命中 3 条并出现省份角标、390px 下 scrollWidth===innerWidth、控制台 0 报错。"
+    },
+    {
+      "id": "feat-039",
+      "name": "线下机构材料单开分类（四川专升本 阅读 30 篇 + 完型 30 篇）",
+      "description": "把四川线下机构的两份 PDF（阅读理解 30 篇、完形填空 30 篇）接入站点：单开「线下机构」分类（阅读 catId offline / 完型 bank 线下机构），不与 10 个题材分类、基础·进阶两档混排；用一次性脚本从 PDF 提取题源 md，逐篇推导答案、中文解析、原文依据与逐段译文。",
+      "dependencies": [
+        "feat-001"
+      ],
+      "status": "done",
+      "evidence": "2026-12-12：新增 scripts/extract-offline-sichuan.py（PyMuPDF，按 x 缩进还原段落、按列坐标还原完型选项表、合并同一行内粘连的 A/B/C/D、续行并入上一选项），产出 article/阅读/线下机构.md（30 篇 / 120 题）与 article/完型/线下机构完型提取.md（30 篇 / 600 空）；提取保真度已用脚本逐句核对（阅读 0 处漏句、完型 600 空选项数与字母全对）。管线改动：build-content.mjs 加 CATEGORY_MAP['线下机构']→catId offline + REFERENCE_FILES 跳过 4449 词表；build-cloze.mjs 抽出 collectNumberedHeads 复用第三个源，bank 名「线下机构」、篇 id 前缀 o（o01–o30），readMeta 正则扩到 [bjo]；CATEGORY_META/ARTICLE_META/cloze-meta.ts 同步补齐。内容四件套：src/data/answers/offline-01-30.json（120 题 answer+explanation+evidence，evidence 已逐条校验可在正文定位）、src/data/answers/cloze-offline-{01-10,11-20,21-30}.json（600 空 a+n）、src/data/translations-part16.json 与 part17.json（30 篇逐段译文）、src/data/translations-cloze-offline-{01-15,16-23,24-30}.json（30 篇全文译文，段数与 blocks 全部一致）。验证：npm run content 全流程 exit 0 且零警告（文章 150 篇 / 708 题 / 150 篇有译文；完型 95 篇 / 1665 空 / 95 篇有全文翻译，含解析 1665 空）；npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；浏览器实测：#/library/offline 显示 30 篇含中文副标题/标签/摘要；#/read/offline-01 答题判分正确（正确答案 D/B/D/B、「回答正确」、正确率 25%）并显示中文解析；#/cloze 出现第三个 bank「线下机构 30 篇 / 600 空」，#/cloze/o01 作答后显示「正确」、中文解析与原句依据。"
     }
   ]
 }

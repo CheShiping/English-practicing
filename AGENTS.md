@@ -24,12 +24,13 @@
 | `src/state/AppProvider.tsx` | 全局状态与 localStorage 持久化 |
 | `src/lib/` | 词典、Markdown 解析、路由、存储、翻译、类型定义 |
 | `src/data/article-meta.ts` | 文章标题/副标题/标签/摘要与分类文案（按文章 id 索引） |
-| `article/阅读/*.md` | 阅读文章与题目源文件（唯一内容源，10 个题材分类） |
+| `article/阅读/*.md` | 阅读文章与题目源文件（唯一内容源，10 个题材分类 + 线下机构） |
 | `article/单选/*.md` | 单选练习题库源文件（由 `build-practice.mjs` 处理） |
-| `article/完型/` | 完型填空题源：`完形填空_题目提取.md`（基础 30 篇）、`完型填空_PDF提取.md`（进阶 35 篇，脚本提取）、原始 PDF 存档 |
+| `article/完型/` | 完型填空题源：`完形填空_题目提取.md`（基础 30 篇）、`完型填空_PDF提取.md`（进阶 35 篇，脚本提取）、`线下机构完型提取.md`（线下机构 30 篇，脚本提取）、原始 PDF 存档 |
 | `scripts/build-content.mjs` | 内容管线：解析文章 → `src/data/articles.generated.json` |
-| `scripts/build-cloze.mjs` | 完型管线：解析两份完型 md + `answers/cloze*.json` → `public/data/cloze.json` |
+| `scripts/build-cloze.mjs` | 完型管线：解析三份完型 md + `answers/cloze*.json` → `public/data/cloze.json` |
 | `scripts/extract-cloze-pdf.py` | 一次性工具：把 `article/完型/*.pdf` 提取成 markdown（需 PyMuPDF，产物需人工校对） |
+| `scripts/extract-offline-sichuan.py` | 一次性工具：把四川线下机构两份 PDF（阅读 + 完型）提取成 markdown（需 PyMuPDF，产物需人工校对） |
 | `article/英语真题Word/*.docx` | 25 省专升本真题只读源（12,981 题），不进入文章管线 |
 | `scripts/extract-exam-discrimination.py` | 一次性工具：只读解析真题 docx，抽出辨析类单选 → `src/data/exam-discrimination.source.json` |
 | `src/data/exam-discrimination.source.json` | 真题辨析词内容源（题源、四个选项词与中文释义） |
@@ -55,6 +56,8 @@
 - **新增/修改文章**：只改 `article/阅读/*.md`，然后跑 `npm run content`；不要手改 `src/data/articles.generated.json`。
 - **目录边界**：`build-content.mjs` 递归扫描 `article/`，但跳过 `语法框架` / `单选` / `完型` / `英语真题Word`；`build-practice.mjs` 依次尝试 `article/单选/` 与顶层，找不到时保留现有 `practice.json`。
 - **文件名决定分类**：映射表在 `scripts/build-content.mjs` 顶部的 `CATEGORY_MAP`；新增分类还需同步 `src/data/article-meta.ts` 的 `CATEGORY_META`。
+- **线下机构分类**：线下培训机构的自编讲义与题册**单开一类**，不与 10 个题材分类混排。当前 `CATEGORY_MAP` 里是 `'线下机构' → { catId: 'offline', order: 11 }`，源文件 `article/阅读/线下机构.md`；完型侧对应 `article/完型/线下机构完型提取.md`（bank 名 `线下机构`，篇 id 前缀 `o`）。后续接入别的机构时**另建分类**（如 `线下机构-XX` → 新 catId），不要并进现有 `offline`。
+- **4449 词表不是文章源**：`article/2027专升本英语你还在背单词吗.md` 只是「超纲」判定基准，`build-content.mjs` 已用 `REFERENCE_FILES` 跳过它，不要把参考资料放进 `article/` 顶层。
 - **答案与解析**：写 `src/data/answers/*.json`，按文章 id 与题号 `num` 合并；每项含 `answer`、`explanation`、`evidence`（可定位的英文原句）。
 - **译文**：写 `src/data/translations-part*.json`，键为文章 id，值为按 `blocks` 顺序排列的译文数组，长度必须与 `blocks` 一致。
 - **内容四件套**：新增文章时，题目的 answer/explanation/evidence、逐段译文、`ARTICLE_META` 标题/副标题/标签/摘要必须一并补齐；缺任何一项都算未完成。
@@ -94,6 +97,7 @@
 - [ ] 内容类改动已跑 `npm run content`，生成文件与源文件一致
 - [ ] 内容类改动已核对四件套：每题 `answer` / `explanation` / `evidence` 非空，所有 `block` 有 `translation`，`ARTICLE_META` 有对应条目
 - [ ] 真题短语提炼：一省一文档、年份只往下接；每条词都标注了是否超纲，释义与序号取自 4449 词表原文
+- [ ] 线下机构材料：独立分类（阅读 `offline` / 完型 bank `线下机构`），不与题材分类或基础·进阶两档混排
 - [ ] 仓库仍可从干净状态按启动路径恢复
 - [ ] 验证通过后直接 commit 并 push，无需等待用户手动提交或推送
 

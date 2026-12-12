@@ -64,6 +64,12 @@ export const CATEGORY_META: Record<
     icon: 'file',
     short: '文书',
   },
+  offline: {
+    description: '线下机构自编讲义与题册，按原卷顺序整套训练，不与题材分类混排。',
+    color: '#8A5A3A',
+    icon: 'building',
+    short: '线下',
+  },
 };
 
 export const ARTICLE_META: Record<
@@ -791,6 +797,188 @@ export const ARTICLE_META: Record<
     subtitle: '高压锅的几条常识',
     tags: ['实用', '厨房', '安全'],
     summary: '使用时别离开、别装太满、开盖前先泄压，安全规则比菜谱更重要。',
+  },
+
+  // ---------- 线下机构：四川专升本机构自编讲义（阅读 30 篇） ----------
+  'offline-01': {
+    title: 'My School Library',
+    subtitle: '我们的学校图书馆',
+    tags: ['校园生活', '说明文', '细节题'],
+    summary: '位置、藏书、借阅规则、开放时间，外加作者最爱的那个靠窗角落。',
+  },
+  'offline-02': {
+    title: 'A Rainy Day in Chengdu',
+    subtitle: '成都的雨日',
+    tags: ['日常生活', '记叙文', '词义猜测'],
+    summary: '一场大雨打乱了公园之约，却在茶馆里换来一场意外的牌局和笑声。',
+  },
+  'offline-03': {
+    title: 'My Grandmother’s Dumplings',
+    subtitle: '祖母的饺子',
+    tags: ['家庭情感', '记叙文', '传承'],
+    summary: '从「It has to hold」到「Now you can feed your own family」，一双手艺的传承。',
+  },
+  'offline-04': {
+    title: 'Keeping a Pet',
+    subtitle: '养一只狗',
+    tags: ['家庭生活', '记叙文', '观点'],
+    summary: '遛狗、铲屎、半夜出门是麻烦，但豆包也悄悄改变了一家人的生活。',
+  },
+  'offline-05': {
+    title: 'The School Sports Meeting',
+    subtitle: '校运会',
+    tags: ['校园活动', '记叙文', '主旨题'],
+    summary: '跑了最后一名，却被老师一句「你没有赢，但你没有放弃」点醒。',
+  },
+  'offline-06': {
+    title: 'A New Mobile Phone',
+    subtitle: '一部新手机',
+    tags: ['消费', '记叙文', '思辨'],
+    summary: '六周末的兼职换来的新手机，最终却换成了旧手机的一块新电池。',
+  },
+  'offline-07': {
+    title: 'Why Breakfast Matters',
+    subtitle: '早餐为什么重要',
+    tags: ['健康生活', '说明文', '数据'],
+    summary: '四川 2,000 名学生的调查：不吃早饭的代价，比你想象的更贵。',
+  },
+  'offline-08': {
+    title: 'Riding a Bike to Work',
+    subtitle: '骑车上班',
+    tags: ['出行方式', '记叙文', '人物'],
+    summary: '11 公里往返、瘦了八公斤、一个月省下三百块——刘先生的两年。',
+  },
+  'offline-09': {
+    title: 'A Weekend Volunteer',
+    subtitle: '周末志愿者',
+    tags: ['志愿服务', '记叙文', '成长'],
+    summary: '从「第一天没人听我说话」到能对着整个教室大声说话，李娜学到了什么。',
+  },
+  'offline-10': {
+    title: 'Learning to Say No',
+    subtitle: '学会说不',
+    tags: ['人际与成长', '记叙文', '议论文'],
+    summary: '什么都答应的一年，让他又累又穷——也让他学会了怎么礼貌地拒绝。',
+  },
+  'offline-11': {
+    title: 'The Habit of Reading',
+    subtitle: '阅读的习惯',
+    tags: ['学习方法', '记叙文', '说明文'],
+    summary: '去年真读了十四本书，靠的不是空闲时间，而是四个不聪明却管用的方法。',
+  },
+  'offline-12': {
+    title: 'A Trip to Mount Emei',
+    subtitle: '峨眉山之行',
+    tags: ['旅行经历', '记叙文', '风景'],
+    summary: '凌晨出发、被猴子抢走饼干、赶在日出前登顶——以及一句「早知如此」。',
+  },
+  'offline-13': {
+    title: 'Why We Forget',
+    subtitle: '我们为什么会遗忘',
+    tags: ['科普·记忆', '说明文', '论点'],
+    summary: '记忆像一座没有目录的图书馆：书还在，只是找不到了路。',
+  },
+  'offline-14': {
+    title: 'The Cost of Fast Fashion',
+    subtitle: '快时尚的真实代价',
+    tags: ['社会·环境', '议论文', '数据'],
+    summary: '十九元的 T 恤背后，是塑料纤维、计件工资，和两个该问自己的问题。',
+  },
+  'offline-15': {
+    title: 'Small Talk Matters',
+    subtitle: '闲聊很重要',
+    tags: ['心理·沟通', '说明文', '研究'],
+    summary: '火车上的实验表明：交谈的旅程更愉快，而信任藏在任务与任务的缝隙里。',
+  },
+  'offline-16': {
+    title: 'The Rise of Online Learning',
+    subtitle: '线上学习的兴起',
+    tags: ['教育·科技', '议论文', '对比'],
+    summary: '屏幕显示的是名字，不是脸——所以最好的方案既非纯线上，也非纯线下。',
+  },
+  'offline-17': {
+    title: 'Food Waste at Our Table',
+    subtitle: '餐桌上的浪费',
+    tags: ['社会·节约', '说明文', '数据'],
+    summary: '每年三千万吨食物被倒掉，而反食品浪费法与「刚刚好」正在改变习惯。',
+  },
+  'offline-18': {
+    title: 'Music and Mood',
+    subtitle: '音乐与情绪',
+    tags: ['科普·心理', '说明文', '研究'],
+    summary: '心率、多巴胺、手术后的止痛药——以及「没有最好的音乐」这个结论。',
+  },
+  'offline-19': {
+    title: 'The Gig Economy',
+    subtitle: '零工经济',
+    tags: ['经济·就业', '议论文', '现象'],
+    summary: '自由与不保障的一体两面：灵活性不该成为不确定性的体面说法。',
+  },
+  'offline-20': {
+    title: 'AI and the Future of Work',
+    subtitle: '人工智能与未来的工作',
+    tags: ['科技·就业', '议论文', '案例'],
+    summary: '取款机出现后，银行柜员的数量不降反增——因为「任务」不等于「工作」。',
+  },
+  'offline-21': {
+    title: 'Alone Together Online',
+    subtitle: '线上独处',
+    tags: ['社会·心理', '议论文', '现象'],
+    summary: '八百个好友、凌晨无人可诉：社交媒体擅长减少独处，却不擅长减少孤独。',
+  },
+  'offline-22': {
+    title: 'Why Cities Need Green Space',
+    subtitle: '城市为什么需要绿地',
+    tags: ['城市·环境', '说明文', '研究'],
+    summary: '绿地不是装饰而是基础设施，而且离得近的小公园，远比远处的大公园有用。',
+  },
+  'offline-23': {
+    title: 'The Science of Procrastination',
+    subtitle: '拖延心理学',
+    tags: ['心理·学习', '说明文', '研究'],
+    summary: '拖延不是时间管理问题而是情绪问题，破解它从「写一句话」开始。',
+  },
+  'offline-24': {
+    title: 'Rethinking Failure',
+    subtitle: '重新定义失败',
+    tags: ['教育·成长', '议论文', '观点'],
+    summary: '5,126 个原型、一次「失败」的胶水：能产生信息的失败才叫实验。',
+  },
+  'offline-25': {
+    title: 'In Defence of a Liberal Arts Education',
+    subtitle: '为文科教育辩护',
+    tags: ['教育·议论', '议论文', '观点'],
+    summary: '文科不是比技术学科更优，而是与之互补——像城市里的法院、医院与公园。',
+  },
+  'offline-26': {
+    title: 'Climate Change and Your Coffee',
+    subtitle: '气候变化与你的咖啡',
+    tags: ['环境·经济', '议论文', '因果'],
+    summary: '一杯咖啡的链条尽头，站着 1.25 亿以种咖啡为生的人，和尚未寄出的账单。',
+  },
+  'offline-27': {
+    title: 'The Attention Economy',
+    subtitle: '注意力经济',
+    tags: ['科技·社会', '评论', '思辨'],
+    summary: '注意力是唯一买不回来的资源：卖掉的每一小时，都不会再回来。',
+  },
+  'offline-28': {
+    title: 'Why Scientists Say “We Are Not Sure”',
+    subtitle: '科学家为何说「我们还不确定」',
+    tags: ['科学·传播', '说明文', '观点'],
+    summary: '不确定不是无知：找到标题里那个「可能」，才是让句子成立的部分。',
+  },
+  'offline-29': {
+    title: 'Digital Minimalism',
+    subtitle: '数字极简主义',
+    tags: ['科技·生活方式', '评论', '方法'],
+    summary: '三十天实验证明：难熬的不是少了应用，而是空出来的时间里涌出的无聊。',
+  },
+  'offline-30': {
+    title: 'Curiosity: The Skill Nobody Tests',
+    subtitle: '好奇心：无人测试的技能',
+    tags: ['教育·思维', '议论文', '研究'],
+    summary: '好奇心不是天赋而是一种学习机制，而且可以重建：每周追问一个问题二十分钟。',
   },
 };
 

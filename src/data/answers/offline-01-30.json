@@ -1,0 +1,662 @@
+{
+  "offline-01": {
+    "1": {
+      "answer": "D",
+      "explanation": "第一句直接说明：图书馆在最新教学楼的二层，紧邻语言实验室。D 与原文完全对应；A、B、C 三项都是原文没有提到的位置。",
+      "evidence": "Our school library is on the second floor of the newest teaching building, next to the language lab."
+    },
+    "2": {
+      "answer": "B",
+      "explanation": "原文说“If you cannot finish a book in time, come to the front desk and renew it for another week”，即读完没读完可以再续一周，因此 renew 意为「续借」；A「归还」与 B 方向相反，C「付款」、D「预定」都不合语境。",
+      "evidence": "If you cannot finish a book in time, come to the front desk and renew it for another week"
+    },
+    "3": {
+      "answer": "D",
+      "explanation": "第三段说考试周期间图书馆会一直开放到晚上九点，比平时更久。D 正确；A 说可借五本，原文是三本；B 说逾期不罚，原文说逾期每天罚五十美分；C 说周末关闭，原文说周六上午开放两小时。",
+      "evidence": "During the exam weeks, however, it stays open until nine in the evening"
+    },
+    "4": {
+      "answer": "B",
+      "explanation": "全文介绍图书馆的位置、藏书、借阅规则、开放时间以及作者的偏爱角落，中心是「学校图书馆及其服务」。A 是语言实验室的规则，C、D 都只是局部细节。",
+      "evidence": "It is not very large, but it is one of the quietest and most comfortable places on campus."
+    }
+  },
+  "offline-02": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一段写「It rained all day last Saturday」「the sky was grey and the street was already wet」，说明因为大雨取消了公园之行。C 正确；A 是后来在茶馆觉得有趣，但不是原因；B、D 原文没有提及。",
+      "evidence": "It rained all day last Saturday."
+    },
+    "2": {
+      "answer": "B",
+      "explanation": "第二段明确说老人看到他们注视，就挥手并在那天下午教他们玩一种牌。B 正确；A、C、D 原文均无对应内容。",
+      "evidence": "When he saw us looking, he waved his hand and taught us a card game that afternoon."
+    },
+    "3": {
+      "answer": "C",
+      "explanation": "该词在第三段：雨由 heavy shower 变成 light drizzle，后面又写 wet leaves，所以 drizzle 指「毛毛雨」。C 正确；A 雾气、B 大雨与 light drizzle 及上下文矛盾；D 雷声无关。",
+      "evidence": "Outside, the rain changed from a heavy shower into a light drizzle."
+    },
+    "4": {
+      "answer": "B",
+      "explanation": "末段点题：「Sometimes a change of plan is not a loss. It is simply another way of spending a day.」，即改变计划反而带来意外的快乐。B 正确；A、C、D 都是文中未表达的主张。",
+      "evidence": "Sometimes a change of plan is not a loss. It is simply another way of spending a day."
+    }
+  },
+  "offline-03": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一段说「Every winter, a few days before the Spring Festival, she gets up early」，即春节前几天开始准备。C 正确；A 是每周末，B 是初夏，D 是除夕当晚，均不符。",
+      "evidence": "Every winter, a few days before the Spring Festival, she gets up early and goes to the market"
+    },
+    "2": {
+      "answer": "C",
+      "explanation": "该句承接前文「some of them opened in the pot and let the filling out」，奶奶说饺子不必漂亮，但必须能「兜住」馅儿，即不能破。C 正确；A 与「doesn't have to be beautiful」矛盾；B、D 无依据。",
+      "evidence": "A dumpling doesn't have to be beautiful"
+    },
+    "3": {
+      "answer": "B",
+      "explanation": "第三段写「The kitchen is noisy and crowded, but nobody wants to leave.」，可见孩子们乐意一起在厨房忙活。B 正确；A、D 与原文相反，C 是奶奶抱怨而非故意。",
+      "evidence": "The kitchen is noisy and crowded, but nobody wants to leave."
+    },
+    "4": {
+      "answer": "A",
+      "explanation": "全文围绕祖母那双做饺子、如今微微颤抖却仍在指导孙辈的手展开，末段的「Now you can feed your own family」正是这份手艺的传承。A 最贴切；B 只是末段一句话，C 不是操作指南，D 不是全文重点。",
+      "evidence": "Her hands shake a little, and she can no longer stand for a long time."
+    }
+  },
+  "offline-04": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一段末句直接引出条件：「the dog must never sleep in their bedroom」。C 与原文一致；A、B 是作者承诺的内容，D 只是狗的外形描述。",
+      "evidence": "Finally they agreed, on one condition: the dog must never sleep in their bedroom."
+    },
+    "2": {
+      "answer": "C",
+      "explanation": "该词在列举狗需要的照顾中：「He needed food, baths, exercise and visits to the vet.」，看医生自然是看兽医。C 正确；其余三项与「visits」搭配不通。",
+      "evidence": "He needed food, baths, exercise and visits to the vet."
+    },
+    "3": {
+      "answer": "D",
+      "explanation": "末段说「My father, who used to sit with his phone all evening, now walks the dog after dinner.」，用前后对比说明父亲改变了晚间习惯。D 正确；A、B、C 均与原文相反。",
+      "evidence": "My father, who used to sit with his phone all evening, now walks the dog after dinner."
+    },
+    "4": {
+      "answer": "C",
+      "explanation": "作者先写养狗的麻烦（脏、花钱、麻烦），再写它给家庭带来的改变（父亲遛狗、母亲笑得更多、门口总有人等着），态度是既承认麻烦也认可收获。C 正确；A、B 片面否定，D 与全文不符。",
+      "evidence": "But I have to admit that Doubao has changed our home."
+    }
+  },
+  "offline-05": {
+    "1": {
+      "answer": "B",
+      "explanation": "第二段说第一天下雨，「the opening ceremony was moved into the gym」，开幕式改到室内体育馆举行。B 正确；A 说会议推迟，C 说学生回教室（原文说「nobody went back to the classroom」），D 说麦克风坏了，只是「kept making strange noises」。",
+      "evidence": "It rained on the first morning, so the opening ceremony was moved into the gym."
+    },
+    "2": {
+      "answer": "D",
+      "explanation": "第三段说「I had signed up for the 800-metre race, mainly because our class was one runner short」，即班里还差一名选手。D 正确；A、B、C 原文均未提及。",
+      "evidence": "I had signed up for the 800-metre race, mainly because our class was one runner short."
+    },
+    "3": {
+      "answer": "D",
+      "explanation": "「my legs felt like wood」出现在第三圈体力不支的语境中，紧接着说喉咙灼烧，形容极度疲劳。D 正确；A、B、C 都与跑步疲惫的情境不符。",
+      "evidence": "On the third lap my legs felt like wood and my throat was burning."
+    },
+    "4": {
+      "answer": "C",
+      "explanation": "末段点题：「I still cannot run fast, but I have learned something: in a race, and in many other things, finishing is already a kind of victory.」C 正确；A 与文意相反，B、D 不是主旨。",
+      "evidence": "in a race, and in many other things, finishing is already a kind of victory"
+    }
+  },
+  "offline-06": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一段说旧手机用了三年、屏幕有划痕、电池撑不到晚饭时间，所以想买新的。C 正确；A、B、D 原文均未提及。",
+      "evidence": "Mine was three years old, the screen was scratched, and the battery died before dinner."
+    },
+    "2": {
+      "answer": "D",
+      "explanation": "该词紧接在「After six weeks I had saved 2,900 yuan」之后，「and I was exhausted」，与站了八小时、搬重箱的辛苦对应，意为「筋疲力尽的」。D 正确；A、B、C 与情境相反。",
+      "evidence": "I stood for eight hours a day, carried heavy boxes, and answered the same questions a hundred times. After six weeks I had saved 2,900 yuan — and I was exhausted."
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "第三段写他站在柜台前「kept thinking about those six weekends: the boxes, the noise, the bus home at ten o'clock」，想到挣钱的不易便放弃购买。A 正确；B、D 与原文相反，C 原文没有提到。",
+      "evidence": "But I kept thinking about those six weekends: the boxes, the noise, the bus home at ten o'clock."
+    },
+    "4": {
+      "answer": "D",
+      "explanation": "末句点题：「I will never again look at a price tag without thinking about how many weekends it costs.」，即消费前要想到真实成本。D 正确；A、B、C 均非文意。",
+      "evidence": "I will never again look at a price tag without thinking about how many weekends it costs."
+    }
+  },
+  "offline-07": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一段引用调查：「nearly one third of them go to school without breakfast at least three times a week」，约三分之一的学生经常不吃早餐。C 正确；A、B、D 均与调查结论不符。",
+      "evidence": "According to a recent survey of 2,000 middle school students in Sichuan, nearly one third of them go to school without breakfast at least three times a week."
+    },
+    "2": {
+      "answer": "D",
+      "explanation": "该词所在句为「those who skip breakfast often find it hard to concentrate in the first two classes」，前文说大脑需要糖分才能工作，所以「集中注意力」最合语境。D 正确；A 交谈、B 睡觉、C 吃饭都不合。",
+      "evidence": "The brain needs sugar to work properly, so those who skip breakfast often find it hard to concentrate in the first two classes."
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "第二段明确说：「They also tend to eat more snacks and drink more sweet drinks later in the day, which may lead to weight gain rather than weight loss.」A 正确；B、D 无依据，C 与原文相反。",
+      "evidence": "They also tend to eat more snacks and drink more sweet drinks later in the day, which may lead to weight gain rather than weight loss."
+    },
+    "4": {
+      "answer": "A",
+      "explanation": "全文围绕不吃早餐的危害与如何吃早餐展开，末段用「Breakfast is not a luxury; it is fuel」点题，目的是劝学生每天吃早餐。A 正确；B、C、D 均非文意。",
+      "evidence": "Breakfast is not a luxury; it is fuel."
+    }
+  },
+  "offline-08": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一句写「Two years ago, Mr. Liu ... sold his car and bought a bicycle」。C 与原文一致；A、B、D 原文均未提及。",
+      "evidence": "Two years ago, Mr. Liu, a 34-year-old engineer in Chengdu, sold his car and bought a bicycle."
+    },
+    "2": {
+      "answer": "B",
+      "explanation": "该词在第四段：「the city has been building wider and safer bike lanes along the main roads」，指自行车道。B 正确；A 桥梁、C 商店、D 停车场都不合语境。",
+      "evidence": "the city has been building wider and safer bike lanes along the main roads"
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "第四段列举骑行的问题：「Rain is unpleasant, summer afternoons are hot, and some drivers do not respect cyclists.」A 正确；B 说每天两小时（原文是单程三十五分钟），C、D 与原文相反。",
+      "evidence": "Rain is unpleasant, summer afternoons are hot, and some drivers do not respect cyclists."
+    },
+    "4": {
+      "answer": "D",
+      "explanation": "全文以刘先生为线索，讲他卖车骑车的选择及其经济、健康、环保理由与不便之处。D 最贴切；A、B、C 都偏离这个主旨。",
+      "evidence": "I am just saying that for a short trip, a bicycle is often the smarter choice."
+    }
+  },
+  "offline-09": {
+    "1": {
+      "answer": "A",
+      "explanation": "第一段写「she spends three hours reading stories to children between five and nine years old」。A 正确；B、C、D 原文均未提及。",
+      "evidence": "There she spends three hours reading stories to children between five and nine years old."
+    },
+    "2": {
+      "answer": "B",
+      "explanation": "该词在第三段：「She also learned to be patient: 'If a child does not want to sit still, shouting at him only makes it worse.'」，对孩子有耐心，故选「有耐心的」。B 正确；C 严格的、D 安静的都不合。",
+      "evidence": "She also learned to be patient: \"If a child does not want to sit still, shouting at him only makes it worse.\""
+    },
+    "3": {
+      "answer": "B",
+      "explanation": "第二段写她起初为履历而做志愿者：「She started last September, mostly because her teacher said volunteer work would look good on her record.」B 正确；A、C、D 均不符。",
+      "evidence": "She started last September, mostly because her teacher said volunteer work would look good on her record."
+    },
+    "4": {
+      "answer": "C",
+      "explanation": "第四段写「She used to be shy in front of a group; now she can speak loudly enough for a whole room to hear.」并且更会安排时间，可见她更自信也更有条理。C 正确；A、B、D 原文无依据。",
+      "evidence": "She used to be shy in front of a group; now she can speak loudly enough for a whole room to hear."
+    }
+  },
+  "offline-10": {
+    "1": {
+      "answer": "D",
+      "explanation": "第二段直接写「By the end of that year I was tired, poor and quietly angry.」D 正确；A、B、C 与原文相反。",
+      "evidence": "By the end of that year I was tired, poor and quietly angry."
+    },
+    "2": {
+      "answer": "A",
+      "explanation": "学姐说「Saying no is not being selfish. It is being honest. When you say yes to everything, your yes means nothing.」，即有求必应的「是」毫无价值。A 正确；B、C、D 曲解了原话。",
+      "evidence": "When you say yes to everything, your yes means nothing."
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "第四段描述他的做法：先感谢对方、用一句话说明理由、必要时提供另一种办法，并举了借笔记本电脑的例子。A 与原文完全一致；B、C、D 均不符。",
+      "evidence": "I thank the person for asking, explain my reason in one short sentence, and, if possible, suggest another way."
+    },
+    "4": {
+      "answer": "C",
+      "explanation": "全文从「有求必应」的代价讲到如何礼貌而诚实地拒绝。C 正确；A、B、D 都只是局部话题。",
+      "evidence": "Most people accept this without any trouble. A few are unhappy, and I have learned to live with that."
+    }
+  },
+  "offline-11": {
+    "1": {
+      "answer": "B",
+      "explanation": "第二段写「This time I decided to read twenty pages a day.」B 正确；A 说一个月十四本、C 每周一本、D 少买书，文中都没有。",
+      "evidence": "This time I decided to read twenty pages a day."
+    },
+    "2": {
+      "answer": "A",
+      "explanation": "该词所在句为「They are simply small walls that keep distraction out.」，即用小习惯挡住让人分心的东西。A 正确；B、C、D 与上下文相反。",
+      "evidence": "They are simply small walls that keep distraction out."
+    },
+    "3": {
+      "answer": "B",
+      "explanation": "第五段写「Knowing that I have to say something about a book on Friday makes me finish it.」B 正确；A、C、D 原文未提。",
+      "evidence": "Knowing that I have to say something about a book on Friday makes me finish it."
+    },
+    "4": {
+      "answer": "C",
+      "explanation": "全文依次列出四个小方法（定量目标、随身带书、静音手机、参加读书会），末段总结「habits are built one ordinary day at a time」。C 正确；A、B、D 均非主旨。",
+      "evidence": "Reading is not a talent; it is a habit, and habits are built one ordinary day at a time."
+    }
+  },
+  "offline-12": {
+    "1": {
+      "answer": "B",
+      "explanation": "第一段直接说明：「We chose to start at nine in the evening so that we could reach the top before sunrise.」B 正确；A、C、D 文中没有提到。",
+      "evidence": "We chose to start at nine in the evening so that we could reach the top before sunrise."
+    },
+    "2": {
+      "answer": "B",
+      "explanation": "该词在第二段：「After midnight, however, the path became narrow and steep.」，与 narrow 并列形容山路陡峭。B 正确；A 泥泞、C 平坦、D 宽阔都与「narrow」矛盾。",
+      "evidence": "After midnight, however, the path became narrow and steep."
+    },
+    "3": {
+      "answer": "D",
+      "explanation": "第三段写猴子抢走了饼干：「one big monkey opened my friend's backpack in fifteen seconds and ran away with a bag of biscuits.」D 正确；A、B、C 与原文不符。",
+      "evidence": "one big monkey opened my friend's backpack in fifteen seconds and ran away with a bag of biscuits"
+    },
+    "4": {
+      "answer": "D",
+      "explanation": "末句点题：「I have stopped laughing at the advice of local people.」，作者承认当地人的建议是对的。D 正确；A、B、C 都不是文意。",
+      "evidence": "But I still keep the photo on my desk, and I have stopped laughing at the advice of local people."
+    }
+  },
+  "offline-13": {
+    "1": {
+      "answer": "B",
+      "explanation": "第一段末句写「Forgetting is not usually a failure of storage; it is a failure of retrieval.」B 正确；A、C、D 与原文相反。",
+      "evidence": "Forgetting is not usually a failure of storage; it is a failure of retrieval."
+    },
+    "2": {
+      "answer": "A",
+      "explanation": "第二段用「Imagine a library with a hundred thousand books and no catalogue」打比方，接着说「Something similar happens in the brain」，目的是让「检索失败」更好懂。A 正确；B、C、D 均非该比喻的用意。",
+      "evidence": "Imagine a library with a hundred thousand books and no catalogue. All the books are still there, but you cannot find the one you want."
+    },
+    "3": {
+      "answer": "C",
+      "explanation": "第四段说「The brain keeps what seems important and lets the rest fade.」，遗忘帮助大脑只留重要信息。C 正确；A、B、D 原文未提。",
+      "evidence": "The brain keeps what seems important and lets the rest fade."
+    },
+    "4": {
+      "answer": "D",
+      "explanation": "末段给出两条建议：用多种方式学习，以及间隔复习。「learn in more than one way」「space your practice instead of repeating everything the night before」正对应 D。D 正确；A、B、C 与建议不符。",
+      "evidence": "First, learn in more than one way: read it, say it aloud, write it down, and connect it with something you already know"
+    }
+  },
+  "offline-14": {
+    "1": {
+      "answer": "B",
+      "explanation": "第二段说「a large part of it has been worn fewer than ten times」。B 正确；A 说从未穿过（原文说少于十次），C 说全是天然材料（原文说合成材料），D 原文未提。",
+      "evidence": "The average Chinese consumer now throws away about ten kilograms of clothing a year, and a large part of it has been worn fewer than ten times."
+    },
+    "2": {
+      "answer": "A",
+      "explanation": "该词后紧跟「such as polyester」，聚酯属于人造材料，故 synthetic 意为「人造的」。A 正确；B、C、D 均不符。",
+      "evidence": "Much of this clothing is made of synthetic materials such as polyester"
+    },
+    "3": {
+      "answer": "B",
+      "explanation": "第三段以计件工资为例说明低价背后的人力代价：「A woman may sew eight hundred collars a day and still earn less than the minimum wage in her region.」B 正确；C、D 曲解原意，A 不符。",
+      "evidence": "A woman may sew eight hundred collars a day and still earn less than the minimum wage in her region."
+    },
+    "4": {
+      "answer": "D",
+      "explanation": "作者先批评快时尚的环境与劳工代价，再用二手、维修、租赁等积极变化收尾，末段提出两个理性消费的问题，态度是批评但不悲观。D 正确；A、B、C 都不符。",
+      "evidence": "None of this means that we must stop buying clothes. It means asking two questions before we pay"
+    }
+  },
+  "offline-15": {
+    "1": {
+      "answer": "A",
+      "explanation": "第二段写实验结果：「those who talked reported a better journey than those who did not」，交谈者觉得旅程更愉快。A 正确；B 说多数人被拒绝（原文说 no more likely to be refused），C、D 与原文相反。",
+      "evidence": "In fact, those who talked reported a better journey than those who did not, and they were no more likely to be refused."
+    },
+    "2": {
+      "answer": "A",
+      "explanation": "第四段说「we underestimate how welcome our attention is. We imagine that others are too busy... when in reality most people are pleased to be spoken to.」，即低估了别人愿意搭话的意愿，故为「低估」。A 正确；D「高估」与文意相反。",
+      "evidence": "Partly because we underestimate how welcome our attention is."
+    },
+    "3": {
+      "answer": "C",
+      "explanation": "第三段末句明确说「Trust, it seems, is built in the gaps between tasks rather than in formal meetings.」，信任建立在任务间隙的闲聊中。C 正确；A、D 与原文相反，B 无关。",
+      "evidence": "Trust, it seems, is built in the gaps between tasks rather than in formal meetings."
+    },
+    "4": {
+      "answer": "D",
+      "explanation": "末段给出具体建议：「The next time a stranger says something about the weather, try answering with more than one word.」D 正确；A、C 与文意相反，B 曲解了作者的意思（作者说并非要和所有人交谈）。",
+      "evidence": "The next time a stranger says something about the weather, try answering with more than one word."
+    }
+  },
+  "offline-16": {
+    "1": {
+      "answer": "A",
+      "explanation": "第一段对比十年前与今天：线上课从「a video of a professor talking to an empty classroom」变成可以实时上课、交作业、收到批注，说明已大幅改善。A 正确；B、D 与原文相反，C 无依据。",
+      "evidence": "Today a student in a small county town can join a live class given by a teacher in Beijing, hand in homework through an app, and receive comments within an hour."
+    },
+    "2": {
+      "answer": "B",
+      "explanation": "该词所在句为「It is flexible: a mother can study after her child falls asleep, and a worker can review a lesson on the bus.」，强调时间安排自由，故为「灵活的」。B 正确；D「免费的」对应下一句 cheap。",
+      "evidence": "It is flexible: a mother can study after her child falls asleep, and a worker can review a lesson on the bus."
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "第三段指出「A screen shows names, not faces」，老师看不到学生的表情，无法及时察觉谁走神、谁想提问又不敢。A 正确；B、C、D 与原文相反。",
+      "evidence": "A screen shows names, not faces."
+    },
+    "4": {
+      "answer": "C",
+      "explanation": "作者既讲线上学习的优势，也讲它无法替代真实课堂，最后说「Online learning will not replace teachers」，主张两者融合。C 正确；A、B、D 与文意相反。",
+      "evidence": "The most successful programmes, therefore, are not pure online or pure offline. They are \"blended\""
+    }
+  },
+  "offline-17": {
+    "1": {
+      "answer": "D",
+      "explanation": "第一段说「A host who lets a dish run out may feel that he has not been a good host」，主人怕显得不够热情而点多。D 正确；A、B、C 均非文中原因。",
+      "evidence": "A host who lets a dish run out may feel that he has not been a good host."
+    },
+    "2": {
+      "answer": "B",
+      "explanation": "该词在第一段末：「the leftovers are thrown away at the end of the evening」，指吃剩的饭菜。B 正确；A 小费、C 外卖订单、D 菜单都不符。",
+      "evidence": "As a result, plates half eaten are pushed aside, and the leftovers are thrown away at the end of the evening."
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "第二段写宴会剩菜最多，第三段写超市拒收形状不规格的蔬菜，全文没有提到家里的冰箱食物变质。A 正确；B、C、D 都是文中提到的浪费来源。",
+      "evidence": "Vegetables that are the wrong shape, fruit that is slightly too small, fish that are not the right size — all of these may be refused by supermarkets"
+    },
+    "4": {
+      "answer": "A",
+      "explanation": "全文先讲食物浪费的现状与数字，再讲立法、半份菜、外卖小份等减少浪费的努力。A 正确；B、C、D 与文意不符。",
+      "evidence": "In 2021 China passed a law against food waste, which allows restaurants to charge customers for leaving too much food."
+    }
+  },
+  "offline-18": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一段说快节奏音乐「tends to raise the heart rate and increase the level of certain hormones」，这正是健身房放快歌的原因。C 正确；A、B、D 文中未提。",
+      "evidence": "Music with a fast beat tends to raise the heart rate and increase the level of certain hormones, which is why gyms play loud, quick music"
+    },
+    "2": {
+      "answer": "A",
+      "explanation": "该词所在句为「For tasks that need deep thought, silence or instrumental music is usually the better choice.」，指没有人声、只有器乐的曲子。A 正确；D「有歌词的」与原文意思相反。",
+      "evidence": "For tasks that need deep thought, silence or instrumental music is usually the better choice."
+    },
+    "3": {
+      "answer": "D",
+      "explanation": "末段说「A song that calms one person may annoy another... treat music as a personal tool」，说明音乐效果因人而异。D 正确；A、B、C 与原文相反。",
+      "evidence": "A song that calms one person may annoy another, and the music that helps you concentrate may make your roommate furious."
+    },
+    "4": {
+      "answer": "A",
+      "explanation": "全文讲音乐如何影响身体（心率、激素）、情绪（多巴胺）、表现（跑步、学习）与治疗（医院），主题是音乐与人。A 最贴切；B、C、D 都只涉及局部或无关。",
+      "evidence": "Part of the answer lies in the body."
+    }
+  },
+  "offline-19": {
+    "1": {
+      "answer": "B",
+      "explanation": "第一段定义零工经济：「any short piece of paid work: a delivery, a design, a translation... companies connect with workers through apps and pay them for results rather than for hours.」B 正确；A、C、D 均不符。",
+      "evidence": "Today it means any short piece of paid work: a delivery, a design, a translation, a night of driving."
+    },
+    "2": {
+      "answer": "C",
+      "explanation": "该词是小标题「The other side of that freedom is insecurity」，后文列举没有带薪假期、病假、养老金和最低工资等缺乏保障的情况。C 正确；A、B、D 与文意相反。",
+      "evidence": "Gig workers are usually classified as independent contractors rather than employees, which means no paid holidays, no sick leave, no pension, and no minimum wage."
+    },
+    "3": {
+      "answer": "B",
+      "explanation": "第五段首句写「Economists disagree about the size of the phenomenon, partly because the statistics are poor.」B 正确；A、D 文中未提，C 与事实矛盾。",
+      "evidence": "Economists disagree about the size of the phenomenon, partly because the statistics are poor."
+    },
+    "4": {
+      "answer": "D",
+      "explanation": "末段点题：「the task for governments is not to stop the change, but to make sure that flexibility does not become a polite word for uncertainty.」D 正确；A、B、C 均与文意相反。",
+      "evidence": "the task for governments is not to stop the change, but to make sure that flexibility does not become a polite word for uncertainty"
+    }
+  },
+  "offline-20": {
+    "1": {
+      "answer": "D",
+      "explanation": "第二段写「the number of clerks rose for two decades」，银行柜员数量在二十年间不降反升。D 正确；A、B、C 与原文相反。",
+      "evidence": "In fact the number of clerks rose for two decades."
+    },
+    "2": {
+      "answer": "C",
+      "explanation": "第三段说「AI is very good at tasks that are routine — reading a standard form, translating a paragraph, checking whether a picture contains a cat.」，例证都是重复性事务，故 routine 意为「例行的、重复性的」。C 正确；D 与文意相反。",
+      "evidence": "Artificial intelligence is very good at tasks that are routine — reading a standard form, translating a paragraph, checking whether a picture contains a cat."
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "作者举自动取款机的例子，说明机器改变而非消灭工作：「The clerks' tasks changed; their number did not fall.」A 正确；B、C 无依据，D 与文意相反。",
+      "evidence": "The clerks' tasks changed; their number did not fall."
+    },
+    "4": {
+      "answer": "A",
+      "explanation": "末段写「The skills that will matter are the ones that are hardest to automate: asking a good question, judging between two imperfect answers, and taking responsibility for a decision.」A 正确；B、C、D 均不符。",
+      "evidence": "The skills that will matter are the ones that are hardest to automate: asking a good question, judging between two imperfect answers, and taking responsibility for a decision."
+    }
+  },
+  "offline-21": {
+    "1": {
+      "answer": "D",
+      "explanation": "第一段说几乎所有人都每天用社交媒体超过两小时，也几乎所有人都说自己有时感到孤独，这两个事实同时出现正是「既高度连接又常常孤独」。D 正确；A、B、C 与原文相反。",
+      "evidence": "Nearly everyone reported using social media for more than two hours a day, and nearly everyone said they sometimes felt lonely. The two facts are not a coincidence."
+    },
+    "2": {
+      "answer": "D",
+      "explanation": "该词所在段解释「passive use」：只是刷别人的照片与完美晚餐，「is not communication; it is watching」，即只看不做。D 正确；A「积极的」与文意相反。",
+      "evidence": "Scrolling through other people's holiday photos and perfect dinners is not communication; it is watching."
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "第四段说「On a screen, we see the edited highlights of other lives and compare them with the unedited reality of our own. It is not that others are happier; it is that we are comparing our backstage with their stage.」即拿自己未经修饰的真实去比别人的精选片段。A 正确；B、C、D 曲解或无关。",
+      "evidence": "we are comparing our backstage with their stage"
+    },
+    "4": {
+      "answer": "B",
+      "explanation": "末段建议「when you feel lonely, do not open an app. Send one message to one person」，即用手机去联系一个人，而不是看别人。B 正确；A、C、D 与文意相反。",
+      "evidence": "when you feel lonely, do not open an app. Send one message to one person, and suggest a time and a place."
+    }
+  },
+  "offline-22": {
+    "1": {
+      "answer": "D",
+      "explanation": "第二段说明树木降温的两种方式：「they provide shade, and they release water vapour through their leaves.」D 正确；A、B、C 均不符。",
+      "evidence": "Trees cool the air in two ways: they provide shade, and they release water vapour through their leaves."
+    },
+    "2": {
+      "answer": "C",
+      "explanation": "该词在第四段：「Yet access is uneven. In many Chinese cities, the greenest districts are also the richest」，指绿地分布不均衡。C 正确；A、B、D 与文意无关。",
+      "evidence": "Yet access is uneven. In many Chinese cities, the greenest districts are also the richest"
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "第四段写「a small park five minutes away is used far more often than a large park half an hour away」，即近处的小公园使用率更高。A 正确；B、C、D 文中未提。",
+      "evidence": "Research suggests that a small park five minutes away is used far more often than a large park half an hour away"
+    },
+    "4": {
+      "answer": "A",
+      "explanation": "文章先否定「公园只是装饰」的观点，强调绿地是基础设施，又主张建更多近小而实用的绿地。A 正确；B、C、D 与文意相反。",
+      "evidence": "green space is not decoration. It is infrastructure."
+    }
+  },
+  "offline-23": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一段引出心理学家的观点：「Time management, they point out, is a skill; procrastination is a mood. People do not put off tasks because they cannot plan their day. They put them off because the tasks make them feel bad.」即拖延是逃避不适情绪。C 正确；A、B、D 均非其解释。",
+      "evidence": "People do not put off tasks because they cannot plan their day. They put them off because the tasks make them feel bad."
+    },
+    "2": {
+      "answer": "D",
+      "explanation": "该词所在句「Postponing the task removes the bad feeling immediately」，指把任务往后推，D 正确；A 完成、B 计划、C 拒绝都不合。",
+      "evidence": "Postponing the task removes the bad feeling immediately — which is precisely why the habit is so hard to break."
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "第四段写实验结果：「students who were encouraged to forgive themselves for having procrastinated on the first exam procrastinated less on the second.」A 正确；B、C、D 与实验结论不符。",
+      "evidence": "students who were encouraged to forgive themselves for having procrastinated on the first exam procrastinated less on the second"
+    },
+    "4": {
+      "answer": "B",
+      "explanation": "第五段建议把第一步拆到极小：「Not 'write the essay', but 'open the document and write one sentence'」，并提前决定何时何地开始。B 正确；A、C、D 均非其主张。",
+      "evidence": "The most practical technique is to make the first step ridiculously small."
+    }
+  },
+  "offline-24": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一段写「From the first day of school, most of us are trained to avoid mistakes. Red crosses are counted」，说明从小被训练避免犯错。C 正确；A、B、D 是文中批判的做法而非训练目标。",
+      "evidence": "From the first day of school, most of us are trained to avoid mistakes."
+    },
+    "2": {
+      "answer": "A",
+      "explanation": "该词在第二段：「James Dyson built 5,126 prototypes of his vacuum cleaner before one worked」，指反复试制的样机原型。A 正确；B 广告、C 专利、D 说明书都不合语境。",
+      "evidence": "The engineer James Dyson built 5,126 prototypes of his vacuum cleaner before one worked."
+    },
+    "3": {
+      "answer": "A",
+      "explanation": "第三段写「What separates useful failure from useless failure is whether the mistake teaches you something you could not have learned otherwise.」有用的失败能教会你新东西。A 正确；B、C、D 与原文相反。",
+      "evidence": "What separates useful failure from useless failure is whether the mistake teaches you something you could not have learned otherwise."
+    },
+    "4": {
+      "answer": "B",
+      "explanation": "末段主张不应只看结果对错，而应看错误教给了什么：「we should be more precise about what we are judging. A student who tries a difficult method and gets the wrong answer may have learned more...」B 正确；A、D 与文意相反，C 是作者批判的做法。",
+      "evidence": "It means that we should be more precise about what we are judging."
+    }
+  },
+  "offline-25": {
+    "1": {
+      "answer": "D",
+      "explanation": "第一段写那种论调「why should a student spend four years reading novels when the country needs engineers?」，即文科不直接导向工作。D 正确；A、B、C 文中未提。",
+      "evidence": "why should a student spend four years reading novels when the country needs engineers?"
+    },
+    "2": {
+      "answer": "B",
+      "explanation": "该词在末段：「the case for the liberal arts ... is that they are complementary to them」，即与人文学科相互补充。B 正确；C「完全相同」、D「相互竞争」都不合。",
+      "evidence": "the case for the liberal arts, then, is not that they are superior to technical subjects, but that they are complementary to them"
+    },
+    "3": {
+      "answer": "D",
+      "explanation": "第二段举社交平台设计者为例：「The engineers who designed the first social media platforms were extremely good at their jobs. The consequences were not a technical failure.」说明只有技术能力不够。D 正确；A、B、C 曲解原意。",
+      "evidence": "The engineers who designed the first social media platforms were extremely good at their jobs. The consequences were not a technical failure."
+    },
+    "4": {
+      "answer": "D",
+      "explanation": "作者主张人文与技术互补而非取代，末段比喻说只培养专才的城市「efficient for a while, and then unlivable」。D 正确；A、B、C 与文意相反。",
+      "evidence": "A university that produces only specialists is like a city with factories and no courts, hospitals or parks"
+    }
+  },
+  "offline-26": {
+    "1": {
+      "answer": "B",
+      "explanation": "第一段写「it likes mild temperatures between eighteen and twenty-two degrees, plenty of rain, and shade」，与 B 完全一致；A、C、D 均不符。",
+      "evidence": "it likes mild temperatures between eighteen and twenty-two degrees, plenty of rain, and shade"
+    },
+    "2": {
+      "answer": "D",
+      "explanation": "该词后紧跟「: it likes mild temperatures..., plenty of rain, and shade. Change any of these conditions and the quality of the bean falls — or the plant dies.」，说明它条件苛刻，D「挑剔的，要求高的」正确。",
+      "evidence": "The plant that produces most of the world's coffee, Coffea arabica, is unusually fussy: it likes mild temperatures between eighteen and twenty-two degrees, plenty of rain, and shade."
+    },
+    "3": {
+      "answer": "B",
+      "explanation": "第三段明确说「the land above may belong to someone else, or be protected forest」，所以不能简单往高处搬。B 正确；A、C、D 与原文不符。",
+      "evidence": "When a hillside becomes too hot, a farmer cannot simply move: the land above may belong to someone else, or be protected forest."
+    },
+    "4": {
+      "answer": "D",
+      "explanation": "末段说「the future of coffee depends less on the farmers than on the countries that drink it. Every degree of warming avoided is a hillside saved.」，即消费国减少变暖才是关键。D 正确；A、B、C 均不符。",
+      "evidence": "the future of coffee depends less on the farmers than on the countries that drink it"
+    }
+  },
+  "offline-27": {
+    "1": {
+      "answer": "D",
+      "explanation": "第二段说「Advertisers pay for the time your eyes rest on a screen, so every platform has an interest in making that time longer」，并列举自动播放、下集提示、无尽页面。D 正确；A、B、C 文中未提。",
+      "evidence": "every platform has an interest in making that time longer"
+    },
+    "2": {
+      "answer": "C",
+      "explanation": "该词所在句为「deep work, in any field, requires the opposite: long, uninterrupted concentration on a single difficult thing」，与 deep work、long 并列，指不被打断。C 正确；A「被打断的」与文意相反。",
+      "evidence": "deep work, in any field, requires the opposite: long, uninterrupted concentration on a single difficult thing"
+    },
+    "3": {
+      "answer": "B",
+      "explanation": "第四段说「That is true in a narrow sense, and misleading in a wider one. A choice made two hundred times a day, in moments of boredom, is not the same as a decision.」B 正确；A、C、D 与原文相反。",
+      "evidence": "That is true in a narrow sense, and misleading in a wider one."
+    },
+    "4": {
+      "answer": "C",
+      "explanation": "全文讲注意力被当作商品出售及其代价（难以专注、注意力不可回收），末句「Attention is the only resource that cannot be bought back」点题。C 正确；A、B、D 都偏离主旨。",
+      "evidence": "Attention is the only resource that cannot be bought back."
+    }
+  },
+  "offline-28": {
+    "1": {
+      "answer": "B",
+      "explanation": "第二段点明：「This misunderstanding has a name: the confusion between uncertainty and ignorance.」B 正确；A、C、D 都不是文中的误解。",
+      "evidence": "This misunderstanding has a name: the confusion between uncertainty and ignorance."
+    },
+    "2": {
+      "answer": "B",
+      "explanation": "该词所在句为「Admitting uncertainty is, in most professions, a sign of weakness; in science it is a sign of competence.」，与 weakness 对举的是能力/胜任力。B 正确；C 竞争、D 谦虚都偏离语境。",
+      "evidence": "Admitting uncertainty is, in most professions, a sign of weakness; in science it is a sign of competence."
+    },
+    "3": {
+      "answer": "C",
+      "explanation": "第三段用标题说明「News headlines need verbs: 'Coffee causes cancer', not 'a moderate association was observed in one subgroup'. By the time a finding reaches a reader, its conditions have usually been removed」，即新闻语言去掉了研究的限定条件。C 正确；A、B、D 均不符。",
+      "evidence": "By the time a finding reaches a reader, its conditions have usually been removed, and with them its meaning."
+    },
+    "4": {
+      "answer": "D",
+      "explanation": "全文解释不确定性与无知之别，并建议读者「when you see a surprising claim, look for the word 'may'」，目的是帮助读者理解并接受科学中的不确定性。D 正确；A、B、C 均与文意相反。",
+      "evidence": "And readers can learn a simple habit: when you see a surprising claim, look for the word \"may\"."
+    }
+  },
+  "offline-29": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一段明确写「Digital minimalism is often misunderstood as a rejection of technology — throwing away the smartphone, moving to a village, growing vegetables.」C 正确；A、B、D 文中未提。",
+      "evidence": "Digital minimalism is often misunderstood as a rejection of technology"
+    },
+    "2": {
+      "answer": "A",
+      "explanation": "该词在第三段：「thirty days without optional technologies」，指非必需的技术手段，选「可选的，非必需的」。A 正确；B、C、D 与文意无关。",
+      "evidence": "The writer Cal Newport suggests an experiment: thirty days without optional technologies, followed by a careful re-introduction."
+    },
+    "3": {
+      "answer": "B",
+      "explanation": "第三段用群聊和新闻流举例，说明它们不是实现所重视之事的最优方式：「Most apps fail the second test. A group chat is a poor way to maintain a friendship; a phone call is better.」B 正确；A、C、D 曲解或无关。",
+      "evidence": "Most apps fail the second test. A group chat is a poor way to maintain a friendship; a phone call is better."
+    },
+    "4": {
+      "answer": "C",
+      "explanation": "第四段写参与者「notice they have been reading for two hours without looking up」，说明他们重新发现了专注的能力。C 正确；A 与「three bad days」矛盾，B 与原文相反，D 无关。",
+      "evidence": "then an evening in which they notice they have been reading for two hours without looking up"
+    }
+  },
+  "offline-30": {
+    "1": {
+      "answer": "C",
+      "explanation": "第一段写「By the age of fourteen, the number has fallen to almost nothing outside the classroom」，即提问数量几乎归零。C 正确；A、B 与原文相反，D 混淆了课堂内外。",
+      "evidence": "By the age of fourteen, the number has fallen to almost nothing outside the classroom, and inside the classroom most of the questions come from the teacher."
+    },
+    "2": {
+      "answer": "A",
+      "explanation": "该词所在句为「in a working life of forty years, that difference compounds like interest」，以复利比喻长期累积，A 正确；B、C、D 与文意相反。",
+      "evidence": "in a working life of forty years, that difference compounds like interest"
+    },
+    "3": {
+      "answer": "B",
+      "explanation": "第三段写「we remember far more when we are curious about the answer」，脑扫描显示有趣问题出现时记忆区域活动增强，说明好奇带来更好的记忆。B 正确；A、C、D 与原文相反。",
+      "evidence": "Psychologists have repeatedly found that we remember far more when we are curious about the answer."
+    },
+    "4": {
+      "answer": "C",
+      "explanation": "末段给出重建好奇心的具体做法：列出不会的问题、每周追问二十分钟、读不懂的书并记下卡住的那一句。C 正确；A、B 与文意相反，D 也不是作者的建议。",
+      "evidence": "The good news is that curiosity can be rebuilt, and the method is unglamorous."
+    }
+  }
+}
