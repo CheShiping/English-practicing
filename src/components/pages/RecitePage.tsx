@@ -11,6 +11,7 @@ import {
   Flame,
   Heart,
   Layers,
+  ListChecks,
   Lock,
   Play,
   RotateCcw,
@@ -669,6 +670,15 @@ export default function RecitePage({
             </p>
           </div>
           <div className="rct-head-side">
+            <a
+              className="rct-stats-link"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tools/cloze-discrim.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="真题完形填空词义辨析速记（新窗口打开）"
+            >
+              <ListChecks size={15} /> 辨析速记
+            </a>
             <a
               className="rct-stats-link"
               href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tools/cloze-vocab-stats.html`}
