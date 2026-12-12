@@ -121,6 +121,11 @@ h3 .cnt{font-size:11px;color:var(--ink-3);background:#fff;border:1px solid var(-
 .tag.dup{color:#b8405f;background:rgba(253,238,242,.95);border-color:rgba(240,190,205,.95)}
 .tag.half{color:#16699b;background:rgba(233,246,253,.95);border-color:rgba(190,220,246,.95)}
 
+.provhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 10px;padding:0 4px;
+  font-size:13px;color:var(--ink-2)}
+.provhead b{font-size:16px;color:var(--ink);letter-spacing:.3px}
+.provhead .sep{color:var(--line)}
+.provhead .muted{color:var(--ink-3);font-size:12px}
 .empty{padding:40px 20px;text-align:center;color:var(--ink-3);font-size:14px}
 .foot{margin-top:26px;text-align:center;font-size:12px;color:var(--ink-3);line-height:2}
 .foot code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
@@ -137,6 +142,8 @@ mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2
   .bar{top:0;border-radius:16px;padding:8px 10px;gap:8px;flex-direction:column;align-items:stretch}
   .tools{flex:1 1 auto}
   .tools .hit{display:none}
+  .provhead{font-size:12.5px;margin:0 0 8px;padding:0 2px}
+  .provhead b{font-size:15px}
   .year{border-radius:18px}
   .year>.head{padding:14px;gap:4px 8px;display:grid;
     grid-template-columns:auto auto auto 1fr;align-items:center}
@@ -180,7 +187,11 @@ mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2
     </div>
   </div>
 
+  <div class="provhead" id="provhead" aria-live="polite"></div>
+
   <main id="list"></main>
+
+  <noscript><div class="glass empty">这个页面靠脚本渲染内容，请在允许运行 JavaScript 的浏览器里打开。</div></noscript>
 
   <p class="foot">
     数据源：<code>真题短语提炼/&lt;省份&gt;.md</code> · 由 <code>node scripts/build-phrase-digest.mjs</code> 生成<br>
@@ -301,6 +312,7 @@ mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2
     listEl.innerHTML = html ||
       '<div class="glass empty">' + (query ? '没有匹配「' + esc(query) + '」的条目' : '暂无数据') + '</div>';
     hitEl.textContent = query ? (total + ' 条匹配') : '';
+    renderProvHead(total);
     listEl.querySelectorAll('.year>.head').forEach(function(btn){
       btn.addEventListener('click', function(){
         var art = btn.parentNode;
@@ -308,6 +320,43 @@ mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2
         btn.setAttribute('aria-expanded', art.classList.contains('open') ? 'true' : 'false');
       });
     });
+  }
+
+  // 预览面板里页面常被塞进 iframe / 带 sandbox，改 URL 会抛 SecurityError，
+  // 所以切换动作里先渲染、再「尽力」更新地址，并且整段包 try。
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch(e){ embedded = true; }
+
+  function syncHash(){
+    if(embedded) return;
+    try { history.replaceState(null, '', '#' + encodeURIComponent(DATA[cur].province)); } catch(e){}
+  }
+
+  var provHeadEl = document.getElementById('provhead');
+  function renderProvHead(total){
+    if(!provHeadEl) return;
+    if(query){
+      provHeadEl.innerHTML = '<b>全部省份</b><span class="sep">/</span><span class="muted">搜索「' +
+        esc(query) + '」共 ' + (total || 0) + ' 条命中，已跨省合并显示</span>';
+      return;
+    }
+    var pr = DATA[cur];
+    if(!pr){ provHeadEl.innerHTML = ''; return; }
+    var ph = 0, wd = 0, ex = 0;
+    pr.years.forEach(function(y){ ph += y.phrases.length; wd += y.words.length; ex += y.extra.length; });
+    provHeadEl.innerHTML = '<b>' + esc(pr.province) + '</b><span class="sep">/</span>' +
+      '<span>' + pr.years.length + ' 年真题</span><span class="sep">·</span>' +
+      '<span>' + ph + ' 条短语</span><span class="sep">·</span>' +
+      '<span>' + wd + ' 个大纲内词</span>' +
+      (ex ? '<span class="sep">·</span><span>' + ex + ' 个超纲词</span>' : '');
+  }
+
+  function scrollToContent(){
+    var bar = document.querySelector('.bar');
+    var head = document.getElementById('provhead');
+    if(!head) return;
+    var target = head.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 6;
+    window.scrollTo({ top: Math.max(target, 0), behavior: 'smooth' });
   }
 
   function buildProvs(){
@@ -323,9 +372,10 @@ mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2
         provsEl.querySelectorAll('button').forEach(function(x){
           x.setAttribute('aria-current', String(x === b));
         });
-        history.replaceState(null, '', '#' + encodeURIComponent(DATA[cur].province));
         render();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        syncHash();
+        try { scrollToContent(); } catch(e){}
+        try { provsEl.scrollLeft = 0; } catch(e){}
       });
     });
   }
@@ -336,10 +386,12 @@ mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2
   });
 
   (function initFromHash(){
-    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if(!h) return;
-    var idx = DATA.findIndex(function(p){ return p.province === h; });
-    if(idx > -1) cur = idx;
+    try {
+      var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+      if(!h) return;
+      var idx = DATA.findIndex(function(p){ return p.province === h; });
+      if(idx > -1) cur = idx;
+    } catch(e){}
   })();
 
   buildProvs();
