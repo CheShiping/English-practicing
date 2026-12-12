@@ -236,8 +236,9 @@ body{margin:0;color:var(--ink);line-height:1.6;
 .year .chev{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;
   border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
   font-size:11px;color:var(--ink-2);transition:transform var(--t)}
-.year[open] .chev{transform:rotate(180deg)}
-.year .body{padding:2px 20px 22px}
+.year.open .chev{transform:rotate(180deg)}
+.year .body{display:none;padding:2px 20px 22px}
+.year.open .body{display:block}
 .year .intro{margin:0 0 14px;color:var(--ink-2);font-size:13.5px}
 
 h3{font-size:13px;letter-spacing:.4px;color:var(--ink-3);font-weight:600;margin:20px 0 10px;
