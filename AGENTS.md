@@ -46,6 +46,8 @@
 | `public/data/exam-recite.json` | 真题辨析速记题库（生成产物，按需 fetch） |
 | `public/dict/` | 离线词典块（生成产物，勿手改） |
 | `真题短语提炼/<省份>.md` | 真题重难点短语/词汇提炼文档：一省一文档、逐年累积；纯交付物，不进内容管线 |
+| `scripts/build-phrase-digest.mjs` | 短语提炼站点管线：解析上述 md → `public/tools/phrase-digest.html`（自包含单页，蓝色主题/白底/玻璃拟态/移动端适配） |
+| `public/tools/phrase-digest.html` | 真题短语提炼·分省速查页（生成产物，勿手改；背诵页「短语提炼」按钮直达） |
 | `article/2027专升本英语你还在背单词吗.md` | 4449 词大纲词表：判定「超纲」的唯一基准 |
 
 ## 内容管线
@@ -63,6 +65,7 @@
 - **非谓语闯关**：只改根目录 `非谓语用法分类-to do与doing.md` 的三个一级章节（1.1 只接 to / 1.2 只接 doing / 1.3 两者都可）与五列表格，然后跑 `npm run content` 生成 `public/data/nonfinite.json`；题号必须能在 `practice.json` 中找到（答案由管线按字母取回），同一词条不能跨类重复，否则管线报错。
 - **真题辨析速记**：重抽真题用 `python scripts/extract-exam-discrimination.py`（只读 docx，生成 `src/data/exam-discrimination.source.json`），再跑 `npm run content` 生成 `public/data/exam-recite.json`；新分类 `exam` 独立于原有四类，每个词自动生成英→中 / 中→英两种题面，中文释义取自本地词典与真题解析。选项保留各自拼写（adopt / adopted / adopting 分开收录），只合并完全相同的拼写；双空选项用 `；` 拆开；收集册按拼写去重，同一拼写的英→中与中→英共用一张卡与点亮档，搜索只匹配词条与释义。
 - **真题短语提炼**：写在仓库根目录 `真题短语提炼/<省份>.md`，**一省一文档、文档内逐年累积**（新整理的年份往下接，不要给同省建第二个文件）。每节结构固定：`# 1.x <年份> 年 · <题型>（题号）` → `## 1.x.1 原文（答案已填入）` / `## 1.x.2 重难点短语（英中对照）` / `## 1.x.3 大纲内重难点词` / `## 1.x.4 超纲词`。**不要放进 `article/`**：`build-content.mjs` 会把 `article/` 顶层 md 当文章源，放进去会污染文章管线。
+- **短语站点**：改完任何 `<省份>.md` 后跑 `node scripts/build-phrase-digest.mjs`，重新生成 `public/tools/phrase-digest.html`；不要手改该 HTML。页面把四类小节解析成数据内嵌，按 `## 1.x.1~4` 的小节序号识别类型，新省份/新年份只要按格式写 md 就会自动出现；`与已提取内容的关系` 列会被识别成 `〔重〕`/`〔半重〕` 角标。
 - **超纲判定**：词条不在 `article/2027专升本英语你还在背单词吗.md` 的 4449 词表内即超纲；派生形式（readers / informed / quickly / printed / advertising）只要原形在表内算大纲内。释义与词表序号一律从词表原文取，不要自行意译。注意 `outer`（表内只有 out）、`circulation`、`telegraph` 这类「前后缀还原能命中、但精确词条不存在」的词，要按超纲处理。
 - **真题原文来源**：同省 `article/英语真题Word/*.docx` 每题【解析】里的 `定位：` 句就是该空所在原句，按题号顺序拼起来即完整原文，不必另找全文。若该省题库只写「信号：」并给半句（如陕西），拼不出通顺全文时，`1.x.1` 改写为「原文语境链（按解析信号句拼合）」：按题号顺序串信号句、答案加粗、段落衔接缺口用 `……` 标注，并在标题下注明来源，**不要自行补写英文原文**。
 - **词典**：`npm run dict:split` 重建 `public/dict/`，成本高，非必要不跑。

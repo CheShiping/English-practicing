@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>真题短语提炼 · 分省速查</title>
+<style>
+:root{
+  --ink:#16233c;--ink-2:#4c5a75;--ink-3:#8593a9;
+  --blue:#2f6fed;--blue-soft:#e8f0fe;--blue-deep:#1d4ed8;
+  --sky:#0ea5e9;--sky-soft:#e9f6fd;
+  --rose:#d8617f;--rose-soft:#fdeef2;
+  --glass:rgba(255,255,255,.62);--glass-2:rgba(255,255,255,.46);
+  --edge:rgba(255,255,255,.92);--line:rgba(208,222,244,.85);
+  --r-lg:24px;--r-md:16px;
+  --sh:0 10px 34px rgba(31,64,124,.09);--sh-sm:0 4px 16px rgba(31,64,124,.07);
+  --t:160ms cubic-bezier(.2,.7,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);line-height:1.6;
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  background:#ffffff;
+  background-image:
+    radial-gradient(820px 560px at 50% -10%, rgba(47,111,237,.11), transparent 68%),
+    radial-gradient(520px 420px at -6% 4%, rgba(14,165,233,.09), transparent 70%),
+    radial-gradient(560px 460px at 104% 96%, rgba(47,111,237,.08), transparent 70%),
+    radial-gradient(620px 500px at 98% 8%, rgba(29,78,216,.06), transparent 72%),
+    radial-gradient(680px 560px at 6% 92%, rgba(14,165,233,.06), transparent 72%);
+  background-attachment:fixed}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 18px 90px}
+
+.glass{background:var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:var(--sh), inset 0 1px 0 rgba(255,255,255,.95);border-radius:var(--r-lg)}
+
+.hero{padding:28px 26px 24px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,111,237,.16),transparent 68%)}
+.hero:after{content:"";position:absolute;left:-70px;bottom:-100px;width:250px;height:250px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,165,233,.14),transparent 68%)}
+.hero>*{position:relative}
+.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:.2px}
+.hero .sub{margin:0;color:var(--ink-2);font-size:14px;max-width:640px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.kpi{background:var(--glass-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  font-size:12.5px;color:var(--ink-2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.kpi b{font-size:15px;color:var(--ink);margin-right:4px;font-variant-numeric:tabular-nums}
+.kpi.blue{background:rgba(232,240,254,.86);border-color:rgba(198,218,250,.95)}
+.kpi.sky{background:rgba(233,246,253,.86);border-color:rgba(196,228,247,.95)}
+
+.legend{margin-top:16px;font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.legend .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid;font-weight:600}
+
+.bar{position:sticky;top:0;z-index:20;margin:18px 0 16px;padding:9px 11px;
+  background:rgba(255,255,255,.55);border:1px solid var(--edge);border-radius:18px;
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:var(--sh-sm), inset 0 1px 0 rgba(255,255,255,.95);
+  display:flex;align-items:center;gap:12px}
+.provs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding-bottom:2px}
+.provs::-webkit-scrollbar{display:none}
+.provs button{flex:none;font:inherit;font-size:13.5px;color:var(--ink-2);background:var(--glass-2);
+  border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;
+  transition:background var(--t),color var(--t),border-color var(--t)}
+.provs button:hover{background:rgba(255,255,255,.9);border-color:rgba(47,111,237,.28)}
+.provs button[aria-current="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.provs .n{font-size:11px;opacity:.72;margin-left:5px}
+.tools{display:flex;gap:10px;align-items:center;flex:0 1 300px}
+.tools input[type=search]{flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 14px;
+  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.85);outline:none;
+  transition:border-color var(--t),background var(--t)}
+.tools input[type=search]:focus{border-color:var(--blue);background:#fff}
+.tools .hit{font-size:12.5px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.year{margin-bottom:16px;overflow:hidden}
+.year>.head{width:100%;display:flex;align-items:center;gap:12px;padding:16px 20px;
+  font:inherit;text-align:left;background:none;border:0;cursor:pointer;color:inherit;
+  transition:background var(--t)}
+.year>.head:hover{background:rgba(232,240,254,.55)}
+.year .yy{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.year .yt{font-size:13.5px;color:var(--blue-deep);background:var(--blue-soft);
+  border:1px solid rgba(198,218,250,.95);border-radius:999px;padding:3px 10px}
+.year .yr{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.year .pv{font-size:11.5px;color:#16699b;background:rgba(233,246,253,.92);
+  border:1px solid rgba(190,220,246,.95);border-radius:999px;padding:2px 9px;font-weight:600}
+.year .sum{margin-left:auto;font-size:12px;color:var(--ink-3);white-space:nowrap}
+.year .chev{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--ink-2);transition:transform var(--t)}
+.year[open] .chev{transform:rotate(180deg)}
+.year .body{padding:2px 20px 22px}
+.year .intro{margin:0 0 14px;color:var(--ink-2);font-size:13.5px}
+
+h3{font-size:13px;letter-spacing:.4px;color:var(--ink-3);font-weight:600;margin:20px 0 10px;
+  display:flex;align-items:center;gap:8px}
+h3 .cnt{font-size:11px;color:var(--ink-3);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:1px 8px;font-weight:500}
+
+.passage{margin:0;font-size:14.5px;line-height:1.95;color:#25304a;
+  background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.passage strong{color:var(--blue);font-weight:700}
+.passage code{font-family:"SFMono-Regular",Consolas,monospace;font-size:12.5px;color:var(--ink-2);
+  background:rgba(47,111,237,.07);border-radius:5px;padding:1px 5px}
+
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(150px,230px) minmax(120px,1fr) minmax(0,1.25fr);
+  gap:6px 18px;align-items:start;padding:11px 14px;border-radius:var(--r-md);
+  background:rgba(255,255,255,.68);border:1px solid var(--line);
+  transition:background var(--t),border-color var(--t),transform var(--t)}
+.row:hover{background:#fff;border-color:rgba(47,111,237,.26);transform:translateY(-1px)}
+.row .en{font-weight:600;font-size:14px;color:var(--ink);word-break:break-word}
+.row .zh{font-size:13.5px;color:var(--ink-2)}
+.row .note{font-size:12.5px;color:var(--ink-3);line-height:1.7}
+.row .num{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;
+  background:var(--blue-soft);border:1px solid rgba(198,218,250,.9);border-radius:999px;
+  padding:1px 7px;margin-left:6px;white-space:nowrap}
+.row.words{grid-template-columns:minmax(130px,200px) minmax(140px,1fr) minmax(0,1.2fr)}
+.row.extra{grid-template-columns:minmax(130px,200px) minmax(120px,1fr) minmax(0,1.3fr)}
+.tag{display:inline-block;font-size:10.5px;line-height:1.5;padding:1px 7px;border-radius:999px;
+  border:1px solid;margin-left:6px;vertical-align:1px;white-space:nowrap;font-weight:600}
+.tag.dup{color:#b8405f;background:rgba(253,238,242,.95);border-color:rgba(240,190,205,.95)}
+.tag.half{color:#16699b;background:rgba(233,246,253,.95);border-color:rgba(190,220,246,.95)}
+
+.empty{padding:40px 20px;text-align:center;color:var(--ink-3);font-size:14px}
+.foot{margin-top:26px;text-align:center;font-size:12px;color:var(--ink-3);line-height:2}
+.foot code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2px}
+
+@media (max-width:720px){
+  .wrap{padding:18px 12px 80px}
+  .hero{padding:22px 18px 20px;border-radius:20px}
+  .hero h1{font-size:21px}
+  .hero .sub{font-size:13px}
+  .stats{gap:6px;margin-top:14px}
+  .kpi{font-size:11.5px;padding:5px 11px}
+  .legend{font-size:12px;gap:10px}
+  .bar{top:0;border-radius:16px;padding:8px 10px;gap:8px;flex-direction:column;align-items:stretch}
+  .tools{flex:1 1 auto}
+  .tools .hit{display:none}
+  .year{border-radius:18px}
+  .year>.head{padding:14px;gap:4px 8px;display:grid;
+    grid-template-columns:auto auto auto 1fr;align-items:center}
+  .year .yy{font-size:17px}
+  .year .sum{display:none}
+  .year .chev{grid-column:4;justify-self:end}
+  .year .body{padding:0 14px 18px}
+  .passage{font-size:14px;line-height:1.9;padding:13px 14px}
+  .row,.row.words,.row.extra{grid-template-columns:1fr;gap:4px;padding:11px 12px}
+  .row .en{font-size:14.5px}
+  .row .zh{font-size:13px}
+  .row .note{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero glass">
+    <h1>真题短语提炼</h1>
+    <p class="sub">按省份分门别类，收录专升本真题完形填空里的重难点短语与词汇。一省一档、逐年累积；每条词都标了是否超出 4449 词大纲。</p>
+    <div class="stats">
+      <span class="kpi blue"><b>2</b>省份</span>
+      <span class="kpi"><b>3</b>年份真题</span>
+      <span class="kpi blue"><b>110</b>条短语</span>
+      <span class="kpi sky"><b>64</b>个大纲内词</span>
+      <span class="kpi"><b>7</b>个超纲词</span>
+    </div>
+    <div class="legend">
+      <span><span class="tag dup">〔重〕</span> 与前面某条同形，只标出处不重复展开</span>
+      <span><span class="tag half">〔半重〕</span> 核心词或考点出现过，搭配不同</span>
+    </div>
+  </section>
+
+  <div class="bar">
+    <nav class="provs" id="provs" aria-label="选择省份"></nav>
+    <div class="tools">
+      <input id="q" type="search" placeholder="搜短语、单词、中文或提示…" autocomplete="off" aria-label="搜索">
+      <span class="hit" id="hit"></span>
+    </div>
+  </div>
+
+  <main id="list"></main>
+
+  <p class="foot">
+    数据源：<code>真题短语提炼/&lt;省份&gt;.md</code> · 由 <code>node scripts/build-phrase-digest.mjs</code> 生成<br>
+    超纲判定：词条不在《2027专升本英语你还在背单词吗》4449 词表内即为超纲，派生形式按原形判断
+  </p>
+</div>
+
+<script id="data" type="application/json">[{"province":"河南","years":[{"id":"1.1","year":"2016","type":"完形填空","span":"41–60","intro":"报纸如何抢新闻、应对竞争、靠广告生存。原文 20 空，答案已按正确项补全。","passage":"**Just when** an event takes place, newspapers are on the streets **giving** the details. Wherever anything happens in the world, reports are on the spot to **gather** the news. Newspapers have one basic **purpose** to get the news as quickly as possible from its source, from those who make it to those who want to **know** it. Radio, telegraph, television, and **other** inventions brought competition for newspapers. So did the development of magazines and other means of communication. **However**, this competition merely spurred the newspapers on. They quickly made use of the newer and faster means of communication to improve the **speed** and thus the efficiency of their own operations. Today more newspapers are **printed** and read than ever before. Besides keeping readers **informed** of the latest news, today's newspapers **educate** and influence readers about politics and other important and serious matters. Newspapers influence readers' economic choices **through** advertising. Most newspapers depend on advertising for their very **existence**. Newspapers are sold at a price that **fails to cover** even a small fraction of the cost of production. The main **source** of income for most newspapers is commercial advertising. The **success** in selling advertising depends on a newspaper's value to advertisers. This **is measured** in terms of circulation. Circulation depends **somewhat** on the work of the circulation department and on the services or entertainment **offered** in a newspaper's pages. But for the most part, circulation depends on a newspaper's value to readers as a source of information **about** the community, city, country, state, nation, and world — and even outer space.","phrases":[{"en":"just when","zh":"就在……的时候","note":"引导时间状语从句，= at the exact moment when；本题 41 空答案","rel":""},{"en":"take place","zh":"发生","note":"不及物，没有被动式","rel":""},{"en":"be on the streets","zh":"上街（发行、售卖）","note":"报纸「上街」指上市开卖","rel":""},{"en":"on the spot","zh":"在现场；当场","note":"reports are on the spot 记者赶到现场","rel":""},{"en":"gather the news","zh":"采集新闻","note":"相当于 collect the news；gather 词表序号 1369","rel":""},{"en":"as quickly as possible","zh":"尽可能快地","note":"句型 as + adj./adv. + as possible","rel":""},{"en":"from its source","zh":"从源头","note":"与下文 from those who make it 呼应","rel":""},{"en":"from those who make it to those who want to know it","zh":"从新闻制造者到想了解新闻的人","note":"from…to… 两头对照，完形常拿来考对应关系","rel":""},{"en":"bring competition for","zh":"给……带来竞争","note":"bring sth for sb/sth","rel":""},{"en":"means of communication","zh":"传播手段","note":"means 单复数同形，不能说 a mean of","rel":""},{"en":"spur sb on","zh":"激励、促使某人加紧","note":"spur 691；此处 competition 反而「促进」报纸发展","rel":""},{"en":"make use of","zh":"利用","note":"= take advantage of","rel":""},{"en":"improve the speed","zh":"提高速度","note":"与上文 newer and faster 前后照应，本题 48 空答案","rel":""},{"en":"and thus the efficiency","zh":"从而提高效率","note":"thus 引出结果，与 improve 构成递进因果","rel":""},{"en":"more … than ever before","zh":"比以往任何时候都更……","note":"than ever before 比 ever 更强调「空前」","rel":""},{"en":"keep sb informed of","zh":"使某人随时了解","note":"keep + 宾语 + 过去分词，of 后接所知内容，本题 50 空答案","rel":""},{"en":"the latest news","zh":"最新消息","note":"latest 2684；不说 the newest news","rel":""},{"en":"influence sb about sth","zh":"在……方面影响某人","note":"about 是 51 空配套考点，别用 on","rel":""},{"en":"through advertising","zh":"通过广告","note":"through 表手段，= by means of，本题 52 空答案","rel":""},{"en":"depend on sth for sth","zh":"依靠某物来获得某物","note":"depend on advertising for their very existence","rel":""},{"en":"for one's very existence","zh":"为了生存本身","note":"very 在此不是「很」，而是强调「正是、恰恰」，本题 53 空答案","rel":""},{"en":"at a price","zh":"以（某个）价格","note":"常接 that 定语从句","rel":""},{"en":"fail to cover the cost","zh":"不足以支付成本","note":"cover 词表释义含「够付」，本题 54 空答案","rel":""},{"en":"a small fraction of","zh":"一小部分","note":"fraction 3265；与 even 连用强调「连一小部分都不到」","rel":""},{"en":"the main source of income","zh":"主要收入来源","note":"source of income 是固定说法，本题 55 空答案","rel":""},{"en":"the success in doing sth","zh":"做某事取得成功","note":"success 后接 in + 动名词，不接 to do，本题 56 空答案","rel":""},{"en":"depend on one's value to sb","zh":"取决于某人对……的价值","note":"value to advertisers 对广告商的价值","rel":""},{"en":"be measured in terms of","zh":"以……为衡量标准","note":"主语是被衡量的对象，必须用被动，本题 57 空答案","rel":""},{"en":"in terms of","zh":"就……而言；以……为尺度","note":"介词短语，后接名词","rel":""},{"en":"but for the most part","zh":"但大体上而言","note":"转折标志，前面常配 somewhat 表部分肯定，本题 58 空答案","rel":""},{"en":"a source of information about","zh":"关于……的信息来源","note":"about 引出信息覆盖的范围，本题 60 空答案","rel":""},{"en":"services or entertainment offered in a newspaper's pages","zh":"报纸版面所提供的内容","note":"过去分词 offered 作后置定语，= that are offered，本题 59 空答案","rel":""},{"en":"and even outer space","zh":"甚至外太空","note":"even 递进，把信息范围推到极致","rel":""}],"words":[{"en":"efficiency","pos":"n. 效率，效能","note":"与 efficient（adj. 效率高的）配对考；and thus the efficiency","num":"1557","rel":""},{"en":"efficient","pos":"adj. 效率高的","note":"more efficient 更高效","num":"1556","rel":""},{"en":"somewhat","pos":"adv. 有点儿，有些，有几分","note":"修饰动词或形容词表程度，是 58 空答案；易与 something 混选","num":"4213","rel":""},{"en":"fraction","pos":"n. 少量，一点儿；分数","note":"a small fraction of 一小部分，常与 even 搭配","num":"3265","rel":""},{"en":"spur","pos":"n. 马刺；鞭策，激励 / vt. 鞭策，激励；促进，加速","note":"spur sb on 促使某人加紧","num":"691","rel":""},{"en":"existence","pos":"n. 现实存在；生存，生活","note":"由 exist（vi. 存在）派生；for one's very existence","num":"3256","rel":""},{"en":"advertiser","pos":"n. 广告商，广告客户","note":"advertise（511）→ advertisement → advertiser 词族一起记","num":"513","rel":""},{"en":"competition","pos":"n. 竞争；比赛；竞争对手","note":"由 compete（vi. 竞争）派生；bring competition for","num":"450","rel":""},{"en":"means","pos":"n. 方法，途径；财富，钱财","note":"单复数同形，a means of / means of","num":"1728","rel":""},{"en":"merely","pos":"adv. 只不过，仅仅","note":"= only，语气比 only 更书面","num":"80","rel":""},{"en":"measure","pos":"vt. 测量；估量，判定 / n. 措施，方法","note":"此处考被动 is measured；in terms of 一起记","num":"1517","rel":""},{"en":"entertainment","pos":"n. 娱乐节目，娱乐活动；招待","note":"由 entertain 派生；services or entertainment","num":"1837","rel":""},{"en":"community","pos":"n. 社区，群体；群落","note":"60 空并列范围：community, city, country, state, nation, world","num":"177","rel":""},{"en":"commercial","pos":"adj. 商业的；营利的","note":"commercial advertising 商业广告；同根 commerce","num":"487","rel":""},{"en":"inform","pos":"vt. 通知，告知；影响","note":"keep sb informed of 固定搭配","num":"1648","rel":""},{"en":"cover","pos":"vt. 遮盖；覆盖；包括；**够付**；报道","note":"「够付」这一义项正是 fails to cover the cost 的考点","num":"66","rel":""},{"en":"depend","pos":"vi. 取决于；依靠，信赖","note":"depend on / depend upon；不用于进行时","num":"1460","rel":""},{"en":"purpose","pos":"n. 意图，目标；毅力，决心","note":"one basic purpose to get… 抽象名词 + 不定式","num":"1104","rel":""},{"en":"gather","pos":"vt. 搜集，采集；收拢","note":"gather the news 采集新闻；比 collect 更口语","num":"1369","rel":""}],"extra":[{"en":"circulation","zh":"n. （报纸、杂志的）发行量；循环，流通","note":"本篇核心词，出现 3 次；报纸「以发行量衡量价值」的落脚点。派生词 circulate / circular 同样不在表内，属超纲，只需认识读音与词义，不必拼写","rel":""},{"en":"telegraph","zh":"n. 电报；电报机 / vt. 打电报","note":"与 radio、television 并列的传播手段，同根 telegraphy 不需掌握","rel":""},{"en":"outer","zh":"adj. 外部的，外面的","note":"只出现在 outer space 外太空中；词表只收了 out，outer 未收","rel":""}]}]},{"province":"陕西","years":[{"id":"1.1","year":"2016","type":"完形填空","span":"61–80","intro":"父亲让「我」帮他洗梳子的日常，写生意失败后的沉默、以及多年后「我」重新接过那把梳子时发现父亲老了。","passage":"题库只给了每空的信号句、没有附全文，下面按 61–80 的顺序把信号句串成语境链，答案已填入，原段落之间的衔接缺口用 `……` 标注（不影响短语与词汇提炼）。\nEvery night `……` he would **hand** me his comb `……` I was **pleased** to do it `……` brought me such **joy** `……` excitedly turn the tap **on** and brush the comb `……` He **would smile** affectionately at me `……` Dad started his own **business**, which wasn't doing well. That was when things started to **change**. Dad didn't come home as early `……` became **mad** at him for placing our family in trouble. **As** time went by, an uncomfortable silence grew. Dad came home **early** `……` would you help me **clean** my comb `……` headed to the sink. I looked at him for a while, then **took** the comb `……` why, as a child, **helping** Dad clean his comb was such a pleasure. Dad was home early **to spend** the evening with Mum and me `……` That routine told me `……` It **meant** a happy and loving family `……` **carefully** placed the comb in his wallet. But this time, I noticed something **different**. Dad had aged. He had wrinkles next to his eyes when he smiled, **yet** his smile was still as **heartwarming** as before, the smile of a father `……` the smile of a father who just wanted a good **life** for his family.","phrases":[{"en":"hand sb sth","zh":"递给某人某物","note":"61 空答案；双宾语动词，同义 pass / give sb sth","rel":""},{"en":"ask / tell sb sth","zh":"问 / 告诉某人某事","note":"61 空干扰项：虽能接双宾语，但不表「递」这个动作","rel":""},{"en":"be pleased to do sth","zh":"高兴做某事","note":"62 空答案；与后文 excitedly 情感同向","rel":""},{"en":"be relieved to do sth","zh":"如释重负地做某事","note":"62 空干扰项：宽慰，与「兴奋地去做」不符","rel":""},{"en":"be ashamed to do sth","zh":"羞于做某事","note":"62 空干扰项：羞愧，情感反向","rel":""},{"en":"bring sb such joy","zh":"给某人带来如此大的快乐","note":"63 空答案；bring 接双宾语，joy 与 excitedly 呼应","rel":""},{"en":"turn on the tap","zh":"打开水龙头","note":"64 空答案；turn on / turn off 管开关类（tap、light、TV）","rel":""},{"en":"turn out","zh":"结果是；证明是","note":"64 空干扰项，不能接水龙头","rel":""},{"en":"turn over","zh":"翻转；移交","note":"64 空干扰项","rel":""},{"en":"turn in","zh":"上交；归还","note":"64 空干扰项","rel":""},{"en":"brush the comb","zh":"刷洗梳子","note":"与 turn on the tap 并列的动作","rel":""},{"en":"would do sth","zh":"过去常常做某事","note":"65 空答案 would smile；与 Every night 搭配，表过去习惯，不用 had/will/has","rel":""},{"en":"smile affectionately at sb","zh":"深情地对某人微笑","note":"65 空配套表达；affectionately 超纲但常作语境词出现","rel":""},{"en":"start one's own business","zh":"自己创业","note":"66 空答案；start 后接 business 表「做生意」","rel":""},{"en":"be doing well","zh":"经营得不错","note":"66 空定语从句 which wasn't doing well；反义 be doing badly","rel":""},{"en":"things started to change","zh":"情况开始发生变化","note":"67 空答案；things 作主语 + start to 多填「变化」类词","rel":""},{"en":"become mad at sb","zh":"生某人的气","note":"68 空答案；mad at sb = angry with sb，注意介词 at","rel":""},{"en":"be strict with sb","zh":"对某人严格","note":"68 空干扰项：strict 接 with，且语境不是「严格」","rel":""},{"en":"place sb in trouble","zh":"使某人陷入困境","note":"68 空配套：for placing our family in trouble","rel":""},{"en":"as time went by","zh":"随着时间流逝","note":"69 空答案 As；As 是连词接句子，With 是介词不能接句子","rel":""},{"en":"an uncomfortable silence","zh":"令人不自在的沉默","note":"69 空后文；silence 与 uncomfortable 是固定搭配思路","rel":""},{"en":"come home early","zh":"早早回家","note":"70 空答案 early；与下文 Dad was home early 呼应","rel":""},{"en":"help sb (to) do sth","zh":"帮某人做某事","note":"71 空答案 clean；help 后接动词原形或不定式","rel":""},{"en":"head to the sink","zh":"走向水槽","note":"71 空语境；head to = go towards","rel":""},{"en":"look at sb for a while","zh":"看了某人一会儿","note":"72 空前文；for a while 表持续一段时间","rel":""},{"en":"take the comb","zh":"拿起梳子","note":"72 空答案 took；与 looked 并列，时态必须一致","rel":""},{"en":"as a child","zh":"小时候","note":"73 空语境；= when I was a child","rel":""},{"en":"such a pleasure","zh":"如此令人愉快的事","note":"73 空后文；pleasure 可数，前面有 such a","rel":""},{"en":"help sb do sth（动名词作主语）","zh":"帮某人做某事（这件事）","note":"73 空答案 helping：helping Dad clean his comb was such a pleasure，主语位置用动名词","rel":""},{"en":"be home early to do sth","zh":"早早回家是为了做某事","note":"74 空答案 to spend：不定式作目的状语","rel":""},{"en":"mean a happy and loving family","zh":"意味着一个幸福有爱的家庭","note":"75 空答案 meant；主语是事件时用 mean，不用 say","rel":""},{"en":"place sth in one's wallet","zh":"把某物放进钱包","note":"76 空语境；carefully placed the comb in his wallet","rel":""},{"en":"notice something different","zh":"注意到不一样的地方","note":"77 空答案 different；不定代词 something 后形容词必须后置","rel":""},{"en":"have wrinkles next to one's eyes","zh":"眼角有皱纹","note":"78 空语境；next to 表「紧挨着」","rel":""},{"en":"as … as before","zh":"和以前一样……","note":"79 空答案 heartwarming；同级比较 as + adj. + as","rel":""},{"en":"the smile of a father","zh":"父亲的笑容","note":"79–80 空同位语，解释前面 the smile","rel":""},{"en":"want a good life for one's family","zh":"想让家人过上好日子","note":"80 空答案 life；a good + 概括性生活层面的名词 + for one's family","rel":""}],"words":[{"en":"comb","pos":"n. 梳子 / vt. 梳，梳理；仔细搜索","note":"全文核心物象，一把梳子串起父女情感","num":"1630","rel":""},{"en":"tap","pos":"n. 水龙头；轻敲，轻拍 / vt. 轻敲；利用","note":"turn on the tap 打开水龙头；tap 还可指「开发、发掘」","num":"4080","rel":""},{"en":"sink","pos":"n. 洗碗槽；洗脸池 / vi. 下沉；(人) 倒下","note":"此处是名词「水槽」，head to the sink 走向水槽","num":"4197","rel":""},{"en":"wallet","pos":"n. 钱包，皮夹子","note":"place the comb in his wallet 把梳子放进钱包","num":"4403","rel":""},{"en":"pleased","pos":"adj. 高兴的，满意的","note":"be pleased to do sth；与 pleasant（令人愉快的）区分","num":"2669","rel":""},{"en":"joy","pos":"n. 喜悦；令人高兴的事","note":"bring sb joy；不可数用法居多","num":"2106","rel":""},{"en":"ashamed","pos":"adj. 羞愧的；因尴尬而不愿…的","note":"be ashamed of / to do；62 空干扰项","num":"559","rel":""},{"en":"annoyed","pos":"adj. 恼怒的，生气的","note":"be annoyed at / with；与 mad at 同向","num":"618","rel":""},{"en":"mad","pos":"adj. 疯的；愤怒的；痴迷的","note":"become mad at sb 生某人的气；be mad about 痴迷于","num":"3488","rel":""},{"en":"strict","pos":"adj. 严格的；严厉的","note":"be strict with sb / be strict in sth，介词易错","num":"1417","rel":""},{"en":"business","pos":"n. 商业，生意；企业；职责","note":"start one's own business 自己创业；do business with","num":"489","rel":""},{"en":"routine","pos":"n. 惯例，常规 / adj. 常规的；乏味的","note":"That routine told me… 指「每晚洗梳子」这套固定流程","num":"332","rel":""},{"en":"uncomfortable","pos":"adj. 不舒服的；尴尬的，不自在的","note":"an uncomfortable silence 令人不自在的沉默","num":"799","rel":""},{"en":"silence","pos":"n. 寂静，无声；沉默 / vt. 使安静","note":"与 uncomfortable 搭配；in silence 沉默地","num":"2086","rel":""},{"en":"pleasure","pos":"n. 愉快，满足；令人快乐的事","note":"such a pleasure；with pleasure 乐意效劳","num":"2668","rel":""},{"en":"progress","pos":"n. 进步，进展 / vi. 取得进步","note":"67 空干扰项：make progress，不能与 doing well 混用","num":"380","rel":""},{"en":"urgent","pos":"adj. 紧迫的，紧急的","note":"77 空干扰项：与「父亲变老」的伤感语境不符","num":"600","rel":""},{"en":"firmly","pos":"adv. 坚定地，坚固地","note":"76 空干扰项：与 carefully 的「小心轻放」形成对比","num":"423","rel":""},{"en":"relieve","pos":"vt. 减轻，缓和；给…换班","note":"relieved（adj. 宽慰的）由其派生，62 空干扰项","num":"2167","rel":""},{"en":"occasional","pos":"adj. 偶尔的，有时发生的","note":"occasionally（adv. 偶尔）由其派生，70 空干扰项","num":"260","rel":""},{"en":"sharp","pos":"adj. 锋利的；急剧的；敏锐的","note":"sharpen（vt. 削尖）由其派生，71 空干扰项","num":"2242","rel":""},{"en":"hurry","pos":"vi. 赶快，匆忙 / n. 匆忙","note":"hurriedly（adv. 匆忙地）由其派生，76 空干扰项","num":"3498","rel":""},{"en":"curious","pos":"adj. 好奇的；稀奇古怪的","note":"curiously（adv. 好奇地）由其派生，76 空干扰项","num":"1350","rel":""},{"en":"age","pos":"n. 年龄；时期；老年 / vi. 变老","note":"aged（adj. 年老的）由其派生；Dad had aged 父亲显老了","num":"2820","rel":""}],"extra":[{"en":"wrinkle","zh":"n. 皱纹；褶皱 / vt. 使起皱","note":"78 空语境核心词（wrinkles next to his eyes 眼角皱纹），词表未收，只要求认识、能读懂人物描写","rel":""},{"en":"affectionately","zh":"adv. 深情地，充满爱意地","note":"65 空语境词；同根名词 affection（1536）在表内，但 -ate / -ly 的形容词、副词形式都未收，按超纲处理","rel":""},{"en":"heartwarming","zh":"adj. 温暖人心的，令人感动的","note":"79 空答案；由 heart + warming 构成的合成形容词，词表只有 heart 与 warm，整词未收","rel":""}]},{"id":"1.2","year":"2017","type":"完形填空","span":"61–80","intro":"Linda 去面试，经理已离开、秘书让她等；她一度以为自己没戏，最后却真的拿到了这份工作。","passage":"本题库同样只给半句信号，按 61–80 顺序串成语境链，答案已填入，缺口用 `……` 标注。\n`……` **had left** `……` when she got there `……` told her he **would be back** soon `……` she **was asked** to sit down and wait `……` she **told** herself `……` **run out of** the building `……` **came through** the door `……` **A few minutes later** `……` apologized **for being late** `……` Wilson didn't seem to **notice** `……` **got down to business** `……` he **took out** her letter of application `……` You've never worked `……` **have you**? `……` she was **more sure** `……` asked her **a few more** questions `……` To her **surprise** `……` she was **more surprised** when `……` asked her **if** she could start soon `……` mind **starting** `……` he asked **with a smile** `……` **It** seemed she had got the job `……` **after all**.","phrases":[{"en":"had left","zh":"已经离开了","note":"61 空答案；「过去的过去」用过去完成时，leave 在此不及物、不用被动","rel":"—"},{"en":"when she got there","zh":"当她到那儿时","note":"when 从句先用一般过去时，主句动作更早，所以主句用 had done","rel":"〔半重〕1.1.2 just when"},{"en":"would be back soon","zh":"很快就会回来","note":"62 空答案；主句 told 是过去时，从句表将来用 would + 原形","rel":"〔半重〕1.1.2 would do sth（同词不同语法点）"},{"en":"be asked to do sth","zh":"被要求做某事","note":"63 空答案；主语是动作承受者，用过去时被动 + 不定式","rel":"—"},{"en":"sit down and wait","zh":"坐下等","note":"63 空配套；and 连接两个并列动词原形","rel":"—"},{"en":"tell oneself","zh":"暗自想，对自己说","note":"64 空答案；tell 可直接接反身代词，是固定搭配","rel":"〔半重〕1.1.2 ask / tell sb sth"},{"en":"say to oneself","zh":"心里想，自言自语","note":"64 空干扰项；say 必须加 to 才能接反身代词","rel":"—"},{"en":"speak / talk to sb","zh":"与某人说话","note":"64 空干扰项；两者都不能直接接反身代词作宾语","rel":"—"},{"en":"run out of","zh":"从……跑出去；（也用完）","note":"65 空答案；及物，后接地点宾语 the building","rel":"—"},{"en":"run out","zh":"（东西）用完","note":"65 空干扰项；不及物，后面不能直接接宾语","rel":"—"},{"en":"run away from","zh":"从……跑开","note":"65 空干扰项；run away 后要跟 from","rel":"—"},{"en":"come through the door","zh":"穿过门进来","note":"66 空答案；through 强调从内部穿过","rel":"〔半重〕1.1.2 through advertising（through 的两义项）"},{"en":"across","zh":"横穿（表面）","note":"66 空干扰项；强调从表面横过，不表内部穿过","rel":"—"},{"en":"cross","zh":"越过（动词）","note":"66 空干扰项；cross 是动词，不能当介词用","rel":"—"},{"en":"along","zh":"沿着","note":"66 空干扰项；表「顺着某条线」，不合「进门」的动作","rel":"—"},{"en":"a few minutes later","zh":"几分钟后","note":"67 空答案；「时间段 + later」表多久之后","rel":"—"},{"en":"时间段 + later","zh":"多久之后","note":"67 空考点；later 是副词，latest 最新、latter 后者、late 迟的","rel":"—"},{"en":"apologize to sb for sth/doing sth","zh":"因某事向某人道歉","note":"68 空答案 for；介词固定为 for，后接动名词","rel":"—"},{"en":"apologize for being late","zh":"为迟到道歉","note":"68 空答案；for 后接动名词 being late，不能接形容词","rel":"—"},{"en":"not seem to notice","zh":"似乎没有注意到","note":"69 空答案 notice；seem to do 表「似乎」，notice 是「注意到」","rel":"〔半重〕1.1.2 notice something different"},{"en":"get down to business","zh":"开始谈正事","note":"70 空答案 down；get down to sth 是固定搭配","rel":"〔重〕1.1.3 business（词条已收）；〔半重〕1.1.2 start one's own business"},{"en":"take out","zh":"拿出","note":"71 空答案；与 fill out 填写、send out 发出、throw away 扔掉辨析","rel":"〔半重〕1.1.2 take the comb"},{"en":"fill out","zh":"填写（表格）","note":"71 空干扰项；接 form 类宾语，不接 letter","rel":"—"},{"en":"send out","zh":"发出","note":"71 空干扰项；强调寄发出去","rel":"—"},{"en":"throw away","zh":"扔掉","note":"71 空干扰项；与「拿出求职信」的动作相反","rel":"—"},{"en":"letter of application","zh":"求职信","note":"71 空语境；application 是「申请（书）」，letter 是信件","rel":"—"},{"en":"have you?（反意疑问句）","zh":"你（从来没）……吗？","note":"72 空答案；陈述句含 never，附加问句用肯定形式 have you","rel":"—"},{"en":"have never done sth","zh":"从未做过某事","note":"72 空语境；never 是否定词，决定反意部分用肯定","rel":"—"},{"en":"be more sure","zh":"更加确信","note":"73 空答案；much / even 只能修饰比较级，不能修饰原级 sure","rel":"〔半重〕1.1.2 more … than ever before"},{"en":"a few more questions","zh":"再多问几个问题","note":"74 空答案；结构是「数量词 + more + 名词」","rel":"〔半重〕1.1.2 more … than ever before"},{"en":"be more surprised","zh":"更加惊讶","note":"75 空答案；系动词后接形容词，比较级用 more + adj.","rel":"〔半重〕1.1.2 more … than ever before"},{"en":"to one's surprise","zh":"令某人惊讶的是","note":"75 空语境；to one's + 情感名词，作状语","rel":"—"},{"en":"ask if …","zh":"问是否……","note":"76 空答案；宾语从句不缺成分、只缺「是否」，用 if","rel":"〔半重〕1.1.2 ask / tell sb sth"},{"en":"mind doing sth","zh":"介意做某事","note":"77 空答案；mind 后只接动名词，不接 to do / 原形","rel":"—"},{"en":"with a smile","zh":"面带微笑","note":"78 空答案；with 表伴随状态，smile 可数需冠词","rel":"〔半重〕1.1.2 smile affectionately at sb"},{"en":"It seems (that) …","zh":"似乎……","note":"79 空答案；It 作形式主语，This / That 不能","rel":"—"},{"en":"after all","zh":"毕竟，终究","note":"80 空答案；经历波折后「终究」还是得到工作","rel":"—"},{"en":"not at all","zh":"根本不","note":"80 空干扰项；表否定程度，不表结果","rel":"—"},{"en":"after that","zh":"那之后","note":"80 空干扰项；表时间顺序，不表「终究」","rel":"—"},{"en":"get the job","zh":"得到这份工作","note":"79 空语境；get = obtain，口语常用","rel":"—"}],"words":[{"en":"job","pos":"n. 工作，职位；任务，事情","note":"get the job 得到工作；与 work（不可数）区分","num":"3618","rel":"—"},{"en":"interview","pos":"n. 面试；采访 / vt. 对（某人）进行面试","note":"本篇场景词；job interview 求职面试","num":"1702","rel":"—"},{"en":"secretary","pos":"n. 秘书；书记员；部长，大臣","note":"63 空语境：秘书让她坐下等","num":"2219","rel":"—"},{"en":"application","pos":"n. 申请（书）；运用；应用程序","note":"letter of application 求职信；由 apply（414）派生","num":"416","rel":"—"},{"en":"wait","pos":"vi. vt. 等待；希望，盼望 / n. 等待","note":"wait for sb/sth；63 空 sit down and wait","num":"4429","rel":"—"},{"en":"apologize","pos":"vi. 道歉，认错","note":"apologize to sb for sth/doing；名词 apology（2591）","num":"2590","rel":"—"},{"en":"notice","pos":"vi. vt. 注意到，意识到 / n. 注意；布告","note":"69 空答案；notice sb do/doing 两种结构","num":"3627","rel":"〔半重〕1.1.2 notice something different"},{"en":"business","pos":"n. 商业，生意；企业；职责","note":"get down to business 谈正事；do business with sb","num":"489","rel":"〔重〕1.1.3 已收（释义见该条，不重复）"},{"en":"mind","pos":"n. 头脑，思维 / vt. vi. 介意；当心","note":"mind doing sth 只接动名词；Would you mind…?","num":"3823","rel":"—"},{"en":"smile","pos":"vi. 微笑 / n. 微笑，笑容","note":"with a smile 面带微笑；smile at sb 对某人笑","num":"4244","rel":"〔半重〕1.1.2 smile affectionately at sb"},{"en":"seem","pos":"vlink. 似乎，看来","note":"seem to do / It seems that…；无进行时","num":"3866","rel":"—"},{"en":"surprise","pos":"n. 意想不到的事；惊奇 / vt. 使惊奇","note":"to one's surprise 令某人惊讶的是；be surprised at","num":"4172","rel":"—"},{"en":"sure","pos":"adj. 确信的，有把握的；一定会…的 / adv. 当然","note":"more sure 更确信；be sure to do 务必做","num":"2484","rel":"—"},{"en":"doubt","pos":"n. 怀疑，不确定 / vt. 怀疑","note":"73 空语境「怀疑的话」；no doubt 无疑","num":"2474","rel":"—"},{"en":"position","pos":"n. 位置；姿态；处境；职位","note":"求职语境指「职位」；in a position to do 有能力做","num":"1088","rel":"—"},{"en":"letter","pos":"n. 信，信件；字母","note":"letter of application 求职信","num":"3490","rel":"—"},{"en":"later","pos":"adv. 后来，以后 / adj. 后来的","note":"67 空答案；与 latest / latter / late 四词必辨","num":"2678","rel":"—"},{"en":"latest","pos":"adj. 最近的，最新的","note":"67 空干扰项；the latest news 最新消息","num":"2684","rel":"〔半重〕河南 1.1.2 the latest news"},{"en":"latter","pos":"adj. 后者的；后期的","note":"67 空干扰项；与 former 相对，指「两者中的后者」","num":"2679","rel":"—"},{"en":"minute","pos":"n. 分钟；片刻；时刻","note":"a few minutes later；in a minute 马上","num":"2206","rel":"—"},{"en":"through","pos":"prep. 穿过；自始至终；凭借 / adv. 通过","note":"66 空答案；「内部穿过」≠ across「表面横穿」","num":"2693","rel":"〔半重〕河南 1.1.2 through advertising（表手段）"}],"extra":[{"en":"across","zh":"prep. 横穿，穿过；在……对面 / adv. 横过","note":"66 空干扰项。这个词极常用，但 4449 词表只收了动词 cross（2694），没收介词 across，属**词表缺口**，必须背：across 表面横穿、through 内部穿过","rel":"—"}]}]}]</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var listEl = document.getElementById('list');
+  var provsEl = document.getElementById('provs');
+  var qEl = document.getElementById('q');
+  var hitEl = document.getElementById('hit');
+  var cur = 0;
+  var query = '';
+
+  var AMP = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' };
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return AMP[c]; }); }
+  function inline(s){
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\x60([^\x60]+)\x60/g, '<code>$1</code>');
+  }
+  function hi(html, q){
+    if(!q) return html;
+    return html.split(/(<[^>]+>)/g).map(function(seg){
+      if(seg.charAt(0) === '<') return seg;
+      var i = seg.toLowerCase().indexOf(q.toLowerCase());
+      if(i < 0) return seg;
+      return seg.slice(0,i) + '<mark>' + seg.slice(i, i + q.length) + '</mark>' + seg.slice(i + q.length);
+    }).join('');
+  }
+  function relFilled(rel){ return !!rel && rel !== '—'; }
+  function relTag(rel){
+    if(!relFilled(rel)) return '';
+    var isDup = rel.indexOf('〔重〕') > -1;
+    return '<span class="tag ' + (isDup ? 'dup' : 'half') + '">' + (isDup ? '〔重〕' : '〔半重〕') + '</span>';
+  }
+  function relText(rel){
+    var t = (rel || '').replace(/〔重〕|〔半重〕/g, '').replace(/^[；;\s]+/, '').trim();
+    return /^[—–-]+$/.test(t) ? '' : t;
+  }
+  function noteOf(obj){
+    var extra = relText(obj.rel);
+    if(!extra) return obj.note || '';
+    return obj.note ? obj.note + '（' + extra + '）' : extra;
+  }
+  function match(text, q){ return !q || text.toLowerCase().indexOf(q.toLowerCase()) > -1; }
+
+  function row(item, q, cls){
+    var hay = [item.en, item.zh, item.pos, item.note, relText(item.rel)].join(' ');
+    if(!match(hay, q)) return '';
+    var num = item.num ? '<span class="num">#' + esc(item.num) + '</span>' : '';
+    return '<li class="row ' + (cls || '') + '">' +
+      '<div class="en">' + hi(inline(item.en), q) + num + relTag(item.rel) + '</div>' +
+      '<div class="zh">' + hi(inline(item.zh || item.pos || ''), q) + '</div>' +
+      '<div class="note">' + hi(inline(noteOf(item)), q) + '</div>' +
+    '</li>';
+  }
+
+  function block(title, total, rows){
+    if(!rows.length) return '';
+    return '<h3>' + title + '<span class="cnt">' + total + '</span></h3>' +
+      '<ul class="rows">' + rows.join('') + '</ul>';
+  }
+
+  function yearCard(y, idx, provName, showProv){
+    var ph = y.phrases.map(function(x){ return row(x, query, ''); }).filter(Boolean);
+    var wd = y.words.map(function(x){ return row(x, query, 'words'); }).filter(Boolean);
+    var ex = y.extra.map(function(x){ return row(x, query, 'extra'); }).filter(Boolean);
+    var n = ph.length + wd.length + ex.length;
+    if(query && !n) return { html: '', n: 0 };
+    var open = query ? true : idx === 0;
+    var sum = y.phrases.length + ' 短语 · ' + y.words.length + ' 词' +
+      (y.extra.length ? ' · ' + y.extra.length + ' 超纲' : '');
+    return {
+      n: n,
+      html: '<article class="year glass' + (open ? ' open' : '') + '">' +
+        '<button class="head" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="yy">' + esc(y.year) + '</span>' +
+          '<span class="yt">' + esc(y.type) + '</span>' +
+          '<span class="yr">' + esc(y.span) + ' 空</span>' +
+          (showProv ? '<span class="pv">' + esc(provName) + '</span>' : '') +
+          '<span class="sum">' + sum + '</span>' +
+          '<span class="chev">▾</span>' +
+        '</button>' +
+        '<div class="body">' +
+          (y.intro ? '<p class="intro">' + hi(inline(y.intro), query) + '</p>' : '') +
+          (y.passage ? '<h3>原文 / 语境链</h3><p class="passage">' +
+            hi(inline(y.passage.replace(/\n/g, ' ')), query) + '</p>' : '') +
+          block('重难点短语', ph.length || y.phrases.length, ph) +
+          block('大纲内重难点词', wd.length || y.words.length, wd) +
+          block('超纲词', ex.length || y.extra.length, ex) +
+        '</div>' +
+      '</article>'
+    };
+  }
+
+  function render(){
+    var total = 0;
+    var html = '';
+    if(query){
+      DATA.forEach(function(pr){
+        pr.years.forEach(function(y, i){
+          var r = yearCard(y, i, pr.province, true);
+          if(r.n){ total += r.n; html += r.html; }
+        });
+      });
+    } else if(DATA[cur]){
+      html = DATA[cur].years.map(function(y, i){
+        var r = yearCard(y, i, DATA[cur].province, false);
+        total += r.n;
+        return r.html;
+      }).join('');
+    }
+    listEl.innerHTML = html ||
+      '<div class="glass empty">' + (query ? '没有匹配「' + esc(query) + '」的条目' : '暂无数据') + '</div>';
+    hitEl.textContent = query ? (total + ' 条匹配') : '';
+    listEl.querySelectorAll('.year>.head').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var art = btn.parentNode;
+        art.classList.toggle('open');
+        btn.setAttribute('aria-expanded', art.classList.contains('open') ? 'true' : 'false');
+      });
+    });
+  }
+
+  function buildProvs(){
+    provsEl.innerHTML = DATA.map(function(p, i){
+      return '<button type="button" role="tab" aria-current="' + (i === cur) + '" data-i="' + i + '">' +
+        esc(p.province) + '<span class="n">' + p.years.length + '</span></button>';
+    }).join('');
+    provsEl.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        cur = Number(b.dataset.i);
+        qEl.value = '';
+        query = '';
+        provsEl.querySelectorAll('button').forEach(function(x){
+          x.setAttribute('aria-current', String(x === b));
+        });
+        history.replaceState(null, '', '#' + encodeURIComponent(DATA[cur].province));
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
+  qEl.addEventListener('input', function(){
+    query = qEl.value.trim();
+    render();
+  });
+
+  (function initFromHash(){
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if(!h) return;
+    var idx = DATA.findIndex(function(p){ return p.province === h; });
+    if(idx > -1) cur = idx;
+  })();
+
+  buildProvs();
+  render();
+})();
+</script>
+</body>
+</html>

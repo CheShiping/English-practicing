@@ -370,6 +370,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-12：解析 25 省 docx 完形题 2220 道，筛出考点含「词义/辨析」的 1283 组（1232 组为明确词义辨析，含 415 动词/342 名词/235 形容词/125 副词等）；每选项中文义 100% 补齐（解析原话优先，缺的按词性取离线词典义，11 个生僻词人工兜底）。生成根目录 真题完形填空-词义辨析速记.html（独立、可搜索、按词性/维度筛选、移动端卡片）与同名 .md（1.1 用法/1.2 背诵顺序/1.3 高频辨析词 60/1.4 按词性辨析组/1.5 七维度/1.6 边界）。复制到 public/tools/cloze-discrim.html|md，RecitePage 顶部新增「辨析速记」按钮（ListChecks 图标、target=_blank、basePath）。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；out/tools 含两文件；浏览器实测背诵页两按钮 href 正确、点击新标签打开辨析页（1283 卡片、13 标签、筛选与搜索正常）；1280/390 宽度均无横向溢出。"
+    },
+    {
+      "id": "feat-038",
+      "name": "真题短语提炼分省站点（3.9）",
+      "description": "把 真题短语提炼/*.md 变成可浏览的站点：解析一省一文档的年份小节与四类表格，生成自包含单页 public/tools/phrase-digest.html（蓝色主题、白色底色、玻璃拟态、移动端适配）；按省份分门别类，年份卡片可折叠、支持跨省份搜索、〔重〕/〔半重〕标记显示为角标；背诵页加「短语提炼」入口。",
+      "dependencies": [
+        "feat-036"
+      ],
+      "status": "done",
+      "evidence": "2026-12-12：新增 scripts/build-phrase-digest.mjs（解析 `# 1.x <年> 年 · <题型>（起–止）` 与 `## 1.x.1~4`，按表头识别短语/词/超纲列，兼容 3/4/5 列两种写法），生成 public/tools/phrase-digest.html（38.0KB，2 省 / 3 年 / 110 短语 / 64 词 / 7 超纲，数据内嵌零外部依赖）；主题按用户要求改为蓝色 + 白底玻璃拟态（--blue #2f6fed / --sky #0ea5e9 / 卡片 rgba(255,255,255,.62)+blur24 / 白色底+淡蓝径向光晕），标记角标〔重〕玫红、〔半重〕天蓝。RecitePage.tsx 在「高频统计」后加 rct-stats-link「短语提炼」（BookOpen、target=_blank、basePath 前缀）。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2），out/tools/phrase-digest.html 与 public 版 md5 一致（b29bde4…）；本地 http 服务实测 #/recite 三个工具入口存在、新链接 href=/tools/phrase-digest.html target=_blank、直接访问 /tools/phrase-digest.html 返回 200 且渲染 1 张年份卡；headless 交互实测：省份切换 2 卡（陕西）、搜索 apologize 跨省命中 3 条并出现省份角标、390px 下 scrollWidth===innerWidth、控制台 0 报错。"
     }
   ]
 }

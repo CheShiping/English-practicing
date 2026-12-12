@@ -3,7 +3,7 @@
 ## 当前状态
 
 **最后更新：** 2026-12-11
-**当前功能：** feat-036 真题短语提炼系列 / feat-037 完形填空词义辨析速记（均已完成，条目见下）
+**当前功能：** feat-038 真题短语提炼分省站点（3.9，已完成）
 
 ## 2026-12-10 全站回到顶部按钮（feat-034）
 
@@ -478,3 +478,16 @@
 - 内容要点：61 过去完成时（when 从句先发生）、62 间接引语过去将来、63 被动 + 不定式、64 tell/say to oneself 辨析、65 run out vs run out of、66 through/across/cross/along 四选一、67 时间段 + later（latest/latter/late 干扰）、68 apologize for doing、70 get down to business、71 take out/fill out/send out/throw away、72 含 never 的反意疑问句用肯定、73 much/even 只修饰比较级、74 数量词 + more + 名词、76 if 引导「是否」、77 mind doing、79 It 形式主语、80 after all。
 - 验证：纯文档改动未跑 tsc/build；表格列数一致性脚本检查 0 异常；词条序号与释义逐条取自词表原文。
 - harness 修复（2026-12-12）：发现 feature_list.json 出现重复 id —— 「真题短语提炼系列」与后并入的「完形填空词义辨析速记（3.8.0）」都占用了 feat-036。按提交先后（52b86a2 早于 4415908）保留短语提炼为 feat-036，把词义辨析速记改为 **feat-037**；已校验 37 条功能 id 无重复。教训：新增功能前先扫一遍现有 id 的最大值，不要按「上一条 +1」硬猜。
+
+## 2026-12-12 真题短语提炼分省站点（feat-038）
+
+- 需求：把提炼好的 md「做成网站」，按省份分门别类，HTML 简单、玻璃拟态、适配移动端；过程中追加要求「蓝色主题 + 白色底色」。
+- 产出：
+  - `scripts/build-phrase-digest.mjs`：解析 `真题短语提炼/*.md` → 自包含单页 `public/tools/phrase-digest.html`（38.0KB，数据内嵌，零外部依赖、不联网）。
+  - 解析口径：`# 1.x <年> 年 · <题型>（起–止）` 定年份节；`## 1.x.1~4` 的小节序号定类型（1 原文 / 2 短语 / 3 词 / 4 超纲）；表头识别列，兼容 3 列（无关系列）与 4/5 列（带 `与已提取内容的关系`）两种写法。
+  - 交互：省份 chip（横向滚动，选中实心蓝）；年份卡片折叠（默认展开首年）；搜索**跨全部省份**、命中时卡片带省份角标并高亮；`#省份` 深链；`〔重〕`/`〔半重〕` 显示为角标，说明里保留出处。
+  - 视觉：蓝 `#2f6fed` + 天蓝 `#0ea5e9`，白底 + 淡蓝径向光晕，卡片 `rgba(255,255,255,.62)` + `backdrop-filter: blur(24px)` + 内高光，圆角 24/16，160ms 缓动；移动端（≤720px）工具条两行、年份头改网格、短语行单列。
+  - `RecitePage.tsx`：在「高频统计」后加「短语提炼」按钮（BookOpen、新窗口、带 basePath）。
+- 坑与修法：①`build-phrase-digest.mjs` 里内联脚本写在模板字符串中，正则的 `\n` 必须写成 `\\n`，否则生成物里变成真换行、整页 JS 语法错误（表现为省份按钮和卡片全空）；②正则里的反引号用 `\x60` 转义，避免截断模板字面量；③搜索最初只过滤当前省，用户搜 `apologize`（只在陕西）得 0 条，改为跨省搜索。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致；自建 http 服务实测 `#/recite` 三个入口在位、新链接 `href=/tools/phrase-digest.html target=_blank`、直接访问返回 200；headless 交互：陕西 2 卡、搜 apologize 跨省 3 条命中、390px `scrollWidth===innerWidth`、控制台 0 报错。
+- 后续：新增省份/年份只要按格式写 `真题短语提炼/<省份>.md`，再跑一次 `node scripts/build-phrase-digest.mjs` 即可自动出现在站点上（该命令已写进 AGENTS.md 内容管线）。

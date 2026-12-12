@@ -688,6 +688,15 @@ export default function RecitePage({
             >
               <BarChart3 size={15} /> 高频统计
             </a>
+            <a
+              className="rct-stats-link"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tools/phrase-digest.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="真题短语提炼·分省速查（新窗口打开）"
+            >
+              <BookOpen size={15} /> 短语提炼
+            </a>
             <div className="rct-coin">
               <Coins size={15} /> {stats?.coins || 0}
             </div>
