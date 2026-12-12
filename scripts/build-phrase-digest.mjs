@@ -277,15 +277,16 @@ h3 .cnt{font-size:11px;color:var(--ink-3);background:#fff;border:1px solid var(-
 .provhead .sep{color:var(--line)}
 .provhead .muted{color:var(--ink-3);font-size:12px}
 .blk{margin:16px 0 0}
-.blk>.btitle{width:100%;display:flex;align-items:center;gap:8px;padding:6px 2px;
-  font:inherit;font-size:13px;font-weight:600;letter-spacing:.4px;color:var(--ink-3);
+.blk>.btitle{width:100%;display:flex;align-items:center;gap:8px;padding:7px 2px;
+  font:inherit;font-size:13.5px;font-weight:600;letter-spacing:.3px;color:var(--ink-2);
   background:none;border:0;cursor:pointer;text-align:left;border-radius:8px;
   transition:color var(--t),background var(--t)}
+.blk.open>.btitle{color:var(--ink)}
 .blk>.btitle:hover{color:var(--blue);background:rgba(232,240,254,.45)}
 .blk>.btitle .cnt{font-size:11px;color:var(--ink-3);background:#fff;border:1px solid var(--line);
   border-radius:999px;padding:1px 8px;font-weight:500}
 .blk>.btitle .chev{margin-left:auto;flex:none;width:20px;height:20px;border-radius:50%;background:#fff;
-  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(176,196,236,.7);display:flex;align-items:center;justify-content:center;
   font-size:10px;color:var(--ink-2);transition:transform var(--t)}
 .blk.open>.btitle .chev{transform:rotate(180deg)}
 .blk>.rows,.blk>.blkbody{display:none}
@@ -419,19 +420,23 @@ mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2
     '</li>';
   }
 
-  function btitle(title, total){
-    return '<button class="btitle" type="button" aria-expanded="true"><span>' + title + '</span>' +
+  function btitle(title, total, open){
+    var isOpen = open !== false;
+    return '<button class="btitle" type="button" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+      '<span>' + title + '</span>' +
       (total === '' || total == null ? '' : '<span class="cnt">' + total + '</span>') +
       '<span class="chev">▾</span></button>';
   }
-  function block(title, total, rows){
+  function block(title, total, rows, open){
     if(!rows.length) return '';
-    return '<section class="blk open">' + btitle(title, total) +
+    var on = open !== false;
+    return '<section class="blk' + (on ? ' open' : '') + '">' + btitle(title, total, on) +
       '<ul class="rows">' + rows.join('') + '</ul></section>';
   }
+  // 原文默认收起（用户要求：先看短语，需要时再展开上下文）
   function blockRaw(title, inner){
     if(!inner) return '';
-    return '<section class="blk open">' + btitle(title, '') +
+    return '<section class="blk">' + btitle(title, '', false) +
       '<div class="blkbody">' + inner + '</div></section>';
   }
 
@@ -460,9 +465,9 @@ mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2
           blockRaw('原文 / 语境链', y.passage
             ? '<p class="passage">' + hi(inline(y.passage.replace(/\\n/g, ' ')), query) + '</p>'
             : '') +
-          block('重难点短语', ph.length || y.phrases.length, ph) +
-          block('大纲内重难点词', wd.length || y.words.length, wd) +
-          block('超纲词', ex.length || y.extra.length, ex) +
+          block('重难点短语', ph.length || y.phrases.length, ph, true) +
+          block('大纲内重难点词', wd.length || y.words.length, wd, !!query) +
+          block('超纲词', ex.length || y.extra.length, ex, !!query) +
         '</div>' +
       '</article>'
     };
@@ -491,13 +496,29 @@ mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2
     renderProvHead(total);
   }
 
-  // 事件委托：年份卡片与小节标题都能折叠，重渲染后无需重新绑定
+  // 事件委托 + 手风琴：同一张卡片里同时只开一个小节；展开某个年份时收掉其它年份
+  function setOpen(el, on){
+    if(!el) return;
+    el.classList.toggle('open', on);
+    var t = el.querySelector('.btitle, .head');
+    if(t) t.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
   listEl.addEventListener('click', function(ev){
     var btn = ev.target && ev.target.closest ? ev.target.closest('.btitle, .year>.head') : null;
     if(!btn || !listEl.contains(btn)) return;
     var box = btn.parentNode;
-    box.classList.toggle('open');
-    btn.setAttribute('aria-expanded', box.classList.contains('open') ? 'true' : 'false');
+    var wasOpen = box.classList.contains('open');
+    if(btn.classList.contains('btitle')){
+      var card = box.closest ? box.closest('.year') : null;
+      if(card){
+        card.querySelectorAll('.blk').forEach(function(b){ setOpen(b, false); });
+      }
+      setOpen(box, !wasOpen);
+    } else {
+      if(wasOpen){ setOpen(box, false); return; }
+      listEl.querySelectorAll('.year').forEach(function(y){ setOpen(y, false); });
+      setOpen(box, true);
+    }
   });
 
   // 预览面板里页面常被塞进 iframe / 带 sandbox，改 URL 会抛 SecurityError，
