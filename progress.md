@@ -445,3 +445,11 @@
 - harness 同步：AGENTS.md 补 项目地图 2 行、内容管线 3 条（短语提炼规范 / 超纲判定 / 真题原文来源）、验证命令说明（纯文档改动不必跑 tsc+build）、完成定义勾选项；feature_list 增 feat-036；记忆写 `.workbuddy/memory/MEMORY.md` + 当日日志。
 - 验证：纯文档改动未跑 `tsc` / `build`；超纲结论用脚本比对词表复核（144 个去重原文词，仅 3 个超纲）。commit `1053bdc` 已推送 origin/main。
 - 下一步：用户逐个省份/年份提供后，往对应 `真题短语提炼/<省份>.md` 追加 `1.x` 年份节；同省不新建第二个文件。
+
+## 2026-12-12 真题短语提炼：陕西 2016 完形（feat-036 续）
+
+- 新增 `真题短语提炼/陕西.md`（93 行）：1.1 2016 年·完形填空（61–80）→ 1.1.1 原文语境链 / 1.1.2 重难点短语 37 条 / 1.1.3 大纲内重难点词 24 个（带词表序号）/ 1.1.4 超纲词 3 个。
+- 与河南的差异：陕西题库解析只写「信号：」并给半句（没有河南那种完整 `定位：` 句），拼不出通顺全文。处理办法：1.1.1 改为「原文语境链（按解析信号句拼合）」，按题号串信号句、答案加粗、缺口用 `……` 标注，并在标题下注明来源，不自行补写英文原文。该口径已写进 AGENTS.md 的「真题原文来源」条。
+- 超纲词：wrinkle（皱纹）、affectionately（深情地；affection 在表内但 -ate/-ly 形式未收）、heartwarming（heart+warming 合成词，整词未收）。派生形式 relieved / sharpen / occasionally / hurriedly / curiously / aged 均按原形（relieve 2167 / sharp 2242 / occasional 260 / hurry 3498 / curious 1350 / age 2820）判为大纲内。
+- 内容要点：61 hand sb sth 双宾语、64 turn on the tap（turn out/over/in 辨析）、65 would 表过去习惯、68 mad at sb、69 As 引导「随着」、72 并列时态、73 动名词作主语、74 不定式表目的、77 something different 形容词后置、78 yet 转折。
+- 验证：纯文档改动未跑 tsc/build；全部词条序号与释义按词表原文逐条核对；超纲结论用脚本比对（精确匹配 + 后缀还原 + 原形复核）。
