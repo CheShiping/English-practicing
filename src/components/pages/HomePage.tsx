@@ -7,6 +7,7 @@ import {
   BookOpen,
   Brain,
   Briefcase,
+  Building2,
   CheckCircle2,
   Clock3,
   Feather,
@@ -36,6 +37,7 @@ const CAT_ICONS: Record<string, ComponentType<{ size?: number; strokeWidth?: num
   culture: Landmark,
   story: Feather,
   practical: FileText,
+  offline: Building2,
 };
 
 export default function HomePage() {
@@ -143,14 +145,24 @@ export default function HomePage() {
           <span className="eyebrow">New in 3.3 · Word arcade</span>
           <h2>词块街机上线：三分钟一局，把词块背成条件反射</h2>
           <p>动词短语、名词辨析、词汇辨析、固定搭配共 1264 条。连击翻倍、三颗心、到点结算，答错的题下一局优先找你。</p>
-          <a
-            className="banner-sub-link"
-            href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tools/cloze-vocab-stats.html`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            真题完形填空高频词与固定搭配统计 <ArrowUpRight size={14} />
-          </a>
+          <div className="banner-sub-links">
+            <a
+              className="banner-sub-link"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tools/cloze-vocab-stats.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              真题完形填空高频词与固定搭配统计 <ArrowUpRight size={14} />
+            </a>
+            <a
+              className="banner-sub-link"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tools/phrase-digest.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              真题短语提炼·分省速查 <ArrowUpRight size={14} />
+            </a>
+          </div>
         </div>
         <a className="btn primary" href={hrefFor('/recite')}>
           开一局 <ArrowRight size={15} />
