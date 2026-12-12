@@ -3,7 +3,7 @@
 ## 当前状态
 
 **最后更新：** 2026-12-11
-**当前功能：** feat-036 真题短语提炼系列：一省一文档 + 超纲判定口径（已完成）
+**当前功能：** feat-036 真题短语提炼系列 / feat-037 完形填空词义辨析速记（均已完成，条目见下）
 
 ## 2026-12-10 全站回到顶部按钮（feat-034）
 
@@ -477,3 +477,4 @@
 - 超纲新发现：`across` 不在 4449 词表（表里只有动词 cross 2694）——极常用介词，属**词表缺口**，已标为超纲并注明「必须背、across 表面横穿 / through 内部穿过」。
 - 内容要点：61 过去完成时（when 从句先发生）、62 间接引语过去将来、63 被动 + 不定式、64 tell/say to oneself 辨析、65 run out vs run out of、66 through/across/cross/along 四选一、67 时间段 + later（latest/latter/late 干扰）、68 apologize for doing、70 get down to business、71 take out/fill out/send out/throw away、72 含 never 的反意疑问句用肯定、73 much/even 只修饰比较级、74 数量词 + more + 名词、76 if 引导「是否」、77 mind doing、79 It 形式主语、80 after all。
 - 验证：纯文档改动未跑 tsc/build；表格列数一致性脚本检查 0 异常；词条序号与释义逐条取自词表原文。
+- harness 修复（2026-12-12）：发现 feature_list.json 出现重复 id —— 「真题短语提炼系列」与后并入的「完形填空词义辨析速记（3.8.0）」都占用了 feat-036。按提交先后（52b86a2 早于 4415908）保留短语提炼为 feat-036，把词义辨析速记改为 **feat-037**；已校验 37 条功能 id 无重复。教训：新增功能前先扫一遍现有 id 的最大值，不要按「上一条 +1」硬猜。
