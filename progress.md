@@ -637,3 +637,15 @@
 - 重复标记：matter〔重〕河南 1.1.3、number〔重〕河南 1.3.3/1.4.3、expect〔重〕河南 1.8.3、make〔重〕河南 1.10.3、help〔重〕河南 1.8.3、year〔重〕河南 1.3.3/1.8.3、increase〔重〕河南 1.3.3、value/which/what/focus〔重〕河南 1.7.3、than〔重〕河南 1.1.3/1.3.3、physical〔重〕河南 1.9.3、kind〔重〕河南 1.4.3、capable〔重〕河南 1.6.3、since〔重〕河南 1.1.3/1.5.3/1.7.3、whose/requirement〔重〕河南 1.10.3、living/press〔重〕河南 1.3.3、practice〔重〕河南 1.9.3；短语侧 from ... to ... 标〔半重〕河南 1.4.2、focus on 标〔半重〕河南 1.7.2、more ... than ever 标〔半重〕河南 1.2.2。
 - **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 13 年 / 411 短语 / 703 词 / 106 超纲`（171.7KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out` 与 `public` 版站点 md5 一致（24ac33b0…）；playwright 实测 390px 无横向溢出、年份顺序 2015~2025、搜索 both of which / more vital today than ever / can humanity meet / integrating sports 均命中并自动展开对应小节、控制台 0 报错。
+
+## 2026-12-13 真题短语提炼：河南 2026 完形（feat-049）
+
+- 新增：`真题短语提炼/河南.md` 追加 `# 1.12 2026 年 · 完形填空（21–40）`——1.12.1 原文（答案已填入）/ 1.12.2 重难点短语 27 条 / 1.12.3 大纲内重难点词 66 个 / 1.12.4 超纲词 30 个。年份递增无冲突，既有 1.1~1.11 未动。
+- 题材：「朋克养生」（punk yangsheng）——年轻人用枸杞饮品等土方弥补不健康习惯，「养生」热与全球 wellness boom 正面相遇；专家对功效提出质疑，文章最后落到「养生本质在于长期坚持，而非走捷径」。
+- 数据源：真题 Word 文档 2026 年「二、完形填空」小节（段 553–913），20 题【解析】均带完整「定位：」句，可直接拼原文；篇首原句题库未收，用 `……` 标出。
+- 原文核对：查到公开回忆版（人人文库 2026 河南卷）与「最新校对版」公众号全文并据此定稿。两处差异已在文档中注明——①题库第 30 空定位句作 `first me and then care for others`，公开回忆版同作此语、同源外文原文（上海青浦同题 15 空版）作 `first kill me and then try to heal me`，疑有脱漏，按题库原样收录并注明；②公开校对版漏排 29–31 三空，且 26 空作 `eating healthy`、28 空作 `functional claims`，本文以题库定位句为准。
+- 答案串（21–40）：following / goji berry / adjust / global / concept / exercising / question / lead to / positive / equivalent / good / widespread / quick / ignoring / approach / essence / trend / requires / draws / rooted。
+- 超纲词（30）：goji berry、yangsheng、punk、Taoism、TCM、Chinese（〔重〕河南 1.8.4）、diet（〔重〕河南 1.5.4）、dietary、wellness、lifestyle、essence（36 空答案，全篇落脚点）、authenticity、mindfulness、meditate、indulge、infuse、clinical、offspring、workdays、spicy、fatty、unhealthy、strawberry/longan/blueberry、long-term、middle-aged、late-night、hard-work、half-hearted、shortcut、body-healing。
+- 重复标记：exercise〔重〕河南 1.9.3、widespread〔重〕河南 1.5.3、quick〔重〕河南 1.9.3、require〔重〕河南 1.1.3/1.8.3、health〔重〕河南 1.5.3、individual〔重〕河南 1.10.3、maintain〔重〕河南 1.11.3、busy〔重〕河南 1.7.3、mark〔重〕河南 1.11.3、work〔重〕河南 1.3.3/1.8.3/1.9.3、food〔重〕河南 1.4.3/1.5.3/1.8.3、traditional〔重〕河南 1.3.3、eat〔重〕河南 1.8.3、expert〔重〕河南 1.10.3、benefit〔重〕河南 1.9.3、function〔重〕河南 1.3.3/1.6.3、method〔重〕河南 1.7.3、mind〔重〕河南 1.4.3/1.8.3/1.9.3、practice〔重〕河南 1.9.3、effort〔重〕河南 1.9.3、attention〔重〕河南 1.11.3；短语侧 not only ... but also ... 标〔半重〕河南 1.11.2、capture sb's attention 标〔半重〕河南 1.11.2（draw attention 同义不同词）。
+- **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 14 年 / 438 短语 / 769 词 / 136 超纲`（188.1KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out` 与 `public` 版站点 md5 一致（90b5acd2…）；playwright 实测 390px 无横向溢出、年份顺序 2015~2026、2026 卡内四块计数 27/66/30、默认展开「重难点短语」、同卡手风琴同时只开一块、搜索「朋克养生」命中并自动展开、控制台 0 报错。
