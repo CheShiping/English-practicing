@@ -542,3 +542,15 @@
 - 管线修复：`build-phrase-digest.mjs` 会把小节内的说明文字并进 `passage`（原文段落），河南 2019/2020、陕西 2016/2017 都受影响 → 把说明文字移到小节标题**之前**，站点「原文 / 语境链」现在只显示正文。
 - **md 与站点同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 5 年 / 182 短语 / 152 词 / 20 超纲`（63.5KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（ddfe2df…）；playwright 实测 390px 无横向溢出（scrollWidth = clientWidth = 390）、省份切换正常、2019 卡默认只展开「重难点短语」、搜索 dental 命中 5 条并自动展开命中小节、跨省搜 heartwarming 显示省份角标、控制台除 favicon 404 外 0 报错。
+
+## 2026-12-13 真题短语提炼：河南 2018 完形（feat-041）
+
+- 新增：`真题短语提炼/河南.md` 插入 `# 1.2 2018 年 · 完形填空（41–60）`——1.2.1 原文（答案已填入）/ 1.2.2 重难点短语 36 条 / 1.2.3 大纲内重难点词 75 个（带词表序号）/ 1.2.4 超纲词 9 个。
+- 数据源：`article/英语真题Word/河南专升本英语历年真题（2016-2026年）.docx`，2018 年完形位于段落 11478–11841。20 空答案与题库【答案】逐空一致；原文由每空【定位：】句按序拼成。
+- **原文校正**：题库定位句有三处录入笔误（`for begin outstanding`、`has along and rich food culture`、`18century`），已按公开真题原文校正为 `for being outstanding`、`has a long and rich food culture`、`the 18th century`，并在文档里注明来源。
+- 题材：中国饮食文化——「你吃了吗」的问候、宴席与家庭纽带，以及苏东坡、袁枚两位美食家对饮食文化的贡献。
+- 超纲词（9）：epicure/epicures、exotic、superb、seafood、dynasty、eighteenth、lengthen、tribute、diner（均不在 4449 词表，且原形也未收）。
+- 重复标记：mind 标〔重〕陕西 1.2.3、business 标〔重〕陕西 1.1.3；amount、food 标〔半重〕河南 1.3.3；contribute 标〔半重〕河南 1.4.3；cover 标〔半重〕河南 1.1.3；enjoy a good amount of food / contribute a lot to / cover over 300 dishes / range from ... to ... / as long and rich ... as 标〔半重〕。
+- **章节重编号**：2019 由 1.2 顺延为 1.3、2020 由 1.3 顺延为 1.4（1.3.1~1.4.4 同步），河南年份顺序调整为 2016 → 2018 → 2019 → 2020；原 2019 节内的自引用（河南 1.3.3 effect / disease / cause）同步改为 1.4.3。
+- **md 与站点同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 6 年 / 218 短语 / 227 词 / 29 超纲`（77.8KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（906907a0…）；playwright 实测 390px 无横向溢出（scrollWidth = clientWidth = 390）、河南年份卡顺序 2016/2018/2019/2020、2018 卡默认只展开「重难点短语」、搜索 epicure 命中并自动展开「重难点短语」「超纲词」、控制台除 favicon 404 外 0 报错。

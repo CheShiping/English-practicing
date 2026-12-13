@@ -400,6 +400,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-13：从 article/英语真题Word/河南专升本英语历年真题（2016-2026年）.docx 读取 2019 年完形 41–60（段落索引 9853–10213），20 空答案与解析的【答案】逐空一致（41B may / 42D in / 43C ways / 44B one / 45D among / 46C being / 47A in / 48A disadvantages / 49B because / 50A tends / 51B from / 52D effect / 53B disease / 54B hardly / 55A amount / 56B their / 57C if / 58C cut / 59B less / 60D being）；原文由每空【定位：】句按序拼成，并补回题库未收的一句 The latter is widespread among the inhabitants of western countries.（对照公开真题原文核对）。整理结果：重难点短语 39 条 / 大纲内重难点词 65 个（释义与序号逐条取自 4449 词表原文）/ 超纲词 9 个（addiction、staple、diet、nourishing、displace、adverse、dental、confectionery、indirectly——均不在词表且原形也未收）。重复标记：effect / cause / disease 标〔重〕河南 1.3.3；adverse effect on、cause heart disease、suffer much less from、result directly or indirectly from 标〔半重〕。章节重编号：原 2020 年由 1.2 顺延为 1.3（1.3.1~1.3.4 同步），河南文档年份顺序改为 2016→2019→2020。站点同步：node scripts/build-phrase-digest.mjs → 2 省 / 5 年 / 182 短语 / 152 词 / 20 超纲（63.5KB）；修复了原文小节的说明文字被并入 passage 的问题（河南 2019/2020、陕西 2016/2017 均把说明移到小节标题之前）。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；out/tools/phrase-digest.html 与 public 版 md5 一致；playwright 实测 390px 下无横向溢出（scrollWidth=clientWidth=390）、省份切换正常、2019 卡默认只展开「重难点短语」、搜索 dental 命中 5 条且自动展开命中小节、跨省搜索 heartwarming 正常显示省份角标、控制台除 favicon 404 外 0 报错。"
+    },
+    {
+      "id": "feat-041",
+      "name": "真题短语提炼：河南 2018 完形（41–60）",
+      "description": "在 真题短语提炼/河南.md 新增 1.2 节（2018 年完形，中国饮食文化与美食家），按既定四段结构整理：原文（答案已填入）/ 重难点短语英中对照 / 大纲内重难点词（带 4449 词表序号）/ 超纲词，并同步重新生成 public/tools/phrase-digest.html 站点。",
+      "dependencies": [
+        "feat-040"
+      ],
+      "status": "done",
+      "evidence": "2026-12-13：从 article/英语真题Word/河南专升本英语历年真题（2016-2026年）.docx 读取 2018 年完形 41–60（段落索引 11478–11841），20 空答案与解析的【答案】逐空一致（41A mind / 42C greet / 43A daily / 44B occasion / 45D dine / 46C strengthen / 47A as / 48C filling / 49B amount / 50B no other / 51A variety / 52B contribute / 53D in / 54B as / 55B highly / 56A in / 57D techniques / 58C covers / 59A from / 60B to）。原文由每空【定位：】句按序拼成；题库定位句有三处录入笔误（for begin outstanding / has along and rich food culture / 18century），已按公开真题原文校正为 for being outstanding / has a long and rich food culture / the 18th century，并在文档中注明。整理结果：重难点短语 36 条 / 大纲内重难点词 75 个（释义与序号逐条取自 4449 词表原文）/ 超纲词 9 个（epicure/epicures、exotic、superb、seafood、dynasty、eighteenth、lengthen、tribute、diner——均不在词表且原形也未收）。重复标记：mind 标〔重〕陕西 1.2.3、business 标〔重〕陕西 1.1.3；amount、food 标〔半重〕河南 1.3.3；contribute 标〔半重〕河南 1.4.3；cover 标〔半重〕河南 1.1.3；enjoy a good amount of food、contribute a lot to、cover over 300 dishes、range from ... to ...、as long and rich ... as 标〔半重〕。章节重编号：2019 由 1.2 顺延为 1.3、2020 由 1.3 顺延为 1.4（1.3.1~1.4.4 同步），河南年份顺序改为 2016→2018→2019→2020；原 2019 节内的自引用（河南 1.3.3 effect/disease/cause）同步改为 1.4.3。站点同步：node scripts/build-phrase-digest.mjs → 2 省 / 6 年 / 218 短语 / 227 词 / 29 超纲（77.8KB）。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；out/tools/phrase-digest.html 与 public 版 md5 一致（906907a0…）；playwright 实测 390px 下无横向溢出（scrollWidth=clientWidth=390）、河南年份卡顺序 2016/2018/2019/2020、2018 卡默认只展开「重难点短语」、搜索 epicure 命中并自动展开「重难点短语」「超纲词」、控制台除 favicon 404 外 0 报错。"
     }
   ]
 }
