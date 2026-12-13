@@ -604,3 +604,14 @@
 - 重复标记：dish〔重〕河南 1.4.3、food〔重〕河南 1.4.3/1.5.3、mind〔重〕河南 1.4.3/陕西 1.2.3、social〔重〕河南 1.5.3、situation〔重〕河南 1.4.3、western〔重〕河南 1.5.3、west〔重〕河南 1.3.3、second〔重〕河南 1.3.3、require〔重〕河南 1.1.3、therefore〔重〕河南 1.3.3、however〔重〕河南 1.3.3、work/year〔重〕河南 1.3.3、whether〔重〕河南 1.1.3、when/but/since〔重〕河南 1.1.3/1.3.3/1.7.3；短语侧 a strong sense of politeness 标〔半重〕河南 1.5.2。
 - **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 10 年 / 329 短语 / 509 词 / 60 超纲`（131.8KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out` 与 `public` 版站点 md5 一致（ada12d3e…）；playwright 实测 390px 无横向溢出、年份顺序 2015~2022、2022 卡默认只展开「重难点短语」、搜索 help oneself to / refusal of proffered food / intercultural / Only when / work-study year 均命中并自动展开对应小节。
+
+## 2026-12-13 真题短语提炼：河南 2023 完形（feat-046）
+
+- 新增：`真题短语提炼/河南.md` 追加 `# 1.9 2023 年 · 完形填空（21–40）`——1.9.1 原文（答案已填入）/ 1.9.2 重难点短语 26 条 / 1.9.3 大纲内重难点词 65 个 / 1.9.4 超纲词 10 个。年份递增无冲突，既有 1.1~1.8 未动。
+- 题材：在杭州学中国武术——站如松、坐如钟、动如风的练法，以及练武带来的身体与心理变化。
+- 数据源：真题 Word 文档 2023 年「二、完形填空」小节（段 4372–4733），20 题【解析】均带完整「定位：」句，可直接拼原文；篇首原句题库未收，用 `……` 标出。
+- 答案串（21–40）：quite / about / became / decided / efforts / quickly / more / takes / understanding / physical / condition / feel / around / based on / Other / from / beneficial / According / studied / soon。
+- 超纲词（10）：martial（art 在表内但 martial arts 整块未收）、gust、meditation、Chinese、American、Hangzhou、owing、dilated、dejected、moaning。
+- 重复标记：effect〔重〕河南 1.5.3/1.6.3、slow〔重〕河南 1.3.3、condition〔重〕河南 1.4.3、attitude〔重〕河南 1.1.3、mind〔重〕河南 1.4.3/1.8.3/陕西 1.2.3、work〔重〕河南 1.3.3/1.8.3、around/focus〔重〕河南 1.7.3、other〔重〕河南 1.4.3、amount〔重〕河南 1.3.3~1.5.3、addition〔重〕河南 1.8.3、study〔重〕河南 1.8.3、set〔重〕河南 1.3.3、country〔重〕河南 1.1.3/1.3.3/1.5.3、style〔重〕河南 1.1.3、every/world〔重〕河南 1.3.3；短语侧 as ... as 三处标〔半重〕河南 1.4.2、physical condition 标〔半重〕河南 1.4.3。
+- **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 11 年 / 355 短语 / 574 词 / 70 超纲`（144.3KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out` 与 `public` 版站点 md5 一致（1291cba1…）；playwright 实测 390px 无横向溢出、年份顺序 2015~2023、搜索 martial arts / benefit from / as soon as / gust of wind / be based on 均命中并自动展开对应小节、控制台 0 报错。
