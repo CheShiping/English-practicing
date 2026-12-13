@@ -581,3 +581,15 @@
 - 统计同步：`article/英语真题Word/README.md` 河南行 2016-2026/11/931 → 2015-2026/12/951，合计 211/12981 → 212/13001，并在覆盖说明里注明河南 2015 只含完形、来源为库课真题答案 Part Ⅱ；`AGENTS.md` 项目地图与 `README.md` 真题来源行的套数题数同步更新。
 - **md 与站点同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 8 年 / 272 短语 / 394 词 / 45 超纲`（108.0KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（50e66284…）；docx 复核 20 空答案串 = ACBDB·ACBAC·DCBBC·CAADA 且与 md 原文加粗词一一对应、每题结构（4 选项 + 【答案】+【解析】+ 7 类解析行）无缺项；playwright 实测 390px 无横向溢出（scrollWidth = clientWidth = 390）、河南年份卡顺序 2015/2016/2017/2018/2019/2020、2015 卡默认只展开「重难点短语」、搜索 towards 命中 4 条并自动展开三个小节、pigeon hole / gratitude / gift-giving 搜索命中正常、年份卡互斥与手风琴正常、跨省切陕西正常、控制台除 favicon 404 外 0 报错。
+
+## 2026-12-13 真题短语提炼：河南 2021 完形（feat-044）
+
+- 新增：`真题短语提炼/河南.md` 追加 `# 1.7 2021 年 · 完形填空（21–40）`——1.7.1 原文（答案已填入）/ 1.7.2 重难点短语 29 条 / 1.7.3 大纲内重难点词 58 个（带词表序号）/ 1.7.4 超纲词 6 个。年份递增无冲突，无需重编号（河南现有 1.1~1.7 = 2015~2021）。
+- 题材：如何守护「优质时间」（quality time）——总被朋友、电话、老板打断，于是找出自己最有创造力的时段、筑墙设障、把这一小时当成宝贵财产。
+- **题号变更**：河南自 2021 年起完形题号由 41–60 改为 **21–40**（2022–2026 同样是 21–40）。已在节前说明中标注。
+- 数据源：`article/英语真题Word/河南专升本英语历年真题（2015-2026年）.docx` 段 6916–7276「二、完形填空」小节，20 题【解析】均带完整「定位：」句，可直接拼成原文，无需外部检索。篇首原句题库未收，用 `……` 标出（与 2020 节一致）。
+- 答案串（21–40）：the minute / by / tells / If only / concentration / about / finding out / which / when / around / Focus / hold / point / available / as / out of / or / to / block / valued。
+- 超纲词（6）：rearrange、outsider、unavailable、avail、valueless、value-free。判定依据：arrange(1522)/outside(3819)/available(1668)/value(1045)/free(3318) 在表内但整词未收；worthless(1063) 在表内可作 valueless 的同义参照。
+- 重复标记：minute/job/secretary 标〔重〕陕西 1.2.3，stop/time/bring/where/hour/week/task/but/in/by/with/number 等标〔重〕河南 1.3.3，when/since/major/way/care/piece 标〔重〕河南 1.1.3~1.6.3；短语侧 quality time 标〔半重〕河南 1.5.3、hold all calls 标〔半重〕河南 1.3.2、as carefully as 标〔半重〕河南 1.4.2、get the most out of 标〔半重〕河南 1.2.2、tell sb to do sth 标〔半重〕陕西 1.1.2。
+- **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 9 年 / 301 短语 / 452 词 / 51 超纲`（120.0KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（76fedd6b…）；playwright 实测 390px 无横向溢出（scrollWidth = clientWidth = 390）、河南年份卡顺序 2015~2021、2021 卡默认只展开「重难点短语」、搜索 chip away at / valued possession / rearrange / outsider 命中并自动展开对应小节、年份卡互斥与手风琴正常、跨省切陕西正常、控制台 0 报错。
