@@ -626,3 +626,14 @@
 - 重复标记：professional/manager/government/industry/rule〔重〕河南 1.3.3、range〔重〕河南 1.4.3、child/medical〔重〕河南 1.5.3、process〔重〕河南 1.6.3、create〔重〕河南 1.4.3；短语侧 the former 标〔半重〕河南 1.3.2、range from ... to ... 标〔半重〕河南 1.4.2。
 - **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 12 年 / 386 短语 / 642 词 / 86 超纲`（158.7KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out` 与 `public` 版站点 md5 一致（704ea941…）；playwright 实测 390px 无横向溢出、年份顺序 2015~2024、搜索 hourly rate / those who / make up the majority / depending on 均命中并自动展开对应小节、控制台 0 报错。
+
+## 2026-12-13 真题短语提炼：河南 2025 完形（feat-048）
+
+- 新增：`真题短语提炼/河南.md` 追加 `# 1.11 2025 年 · 完形填空（21–40）`——1.11.1 原文（答案已填入）/ 1.11.2 重难点短语 24 条 / 1.11.3 大纲内重难点词 61 个 / 1.11.4 超纲词 20 个。年份递增无冲突，既有 1.1~1.10 未动。
+- 题材：巴黎 2024 奥运会——中国队的参赛规模与新项目突破（霹雳舞、BMX），以及「体教融合」带来的进步与奥林匹克价值观的当代意义。
+- 数据源：真题 Word 文档 2025 年「二、完形填空」小节（段 1823–2186），20 题【解析】均带完整「定位：」句，可直接拼原文；篇首原句题库未收，用 `……` 标出。
+- 答案串（21–40）：consisting / during / which / journey / what / be maintained / capture / to / both / medal / known / due to / integrating / physical / promotes / focus on / equality / than / commitment / can humanity meet。
+- 超纲词（20）：Olympic/Olympics、Paris、French、Tokyo、BMX、motocross、freestyle、cycling、bike、breaking、debut、solidarity、dignity、outsider（〔重〕河南 1.8.4）、diversity、integration、equalize、complement、modal、Deng Yawen。
+- 重复标记：matter〔重〕河南 1.1.3、number〔重〕河南 1.3.3/1.4.3、expect〔重〕河南 1.8.3、make〔重〕河南 1.10.3、help〔重〕河南 1.8.3、year〔重〕河南 1.3.3/1.8.3、increase〔重〕河南 1.3.3、value/which/what/focus〔重〕河南 1.7.3、than〔重〕河南 1.1.3/1.3.3、physical〔重〕河南 1.9.3、kind〔重〕河南 1.4.3、capable〔重〕河南 1.6.3、since〔重〕河南 1.1.3/1.5.3/1.7.3、whose/requirement〔重〕河南 1.10.3、living/press〔重〕河南 1.3.3、practice〔重〕河南 1.9.3；短语侧 from ... to ... 标〔半重〕河南 1.4.2、focus on 标〔半重〕河南 1.7.2、more ... than ever 标〔半重〕河南 1.2.2。
+- **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 13 年 / 411 短语 / 703 词 / 106 超纲`（171.7KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out` 与 `public` 版站点 md5 一致（24ac33b0…）；playwright 实测 390px 无横向溢出、年份顺序 2015~2025、搜索 both of which / more vital today than ever / can humanity meet / integrating sports 均命中并自动展开对应小节、控制台 0 报错。
