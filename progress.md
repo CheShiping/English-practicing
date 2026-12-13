@@ -615,3 +615,14 @@
 - 重复标记：effect〔重〕河南 1.5.3/1.6.3、slow〔重〕河南 1.3.3、condition〔重〕河南 1.4.3、attitude〔重〕河南 1.1.3、mind〔重〕河南 1.4.3/1.8.3/陕西 1.2.3、work〔重〕河南 1.3.3/1.8.3、around/focus〔重〕河南 1.7.3、other〔重〕河南 1.4.3、amount〔重〕河南 1.3.3~1.5.3、addition〔重〕河南 1.8.3、study〔重〕河南 1.8.3、set〔重〕河南 1.3.3、country〔重〕河南 1.1.3/1.3.3/1.5.3、style〔重〕河南 1.1.3、every/world〔重〕河南 1.3.3；短语侧 as ... as 三处标〔半重〕河南 1.4.2、physical condition 标〔半重〕河南 1.4.3。
 - **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 11 年 / 355 短语 / 574 词 / 70 超纲`（144.3KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out` 与 `public` 版站点 md5 一致（1291cba1…）；playwright 实测 390px 无横向溢出、年份顺序 2015~2023、搜索 martial arts / benefit from / as soon as / gust of wind / be based on 均命中并自动展开对应小节、控制台 0 报错。
+
+## 2026-12-13 真题短语提炼：河南 2024 完形（feat-047）
+
+- 新增：`真题短语提炼/河南.md` 追加 `# 1.10 2024 年 · 完形填空（21–40）`——1.10.1 原文（答案已填入）/ 1.10.2 重难点短语 28 条 / 1.10.3 大纲内重难点词 66 个 / 1.10.4 超纲词 16 个。年份递增无冲突，既有 1.1~1.9 未动。
+- 题材：上海「陪诊师」（Peizhen）这一新兴陪诊服务——需求人群、时薪计费标准，以及行业规范为何缺失。
+- 数据源：真题 Word 文档 2024 年「二、完形填空」小节（段 3095–3458），20 题【解析】均带完整「定位：」句，可直接拼原文；篇首原句题库未收，用 `……` 标出。
+- 答案串（21–40）：those / with / assist / are beginning / which / as well as / professionals / make up / former / hourly / depending / who / purchase / also / fund / distant / because / to create / healthy / or。
+- 超纲词（16）：Peizhen、mobility、smartphone、accompaniment、stringent、consultation、hourly（**词表缺口**：表内只有 hour 3509）、yuan、escort、collaborate、rehabilitation、dialysis、certification、pricing、Shanghai、Yu Weisheng。
+- 重复标记：professional/manager/government/industry/rule〔重〕河南 1.3.3、range〔重〕河南 1.4.3、child/medical〔重〕河南 1.5.3、process〔重〕河南 1.6.3、create〔重〕河南 1.4.3；短语侧 the former 标〔半重〕河南 1.3.2、range from ... to ... 标〔半重〕河南 1.4.2。
+- **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 12 年 / 386 短语 / 642 词 / 86 超纲`（158.7KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out` 与 `public` 版站点 md5 一致（704ea941…）；playwright 实测 390px 无横向溢出、年份顺序 2015~2024、搜索 hourly rate / those who / make up the majority / depending on 均命中并自动展开对应小节、控制台 0 报错。

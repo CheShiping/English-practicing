@@ -460,6 +460,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-13：数据源为 article/英语真题Word/河南专升本英语历年真题（2015-2026年）.docx 段 4372–4733「二、完形填空」小节，20 题【解析】均带完整「定位：」句，可直接拼成原文，无需外部检索；篇首原句题库未收用 …… 标出。整理结果：重难点短语 26 条 / 大纲内重难点词 65 个（释义与序号逐条取自 4449 词表原文）/ 超纲词 10 个（martial——art 2781 在表内但 martial arts 整块未收；gust、meditation 均未收；Chinese、American 为专名与形容词形式；Hangzhou 为地名专名；owing、dilated、dejected、moaning 为干扰项且原形均未收）。重复标记：effect〔重〕河南 1.5.3/1.6.3；slow〔重〕河南 1.3.3；condition〔重〕河南 1.4.3；attitude〔重〕河南 1.1.3；mind〔重〕河南 1.4.3/1.8.3/陕西 1.2.3；work〔重〕河南 1.3.3/1.8.3；around/focus〔重〕河南 1.7.3；other〔重〕河南 1.4.3；amount〔重〕河南 1.3.3~1.5.3；addition〔重〕河南 1.8.3；study〔重〕河南 1.8.3；set〔重〕河南 1.3.3；country〔重〕河南 1.1.3/1.3.3/1.5.3；style〔重〕河南 1.1.3；every/world〔重〕河南 1.3.3；短语侧 as ... as 三处〔半重〕河南 1.4.2、physical condition〔半重〕河南 1.4.3。章节编号：年份递增无冲突，1.9 直接追加，既有 1.1~1.8 编号未动。站点同步：node scripts/build-phrase-digest.mjs → 2 省 / 11 年 / 355 短语 / 574 词 / 70 超纲（144.3KB）。验证：npx tsc --noEmit exit 0；npm run build exit 0；out/tools/phrase-digest.html 与 public 版 md5 一致（1291cba1…）；playwright 实测 390px 无横向溢出（scrollWidth=clientWidth=390）、河南年份卡顺序 2015~2023、搜索 martial arts / benefit from / as soon as / gust of wind / be based on 均命中并自动展开对应小节、控制台 0 报错。"
+    },
+    {
+      "id": "feat-047",
+      "name": "真题短语提炼：河南 2024 完形（21–40）",
+      "description": "在 真题短语提炼/河南.md 追加 1.10 节（2024 年完形，主题为上海陪诊师 Peizhen 新兴服务），按既定四段结构整理：原文（答案已填入）/ 重难点短语英中对照 / 大纲内重难点词（带 4449 词表序号）/ 超纲词，并同步重新生成 public/tools/phrase-digest.html 站点。",
+      "dependencies": [
+        "feat-046"
+      ],
+      "status": "done",
+      "evidence": "2026-12-13：数据源为 article/英语真题Word/河南专升本英语历年真题（2015-2026年）.docx 段 3095–3458「二、完形填空」小节，20 题【解析】均带完整「定位：」句，可直接拼成原文，无需外部检索；篇首原句题库未收用 …… 标出。整理结果：重难点短语 28 条 / 大纲内重难点词 66 个（释义与序号逐条取自 4449 词表原文，已用脚本逐行回验序号）/ 超纲词 16 个（Peizhen 为拼音专名；mobility、smartphone、accompaniment、stringent、consultation 均未收；hourly——词表只有 hour 3509，属词表缺口必须背；yuan 为货币单位；escort、collaborate 未收；rehabilitation、dialysis、certification、pricing 未收；Shanghai、Yu Weisheng 为地名与人名专名）。重复标记：professional/manager/government/industry/rule〔重〕河南 1.3.3；range〔重〕河南 1.4.3；child/medical〔重〕河南 1.5.3；process〔重〕河南 1.6.3；create〔重〕河南 1.4.3；短语侧 the former〔半重〕河南 1.3.2、range from ... to ...〔半重〕河南 1.4.2。章节编号：年份递增无冲突，1.10 直接追加，既有 1.1~1.9 编号未动。站点同步：node scripts/build-phrase-digest.mjs → 2 省 / 12 年 / 386 短语 / 642 词 / 86 超纲（158.7KB）。验证：npx tsc --noEmit exit 0；npm run build exit 0；out/tools/phrase-digest.html 与 public 版 md5 一致（704ea941…）；playwright 实测 390px 无横向溢出（scrollWidth=clientWidth=390）、河南年份卡顺序 2015~2024、搜索 hourly rate / those who / make up the majority / depending on 均命中并自动展开对应小节、控制台 0 报错。"
     }
   ]
 }
