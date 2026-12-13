@@ -530,3 +530,15 @@
 - 重复标记：`be used to doing` / `used to be` 等按同空干扰项收进短语表；`used to do` 标〔半重〕陕西 1.1.2 `would do sth`（都表过去习惯）；共 1 处〔重〕、1 处〔半重〕。
 - **md 与站点同步（用户要求记住）**：已写进 `AGENTS.md` 内容管线（「md 与站点必须同步」条）与 `.workbuddy/memory/MEMORY.md`；本次已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 4 年 / 143 短语 / 87 词 / 11 超纲`（50.5KB）。
 - 验证：`npm run build` exit 0（导出 2/2），`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（eb59d16…）；headless 实测河南 2 张年份卡、切到 2020 后 2016 收起、小节标题四个齐全、短语 33 行 / 词 23 行 / 超纲 4 行、〔重〕1〔半重〕1，控制台 0 报错。
+
+## 2026-12-13 真题短语提炼：河南 2019 完形（feat-040）
+
+- 新增：`真题短语提炼/河南.md` 插入 `# 1.2 2019 年 · 完形填空（41–60）`——1.2.1 原文（答案已填入）/ 1.2.2 重难点短语 39 条 / 1.2.3 大纲内重难点词 65 个（带词表序号）/ 1.2.4 超纲词 9 个。
+- 数据源：`article/英语真题Word/河南专升本英语历年真题（2016-2026年）.docx`，2019 年完形位于段落 9853–10213。20 空答案与题库【答案】逐空一致；原文由每空【定位：】句按序拼成，并按公开真题原文补回题库未收的一句 "The latter is widespread among the inhabitants of western countries."。
+- 题材：糖的「发迹史」与代价——十九世纪量产 → 成为主食 → 缺乏营养、取代更有价值的食物 → 蛀牙、肥胖与疾病。
+- 超纲词（9）：addiction、staple、diet、nourishing、displace、adverse、dental、confectionery、indirectly（均不在 4449 词表，且原形也未收；注意 direct 在表、indirect 不在）。
+- 重复标记：effect / cause / disease 标〔重〕河南 1.3.3；adverse effect on、cause heart disease、suffer much less from、result directly or indirectly from 标〔半重〕。
+- **章节重编号**：原 2020 年由 1.2 顺延为 1.3（1.3.1~1.3.4 同步），河南年份顺序调整为 2016 → 2019 → 2020；1.2 节内自引用同步改为 1.3.3。
+- 管线修复：`build-phrase-digest.mjs` 会把小节内的说明文字并进 `passage`（原文段落），河南 2019/2020、陕西 2016/2017 都受影响 → 把说明文字移到小节标题**之前**，站点「原文 / 语境链」现在只显示正文。
+- **md 与站点同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 5 年 / 182 短语 / 152 词 / 20 超纲`（63.5KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（ddfe2df…）；playwright 实测 390px 无横向溢出（scrollWidth = clientWidth = 390）、省份切换正常、2019 卡默认只展开「重难点短语」、搜索 dental 命中 5 条并自动展开命中小节、跨省搜 heartwarming 显示省份角标、控制台除 favicon 404 外 0 报错。
