@@ -554,3 +554,16 @@
 - **章节重编号**：2019 由 1.2 顺延为 1.3、2020 由 1.3 顺延为 1.4（1.3.1~1.4.4 同步），河南年份顺序调整为 2016 → 2018 → 2019 → 2020；原 2019 节内的自引用（河南 1.3.3 effect / disease / cause）同步改为 1.4.3。
 - **md 与站点同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 6 年 / 218 短语 / 227 词 / 29 超纲`（77.8KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（906907a0…）；playwright 实测 390px 无横向溢出（scrollWidth = clientWidth = 390）、河南年份卡顺序 2016/2018/2019/2020、2018 卡默认只展开「重难点短语」、搜索 epicure 命中并自动展开「重难点短语」「超纲词」、控制台除 favicon 404 外 0 报错。
+
+## 2026-12-13 真题短语提炼：河南 2017 完形（feat-042）
+
+- 新增：`真题短语提炼/河南.md` 插入 `# 1.2 2017 年 · 完形填空（41–60）`——1.2.1 原文（答案已填入）/ 1.2.2 重难点短语 33 条 / 1.2.3 大纲内重难点词 113 个（带词表序号）/ 1.2.4 超纲词 9 个。
+- 数据源：`article/英语真题Word/河南专升本英语历年真题（2016-2026年）.docx`，2017 年完形位于段落 13110–13456。
+- **发现并更正题库两处答案错误**：题库第 55 空给 A（by）、第 60 空给 B（function），与多个公开真题答案（55=D in、60=D role）不符。核对本篇原文出处（Deseret News 1991-07-29，Juliet B. Schor《Give Americans Option of Working Less》）确认原文为 `workers have added hours in overtime or extra jobs`、`stepped back from its traditional role as a regulator of work time`，故按公开真题答案 D/D 定稿，并在文档开头注明题库这两处有误。
+- 原文补回题库定位未收的两句：篇首 `Americans suffer from an overdose of work.` 与 `The Government estimates that more than seven million people hold a second job.`；题库定位中的 `work week`、`1,951`、`1,603` 等录入形式按公开真题订正。
+- 题材：美国人的「工作过量」——二战以来工时增长、裁员与低收入群体加班，以及政府作为工时监管者角色的退场。
+- 超纲词（9）：overdose、overtime、workweek、managerial、regulator、nineties、percent、lay-off、shorten（均不在 4449 词表；over/time/week/manager/regulate/decade/percentage/lay/short 等原形或近义词在表内，属词表缺口或整词未收）。
+- 重复标记：reduce、number、role、shrink、competition、job、cut、function、less、amount、regard、suffer 标〔重〕；former、more、job 等标〔半重〕。
+- **章节重编号**：2017 插入为 1.2，2018 由 1.2 顺延为 1.3、2019 由 1.3 顺延为 1.4、2020 由 1.4 顺延为 1.5（1.3.1~1.5.4 同步），河南年份顺序改为 2016 → 2017 → 2018 → 2019 → 2020；文内自引用（河南 1.x.x）全部同步修正。
+- **md 与站点同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 7 年 / 251 短语 / 340 词 / 38 超纲`（97.1KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（279a86b2…）；playwright 实测 390px 无横向溢出（scrollWidth = clientWidth = 390）、河南年份卡顺序 2016/2017/2018/2019/2020、2017 卡默认只展开「重难点短语」、搜索 overdose 命中并自动展开「重难点短语」「超纲词」、控制台除 favicon 404 外 0 报错。
