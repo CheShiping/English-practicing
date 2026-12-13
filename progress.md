@@ -593,3 +593,14 @@
 - 重复标记：minute/job/secretary 标〔重〕陕西 1.2.3，stop/time/bring/where/hour/week/task/but/in/by/with/number 等标〔重〕河南 1.3.3，when/since/major/way/care/piece 标〔重〕河南 1.1.3~1.6.3；短语侧 quality time 标〔半重〕河南 1.5.3、hold all calls 标〔半重〕河南 1.3.2、as carefully as 标〔半重〕河南 1.4.2、get the most out of 标〔半重〕河南 1.2.2、tell sb to do sth 标〔半重〕陕西 1.1.2。
 - **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 9 年 / 301 短语 / 452 词 / 51 超纲`（120.0KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（76fedd6b…）；playwright 实测 390px 无横向溢出（scrollWidth = clientWidth = 390）、河南年份卡顺序 2015~2021、2021 卡默认只展开「重难点短语」、搜索 chip away at / valued possession / rearrange / outsider 命中并自动展开对应小节、年份卡互斥与手风琴正常、跨省切陕西正常、控制台 0 报错。
+
+## 2026-12-13 真题短语提炼：河南 2022 完形（feat-045）
+
+- 新增：`真题短语提炼/河南.md` 追加 `# 1.8 2022 年 · 完形填空（21–40）`——1.8.1 原文（答案已填入）/ 1.8.2 重难点短语 28 条 / 1.8.3 大纲内重难点词 57 个 / 1.8.4 超纲词 9 个。年份递增无冲突，未改动既有 1.1~1.7。
+- 题材：中西待客礼仪差异——中国人「劝食三次、礼貌拒绝两次」的习惯，对比美国客人一进门就喊饿。
+- 数据源：真题 Word 文档 2022 年「二、完形填空」小节（段 5646–6007），20 题【解析】均带完整「定位：」句，可直接拼原文；篇首原句题库未收，用 `……` 标出。
+- 答案串（21–40）：guide / good / beer / refused / accepted / Only when / whether / first / arrived / But / strong / urge / to / refusal / offer / third / However / if / expectation / to help。
+- 超纲词（9）：politeness（表内只有 polite）、refusal（表内只有 refuse）、proffer/proffered、intercultural、illusion、Chinese、American、work-study、Wang（人名）。
+- 重复标记：dish〔重〕河南 1.4.3、food〔重〕河南 1.4.3/1.5.3、mind〔重〕河南 1.4.3/陕西 1.2.3、social〔重〕河南 1.5.3、situation〔重〕河南 1.4.3、western〔重〕河南 1.5.3、west〔重〕河南 1.3.3、second〔重〕河南 1.3.3、require〔重〕河南 1.1.3、therefore〔重〕河南 1.3.3、however〔重〕河南 1.3.3、work/year〔重〕河南 1.3.3、whether〔重〕河南 1.1.3、when/but/since〔重〕河南 1.1.3/1.3.3/1.7.3；短语侧 a strong sense of politeness 标〔半重〕河南 1.5.2。
+- **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 10 年 / 329 短语 / 509 词 / 60 超纲`（131.8KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out` 与 `public` 版站点 md5 一致（ada12d3e…）；playwright 实测 390px 无横向溢出、年份顺序 2015~2022、2022 卡默认只展开「重难点短语」、搜索 help oneself to / refusal of proffered food / intercultural / Only when / work-study year 均命中并自动展开对应小节。
