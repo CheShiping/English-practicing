@@ -567,3 +567,17 @@
 - **章节重编号**：2017 插入为 1.2，2018 由 1.2 顺延为 1.3、2019 由 1.3 顺延为 1.4、2020 由 1.4 顺延为 1.5（1.3.1~1.5.4 同步），河南年份顺序改为 2016 → 2017 → 2018 → 2019 → 2020；文内自引用（河南 1.x.x）全部同步修正。
 - **md 与站点同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 7 年 / 251 短语 / 340 词 / 38 超纲`（97.1KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（279a86b2…）；playwright 实测 390px 无横向溢出（scrollWidth = clientWidth = 390）、河南年份卡顺序 2016/2017/2018/2019/2020、2017 卡默认只展开「重难点短语」、搜索 overdose 命中并自动展开「重难点短语」「超纲词」、控制台除 favicon 404 外 0 报错。
+
+## 2026-12-13 真题短语提炼：河南 2015 完形 + 写入真题 Word（feat-043）
+
+- 新增：`真题短语提炼/河南.md` 插入 `# 1.1 2015 年 · 完形填空（41–60）`——1.1.1 原文（答案已填入）/ 1.1.2 重难点短语 21 条 / 1.1.3 大纲内重难点词 54 个（带词表序号）/ 1.1.4 超纲词 7 个。
+- 数据源：用户直接提供（库课真题答案 Part Ⅱ），20 空答案为 A C B D B / A C B A C / D C B B C / C A A D A；已用 WebSearch 核对库课/希赛网逐题解析，与用户给的答案串完全一致。
+- 题材：送礼文化的跨国对比——日本重礼节、美国重卡片，最后落到「手写感谢条」这一细节。
+- 超纲词（7）：towards、gift-giving、thank-you、pigeon hole、Japan/Japanese、America/American、United States。其中 **towards 属词表缺口**（表内只有 toward 2807），必须背；gift-giving / thank-you / pigeon hole 是复合词整词未收；Japan/America 是专有名词。
+- 重复标记：even / leave / however / than / country / more / with / but / in / by / people / despite 标〔重〕河南 1.3.3，tend / directly / since 标〔重〕河南 1.5.3，through 标〔半重〕陕西 1.2.3，tend to do sth 标〔半重〕河南 1.5.2。
+- **章节重编号**：2015 插入为 1.1，2016 由 1.1 顺延为 1.2、2017 → 1.3、2018 → 1.4、2019 → 1.5、2020 → 1.6（1.2.1~1.6.4 同步），河南年份顺序改为 2015 → 2020；河南文档内 `河南 1.x.x` 自引用与陕西文档内两处 `河南 1.1.2` 引用全部同步修正（陕西自身编号 1.1/1.2 不变）。
+- **写入真题 Word**：新增 `scripts/add-henan-2015-cloze.py`（一次性脚本），把 2015 完形 20 题（题号 + 四选项 + 【答案】+【解析】的考点/信号/定位/替换/正答/排除/贴士）按既有 run 级格式插入 `article/英语真题Word/河南专升本英语历年真题（2015-2026年）.docx`（原名 2016-2026，用 `git mv` 改名以匹配年份区间）。位置在 2016 年之前（文档按年份倒序），年份间用 `w:br type="page"` 分页，格式完全复用母版段落的 pPr/rPr。
+- docx 同步更新：封面「（2016 — 2026 年，共 11 套）」→「（2015 — 2026 年，共 12 套）」；年份目录新增「2015 年真题（20 题）」。
+- 统计同步：`article/英语真题Word/README.md` 河南行 2016-2026/11/931 → 2015-2026/12/951，合计 211/12981 → 212/13001，并在覆盖说明里注明河南 2015 只含完形、来源为库课真题答案 Part Ⅱ；`AGENTS.md` 项目地图与 `README.md` 真题来源行的套数题数同步更新。
+- **md 与站点同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 8 年 / 272 短语 / 394 词 / 45 超纲`（108.0KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；`out/tools/phrase-digest.html` 与 `public` 版 md5 一致（50e66284…）；docx 复核 20 空答案串 = ACBDB·ACBAC·DCBBC·CAADA 且与 md 原文加粗词一一对应、每题结构（4 选项 + 【答案】+【解析】+ 7 类解析行）无缺项；playwright 实测 390px 无横向溢出（scrollWidth = clientWidth = 390）、河南年份卡顺序 2015/2016/2017/2018/2019/2020、2015 卡默认只展开「重难点短语」、搜索 towards 命中 4 条并自动展开三个小节、pigeon hole / gratitude / gift-giving 搜索命中正常、年份卡互斥与手风琴正常、跨省切陕西正常、控制台除 favicon 404 外 0 报错。

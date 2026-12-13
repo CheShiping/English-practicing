@@ -31,7 +31,7 @@
 | `scripts/build-cloze.mjs` | 完型管线：解析三份完型 md + `answers/cloze*.json` → `public/data/cloze.json` |
 | `scripts/extract-cloze-pdf.py` | 一次性工具：把 `article/完型/*.pdf` 提取成 markdown（需 PyMuPDF，产物需人工校对） |
 | `scripts/extract-offline-sichuan.py` | 一次性工具：把四川线下机构两份 PDF（阅读 + 完型）提取成 markdown（需 PyMuPDF，产物需人工校对） |
-| `article/英语真题Word/*.docx` | 25 省专升本真题只读源（12,981 题），不进入文章管线 |
+| `article/英语真题Word/*.docx` | 25 省专升本真题源（13,001 题），不进入文章管线；河南 2015 完形为后期补充收录 |
 | `scripts/extract-exam-discrimination.py` | 一次性工具：只读解析真题 docx，抽出辨析类单选 → `src/data/exam-discrimination.source.json` |
 | `src/data/exam-discrimination.source.json` | 真题辨析词内容源（题源、四个选项词与中文释义） |
 | `scripts/build-exam-recite.mjs` | 真题辨析游戏管线：内容源 → `public/data/exam-recite.json`（每个词两种题面） |
