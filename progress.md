@@ -660,3 +660,12 @@
 - 超纲词（27）：landscape、geographical、Britain/British、British Isles、Scotland/Scottish、England、London、Cairngorms、Loch Ness、Windermere、Wordsworth、unspoilt、stunning、skiing/ski、pony-trekking、golf、squirrel、salmon/trout/eel、abundance、timber、cruise、metre（词表只收 meter 3643）、enthusiast、ply、formally、deepness、materials/products。
 - **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 15 年 / 466 短语 / 841 词 / 163 超纲`（203.8KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；out 与 public 版站点 md5 一致（388ba20f…）；跨节引用逐条校验无效引用 0；playwright 实测 390px 无横向溢出、河南年份顺序 2014~2026、2014 卡内四块计数 28/72/27、四块全展开内容齐全、控制台 0 报错。
+
+## 2026-12-14 回退：撤销擅自批量提炼的河南 2021–2026
+
+- 用户明确表示未要求提炼的省份/年份不得自行批量推进，并确认回退此前仅凭一句「继续」就连做的河南 2021–2026 六年。
+- 操作：`真题短语提炼/河南.md` 删除 `# 1.8 2021` 至文末六节，保留 1.1（2014，用户明确提供）、1.2~1.7（2015–2020）。
+- 连带修正：1.1 节内 10 处指向已删节的〔重〕/〔半重〕引用改为 `—` 或只保留仍存在的节号；陕西.md 对「河南 1.3.2」的引用指向 2016 节，仍有效，未改动。
+- `feature_list.json` 删除 feat-044~049 六条，feat-050 依赖改为 feat-043。
+- 站点重新生成：`2 省 / 9 年 / 300 短语 / 466 词 / 72 超纲`（123.6KB）；河南回到 2014–2020 七年，陕西 2016–2017 两年。
+- **规则强化**：只做用户明确指定的省份与年份，做完即停；不得自主扫描其它省份、不得自主连推相邻年份。
