@@ -15,6 +15,7 @@ import {
   Lock,
   Play,
   RotateCcw,
+  ScrollText,
   Search,
   Shield,
   Sparkles,
@@ -696,6 +697,15 @@ export default function RecitePage({
               title="真题短语提炼·分省速查（新窗口打开）"
             >
               <BookOpen size={15} /> 短语提炼
+            </a>
+            <a
+              className="rct-stats-link"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tools/reading-digest.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="真题阅读理解提炼·分省速查（新窗口打开）"
+            >
+              <ScrollText size={15} /> 阅读提炼
             </a>
             <div className="rct-coin">
               <Coins size={15} /> {stats?.coins || 0}

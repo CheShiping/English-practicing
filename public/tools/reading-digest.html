@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>真题阅读理解提炼 · 分省速查</title>
+<style>
+:root{
+  --ink:#16233c;--ink-2:#4c5a75;--ink-3:#8593a9;
+  --blue:#2f6fed;--blue-soft:#e8f0fe;--blue-deep:#1d4ed8;
+  --sky:#0ea5e9;--sky-soft:#e9f6fd;
+  --rose:#d8617f;--rose-soft:#fdeef2;
+  --glass:rgba(255,255,255,.62);--glass-2:rgba(255,255,255,.46);
+  --edge:rgba(255,255,255,.92);--line:rgba(208,222,244,.85);
+  --r-lg:24px;--r-md:16px;
+  --sh:0 10px 34px rgba(31,64,124,.09);--sh-sm:0 4px 16px rgba(31,64,124,.07);
+  --t:160ms cubic-bezier(.2,.7,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);line-height:1.6;
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+  background:#ffffff;
+  background-image:
+    radial-gradient(820px 560px at 50% -10%, rgba(47,111,237,.11), transparent 68%),
+    radial-gradient(520px 420px at -6% 4%, rgba(14,165,233,.09), transparent 70%),
+    radial-gradient(560px 460px at 104% 96%, rgba(47,111,237,.08), transparent 70%),
+    radial-gradient(620px 500px at 98% 8%, rgba(29,78,216,.06), transparent 72%),
+    radial-gradient(680px 560px at 6% 92%, rgba(14,165,233,.06), transparent 72%);
+  background-attachment:fixed}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 18px 90px}
+
+.glass{background:var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:var(--sh), inset 0 1px 0 rgba(255,255,255,.95);border-radius:var(--r-lg)}
+
+.hero{padding:28px 26px 24px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,111,237,.16),transparent 68%)}
+.hero:after{content:"";position:absolute;left:-70px;bottom:-100px;width:250px;height:250px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,165,233,.14),transparent 68%)}
+.hero>*{position:relative}
+.hero h1{margin:0 0 8px;font-size:26px;letter-spacing:.2px}
+.hero .sub{margin:0;color:var(--ink-2);font-size:14px;max-width:640px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.kpi{background:var(--glass-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+  font-size:12.5px;color:var(--ink-2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.kpi b{font-size:15px;color:var(--ink);margin-right:4px;font-variant-numeric:tabular-nums}
+.kpi.blue{background:rgba(232,240,254,.86);border-color:rgba(198,218,250,.95)}
+.kpi.sky{background:rgba(233,246,253,.86);border-color:rgba(196,228,247,.95)}
+
+.legend{margin-top:16px;font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.legend .tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid;font-weight:600}
+
+.bar{position:sticky;top:0;z-index:20;margin:18px 0 16px;padding:9px 11px;
+  background:rgba(255,255,255,.55);border:1px solid var(--edge);border-radius:18px;
+  -webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:var(--sh-sm), inset 0 1px 0 rgba(255,255,255,.95);
+  display:flex;align-items:center;gap:12px}
+.provs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;min-width:0;padding-bottom:2px}
+.provs::-webkit-scrollbar{display:none}
+.provs button{flex:none;font:inherit;font-size:13.5px;color:var(--ink-2);background:var(--glass-2);
+  border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;
+  transition:background var(--t),color var(--t),border-color var(--t)}
+.provs button:hover{background:rgba(255,255,255,.9);border-color:rgba(47,111,237,.28)}
+.provs button[aria-current="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.provs .n{font-size:11px;opacity:.72;margin-left:5px}
+.tools{display:flex;gap:10px;align-items:center;flex:0 1 300px}
+.tools input[type=search]{flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 14px;
+  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.85);outline:none;
+  transition:border-color var(--t),background var(--t)}
+.tools input[type=search]:focus{border-color:var(--blue);background:#fff}
+.tools .hit{font-size:12.5px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.year{margin-bottom:16px;overflow:hidden}
+.year>.head{width:100%;display:flex;align-items:center;gap:12px;padding:16px 20px;
+  font:inherit;text-align:left;background:none;border:0;cursor:pointer;color:inherit;
+  transition:background var(--t)}
+.year>.head:hover{background:rgba(232,240,254,.55)}
+.year .yy{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.year .yt{font-size:13.5px;color:var(--blue-deep);background:var(--blue-soft);
+  border:1px solid rgba(198,218,250,.95);border-radius:999px;padding:3px 10px}
+.year .yr{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.year .pv{font-size:11.5px;color:#16699b;background:rgba(233,246,253,.92);
+  border:1px solid rgba(190,220,246,.95);border-radius:999px;padding:2px 9px;font-weight:600}
+.year .sum{margin-left:auto;font-size:12px;color:var(--ink-3);white-space:nowrap}
+.year .chev{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;
+  border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--ink-2);transition:transform var(--t)}
+.year.open .chev{transform:rotate(180deg)}
+.year .body{display:none;padding:2px 20px 22px}
+.year.open .body{display:block}
+.year .intro{margin:0 0 14px;color:var(--ink-2);font-size:13.5px}
+
+h3{font-size:13px;letter-spacing:.4px;color:var(--ink-3);font-weight:600;margin:20px 0 10px;
+  display:flex;align-items:center;gap:8px}
+h3 .cnt{font-size:11px;color:var(--ink-3);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:1px 8px;font-weight:500}
+
+.passage{margin:0;font-size:14.5px;line-height:1.95;color:#25304a;
+  background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px}
+.passage strong{color:var(--blue);font-weight:700}
+.passage code{font-family:"SFMono-Regular",Consolas,monospace;font-size:12.5px;color:var(--ink-2);
+  background:rgba(47,111,237,.07);border-radius:5px;padding:1px 5px}
+
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(150px,230px) minmax(120px,1fr) minmax(0,1.25fr);
+  gap:6px 18px;align-items:start;padding:11px 14px;border-radius:var(--r-md);
+  background:rgba(255,255,255,.68);border:1px solid var(--line);
+  transition:background var(--t),border-color var(--t),transform var(--t)}
+.row:hover{background:#fff;border-color:rgba(47,111,237,.26);transform:translateY(-1px)}
+.row .en{font-weight:600;font-size:14px;color:var(--ink);word-break:break-word}
+.row .zh{font-size:13.5px;color:var(--ink-2)}
+.row .note{font-size:12.5px;color:var(--ink-3);line-height:1.7}
+.row .num{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;
+  background:var(--blue-soft);border:1px solid rgba(198,218,250,.9);border-radius:999px;
+  padding:1px 7px;margin-left:6px;white-space:nowrap}
+.row.words{grid-template-columns:minmax(130px,200px) minmax(140px,1fr) minmax(0,1.2fr)}
+.row.extra{grid-template-columns:minmax(130px,200px) minmax(120px,1fr) minmax(0,1.3fr)}
+.tag{display:inline-block;font-size:10.5px;line-height:1.5;padding:1px 7px;border-radius:999px;
+  border:1px solid;margin-left:6px;vertical-align:1px;white-space:nowrap;font-weight:600}
+.tag.dup{color:#b8405f;background:rgba(253,238,242,.95);border-color:rgba(240,190,205,.95)}
+.tag.half{color:#16699b;background:rgba(233,246,253,.95);border-color:rgba(190,220,246,.95)}
+
+.provhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 10px;padding:0 4px;
+  font-size:13px;color:var(--ink-2)}
+.provhead b{font-size:16px;color:var(--ink);letter-spacing:.3px}
+.provhead .sep{color:var(--line)}
+.provhead .muted{color:var(--ink-3);font-size:12px}
+.blk{margin:16px 0 0}
+.blk>.btitle{width:100%;display:flex;align-items:center;gap:8px;padding:7px 2px;
+  font:inherit;font-size:13.5px;font-weight:600;letter-spacing:.3px;color:var(--ink-2);
+  background:none;border:0;cursor:pointer;text-align:left;border-radius:8px;
+  transition:color var(--t),background var(--t)}
+.blk.open>.btitle{color:var(--ink)}
+.blk>.btitle:hover{color:var(--blue);background:rgba(232,240,254,.45)}
+.blk>.btitle .cnt{font-size:11px;color:var(--ink-3);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:1px 8px;font-weight:500}
+.blk>.btitle .chev{margin-left:auto;flex:none;width:20px;height:20px;border-radius:50%;background:#fff;
+  border:1px solid rgba(176,196,236,.7);display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:var(--ink-2);transition:transform var(--t)}
+.blk.open>.btitle .chev{transform:rotate(180deg)}
+.blk>.rows,.blk>.blkbody{display:none}
+.blk.open>.rows{display:grid}
+.blk.open>.blkbody{display:block}
+.empty{padding:40px 20px;text-align:center;color:var(--ink-3);font-size:14px}
+.foot{margin-top:26px;text-align:center;font-size:12px;color:var(--ink-3);line-height:2}
+.foot code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2px}
+
+@media (max-width:720px){
+  .wrap{padding:18px 12px 80px}
+  .hero{padding:22px 18px 20px;border-radius:20px}
+  .hero h1{font-size:21px}
+  .hero .sub{font-size:13px}
+  .stats{gap:6px;margin-top:14px}
+  .kpi{font-size:11.5px;padding:5px 11px}
+  .legend{font-size:12px;gap:10px}
+  .bar{top:0;border-radius:16px;padding:8px 10px;gap:8px;flex-direction:column;align-items:stretch}
+  .tools{flex:1 1 auto}
+  .tools .hit{display:none}
+  .provhead{font-size:12.5px;margin:0 0 8px;padding:0 2px}
+  .provhead b{font-size:15px}
+  .year{border-radius:18px}
+  .year>.head{padding:14px;gap:4px 8px;display:grid;
+    grid-template-columns:auto auto auto 1fr;align-items:center}
+  .year .yy{font-size:17px}
+  .year .sum{display:none}
+  .year .chev{grid-column:4;justify-self:end}
+  .year .body{padding:0 14px 18px}
+  .passage{font-size:14px;line-height:1.9;padding:13px 14px}
+  .row,.row.words,.row.extra{grid-template-columns:1fr;gap:4px;padding:11px 12px}
+  .row .en{font-size:14.5px}
+  .row .zh{font-size:13px}
+  .row .note{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero glass">
+    <h1>真题阅读理解提炼</h1>
+    <p class="sub">按省份分门别类，收录专升本真题阅读理解里的重点难句翻译、常考短语与重难点词汇。一省一档、逐年累积；每条词都标了是否超出 4449 词大纲。</p>
+    <div class="stats">
+      <span class="kpi blue"><b>1</b>省份</span>
+      <span class="kpi"><b>1</b>年份真题</span>
+      <span class="kpi sky"><b>18</b>句重点翻译</span>
+      <span class="kpi blue"><b>74</b>条短语</span>
+      <span class="kpi sky"><b>128</b>个大纲内词</span>
+      <span class="kpi"><b>48</b>个超纲词</span>
+    </div>
+    <div class="legend">
+      <span><span class="tag dup">〔重〕</span> 与完形提炼站点同一条目，标「完形河南/完形陕西 + 节号」</span>
+      <span><span class="tag half">〔半重〕</span> 核心词或考点出现过，搭配不同</span>
+    </div>
+  </section>
+
+  <div class="bar">
+    <nav class="provs" id="provs" aria-label="选择省份"></nav>
+    <div class="tools">
+      <input id="q" type="search" placeholder="搜短语、单词、中文或提示…" autocomplete="off" aria-label="搜索">
+      <span class="hit" id="hit"></span>
+    </div>
+  </div>
+
+  <div class="provhead" id="provhead" aria-live="polite"></div>
+
+  <main id="list"></main>
+
+  <noscript><div class="glass empty">这个页面靠脚本渲染内容，请在允许运行 JavaScript 的浏览器里打开。</div></noscript>
+
+  <p class="foot">
+    数据源：<code>真题阅读提炼/&lt;省份&gt;.md</code> · 由 <code>node scripts/build-reading-digest.mjs</code> 生成<br>
+    超纲判定：词条不在《2027专升本英语你还在背单词吗》4449 词表内即为超纲，派生形式按原形判断
+  </p>
+</div>
+
+<script id="data" type="application/json">[{"province":"河南","years":[{"id":"1.1","year":"2026","type":"阅读理解","span":"1–20","intro":"四篇短文——①抱树疗法（tree-hugging therapy）的情感作用与观察树木的方法；②中国女孩吴淼在玻利维亚的世界粮食计划署志愿服务；③广东高中生刘漪阳发明\"饭卡手机\"与\"Sam\"App，并反思技术的双刃剑属性；④上海\"环球美食\"（Global Taste in Shanghai）活动与西餐本土化。","passage":"**Passage 1　拥抱树木（1–5）**\nTrees are close companions in our daily life. Although they cannot speak, we can still connect with them by hugging and observing them.\nAs we step into a summer filled with greenery, many people are excited to embrace nature. The trend of tree-hugging therapy has once again made waves on social media. Those who have tried \"tree hugging\" say it can ease stress and anxiety and help people give it a heartfelt hug. The practice is quite simple: step outside, find a park, find a tree that catches your eye, open your arms, hug it and quietly feel the connection.\nBut does \"tree hugging\" really have such magical effects? The answer is: yes! Research shows that spending some time each day hugging a tree can indeed lower stress, lift your mood, boost immunity, and even change your brain chemistry to make you feel happier. Tree hugging helps increase the level of oxytocin, there's actually quite a lot you can do. You can study a tree by examining the bark's texture and color and searching for things, pores on the trunk that allow the tree to \"breathe\". You can tell single leaves from compound leaves, observe the shape, edges, tips and veins of the leaves, and even touch and smell them. If you come across a tree in bloom, you can examine the flower's shape, color, scent and structure to help quickly identify the species. You can also engage with a tree's life story. You can feel the passage of time by placing your hand on the trunk with your eyes closed, or sense the flow of energy within by pressing your ear against the bark.\n- Although they cannot speak, we can still connect with them by hugging and observing them. —— 虽然树木不会说话，我们仍可以通过拥抱和观察与它们建立联结。（by doing 表方式；第 1 题 C 的依据）\n- The trend of tree-hugging therapy has once again made waves on social media. —— \"抱树疗法\"这一风潮再次在社交媒体上引起热议。（make waves = 引起轰动）\n- Research shows that spending some time each day hugging a tree can indeed lower stress, lift your mood, boost immunity, and even change your brain chemistry to make you feel happier. —— 研究表明，每天花些时间抱树确实能减轻压力、改善心情、增强免疫力，甚至改变大脑的化学物质让你更快乐。（四个并列谓语 lower / lift / boost / change；第 3 题 B\"改变大脑营养\"偷换 chemistry 为 nutrients）\n- You can tell single leaves from compound leaves. —— 你能区分单叶和复叶。（tell A from B 把 A 和 B 区分开）\n- You can feel the passage of time by placing your hand on the trunk with your eyes closed, or sense the flow of energy within by pressing your ear against the bark. —— 你可以闭着眼把手放在树干上感受时光流逝，或把耳朵贴在树皮上感知内部能量的流动。（by doing 方式状语并列；第 4 题排除\"研究树根\"的依据）\n**Passage 2　吴淼的志愿服务（6–10）**\nIn late March, 22-year-old Wu Miao finished her volunteer service with the World Food Programme (WFP) in Bolivia, a country in South America.\n\"I've always been passionate about volunteering and want to make a positive impact,\" Wu explained. She studied the UN's structure and the WFP's mission, taught herself basic Spanish and learned about Bolivia's history, environment and culture. Her hard work paid off, and she was finally accepted into the program.\nAfter arriving in La Paz, Bolivia, the world's highest capital city, Wu had trouble with altitude sickness (高原反应). She also found it hard to get used to the local food so she upset stomach.\nDespite these challenges, Wu quickly adjusted to the new environment. When heavy rainfall caused landslides, she acted quickly in her role as a resource mobilization assistant with the WFP. \"I hurried to the disaster front line and helped distribute WFP relief supplies to families, ensuring they received food and other essential aid,\" she recalled. She also used her photojournalism skills from university to film interviews for WFP's social media.\nBesides volunteering, cultural exchange was an important part of Wu's experience in Bolivia. She shared Chinese food with local people and other volunteers, teaching them how to use chopsticks and cooking her favorite dishes. On International Volunteer Day 2024, Wu and her fellow volunteers discussed the responsibilities and challenges of their work.\n\"Despite coming from different countries, we are all united by the same belief: the desire to help and serve others,\" Wu said.\n- She studied the UN's structure and the WFP's mission, taught herself basic Spanish and learned about Bolivia's history, environment and culture. —— 她研究了联合国的架构和世界粮食计划署的使命，自学了基础西班牙语，并了解了玻利维亚的历史、环境与文化。（三个并列谓语；第 6 题 D\"为 WFP 工作做准备\"的依据）\n- After arriving in La Paz, Bolivia, the world's highest capital city, Wu had trouble with altitude sickness. —— 抵达世界最高首都玻利维亚的拉巴斯后，吴淼出现了高原反应。（the world's highest capital city 是 La Paz 的同位语；have trouble with 在……上有困难；第 7 题 C 的依据）\n- \"I hurried to the disaster front line and helped distribute WFP relief supplies to families, ensuring they received food and other essential aid,\" she recalled. —— \"我赶到救灾前线，帮忙把世界粮食计划署的救济物资分发给家庭，确保他们收到食物和其他基本援助，\"她回忆道。（ensuring 现在分词作结果状语）\n- \"Despite coming from different countries, we are all united by the same belief: the desire to help and serve others,\" Wu said. —— \"尽管来自不同国家，我们都因同一个信念团结在一起：帮助和服务他人的愿望，\"吴淼说。（despite + doing；第 9 题 A\"有共同目标\"的依据）\n**Passage 3　饭卡手机与双刃剑（11–15）**\nDo you want a phone that looks like your school a lunch card? It seems like a lot of students are interested in getting one or making it themselves. It all started with a video on Xiaohongshu where an 18-year-old high school student called Liu Yiyang from Guangdong shared his cool invention. Many people wanted to buy it from him or asked for a tutorial.\nLiu has designed both hardware and software. One of his inventions is an app called \"Sam\", which is also Liu's English name. \"The app keeps the tools I often use in one place, like my browser, environmental noise monitoring, QR code generation.\" He said. So far, a lot of people have downloaded the app.\nThe idea of a canteen card phone wasn't his original idea. The concept was already popular on the internet. \"Seeing that everyone was asking for a tutorial, I made one myself and shared a video on my Xiaohongshu\" Liu said. However, Liu realized that the idea could also have a bad influence on young people. He once talked to a primary school student on WeChat who planned to use a lunch card phone at school, hoping his teachers wouldn't realize it. \"I canceled all the orders\" Liu said, \"Now I only keep the phones I have already made as a reminder of my work.\"\nThis situation made Liu reflect on the role of technology, which he believes is a double-edged sword. \"As innovators, we should consider the negative impacts of what we create, and my lunch card phone is a good example of that,\" Liu said. Now, Liu is working on a patent that he hopes can help the medical industry. He wants to make the world a more convenient place through his original products.\n- One of his inventions is an app called \"Sam\", which is also Liu's English name. —— 他的发明之一是一款叫\"Sam\"的应用，这也是刘漪阳的英文名。（which 引导非限制性定语从句）\n- \"The app keeps the tools I often use in one place, like my browser, environmental noise monitoring, QR code generation.\" —— \"这款应用把我常用的工具集中在一处，比如浏览器、环境噪音监测、二维码生成。\"（keep sth in one place；第 11 题 C\"把常用数字工具集中到一个平台\"的依据）\n- He once talked to a primary school student on WeChat who planned to use a lunch card phone at school, hoping his teachers wouldn't realize it. —— 他曾在微信上和一名小学生聊天，对方打算在学校用饭卡手机，希望老师不会发现。（hoping 现在分词作伴随状语；第 13 题 B\"可能被用于作弊\"的依据）\n- This situation made Liu reflect on the role of technology, which he believes is a double-edged sword. —— 这件事让刘漪阳反思技术的作用，他认为技术是一把双刃剑。（reflect on 反思；which 非限制性定语从句；第 14 题 A 的依据）\n**Passage 4　上海环球美食（16–20）**\nIn a city where East meets West on dining plates, Shanghai has launched a yearlong celebration of international cuisine, Global Taste in Shanghai, positioning itself as one of the world's premier culinary destinations.\nThe festival kicked off this month, representing a move to showcase Shanghai's rich and diverse international dining scene and fusion of flavors and cultural intersections. The city currently boasts nearly 10,000 restaurants representing 43 countries and regions across five continents.\nGlobal cuisine is not just a carrier of city culture, but is also a universal language for international exchange that transcends borders and speaks directly to hearts. The concentration of global cuisines is a unique charm of Shanghai, and systematically enhances its influence is of strategic significance.\nThe story of Shanghai's international dining scene is perhaps best told through its restaurateurs, who have witnessed and shaped the city's gastronomic evolution.\nJohn Liu, the Chinese-American founder of the restaurant Scarpetta Trattoria, has lived this transformation. \"When we first opened nearly 14 years ago, high-level international restaurants were not as common, and expatriates dominated our customer base,\" Liu recalled. \"Today, 80 to 90 percent of our clientele is Chinese, reflecting a remarkable shift in local palates and preferences.\"\nThe evolution has sparked innovation in Shanghai's kitchens. At Scarpetta Trattoria, Liu has developed signature dishes like Napoli pizza that have evolved to cater to local tastes.\n\"We're seeing a fascinating convergence,\" Liu noted. \"Western restaurants are now learning from Chinese restaurants, particularly their expertise in sourcing exceptional ingredients from across regions.\"\nThe opening season features Italian food and wine carnivals, Greek food markets, and Spanish ham-tasting master classes. Subsequent quarters will celebrate flavors inspired by the Americas, Asian cuisines, and innovative fusion concepts.\n- In a city where East meets West on dining plates, Shanghai has launched a yearlong celebration of international cuisine, Global Taste in Shanghai, positioning itself as one of the world's premier culinary destinations. —— 在东西方于餐盘上交汇的城市，上海发起了一场为期一年的国际美食庆典\"环球美食在上海\"，把自己定位为世界顶级美食目的地之一。（where 定语从句；positioning 现在分词作伴随状语）\n- The festival kicked off this month, representing a move to showcase Shanghai's rich and diverse international dining scene and fusion of flavors and cultural intersections. —— 该活动于本月开幕，意在展示上海丰富多元的国际餐饮场景、风味融合与文化交汇。（kick off 开幕；representing 现在分词作伴随；第 16 题 B 的依据）\n- Global cuisine is not just a carrier of city culture, but is also a universal language for international exchange that transcends borders and speaks directly to hearts. —— 全球美食不仅是城市文化的载体，也是国际交流的通用语言，它跨越国界、直抵人心。（not just ... but also ...；that 定语从句；第 17 题 B\"跨越国界、情感联结\"的依据）\n- \"Today, 80 to 90 percent of our clientele is Chinese, reflecting a remarkable shift in local palates and preferences.\" —— \"如今我们 80% 到 90% 的顾客是中国人，反映出本地人口味和偏好的显著转变。\"（reflecting 现在分词作结果状语；第 18 题 A 的依据）\n- \"Western restaurants are now learning from Chinese restaurants, particularly their expertise in sourcing exceptional ingredients from across regions.\" —— \"西餐厅现在正向中餐厅学习，尤其是学习它们从各地搜寻优质食材的专长。\"（expertise in doing sth；第 19 题 B 的依据）","translations":[{"en":"Although they cannot speak, we can still connect with them by hugging and observing them.","zh":"虽然树木不会说话，我们仍可以通过拥抱和观察与它们建立联结。","note":"by doing 表方式；第 1 题 C 的依据"},{"en":"The trend of tree-hugging therapy has once again made waves on social media.","zh":"\"抱树疗法\"这一风潮再次在社交媒体上引起热议。（make waves = 引起轰动）","note":"—"},{"en":"Research shows that spending some time each day hugging a tree can indeed lower stress, lift your mood, boost immunity, and even change your brain chemistry to make you feel happier.","zh":"研究表明，每天花些时间抱树确实能减轻压力、改善心情、增强免疫力，甚至改变大脑的化学物质让你更快乐。","note":"四个并列谓语 lower / lift / boost / change；第 3 题 B\"改变大脑营养\"偷换 chemistry 为 nutrients"},{"en":"You can tell single leaves from compound leaves.","zh":"你能区分单叶和复叶。（tell A from B 把 A 和 B 区分开）","note":"—"},{"en":"You can feel the passage of time by placing your hand on the trunk with your eyes closed, or sense the flow of energy within by pressing your ear against the bark.","zh":"你可以闭着眼把手放在树干上感受时光流逝，或把耳朵贴在树皮上感知内部能量的流动。","note":"by doing 方式状语并列；第 4 题排除\"研究树根\"的依据"},{"en":"She studied the UN's structure and the WFP's mission, taught herself basic Spanish and learned about Bolivia's history, environment and culture.","zh":"她研究了联合国的架构和世界粮食计划署的使命，自学了基础西班牙语，并了解了玻利维亚的历史、环境与文化。","note":"三个并列谓语；第 6 题 D\"为 WFP 工作做准备\"的依据"},{"en":"After arriving in La Paz, Bolivia, the world's highest capital city, Wu had trouble with altitude sickness.","zh":"抵达世界最高首都玻利维亚的拉巴斯后，吴淼出现了高原反应。","note":"the world's highest capital city 是 La Paz 的同位语；have trouble with 在……上有困难；第 7 题 C 的依据"},{"en":"\"I hurried to the disaster front line and helped distribute WFP relief supplies to families, ensuring they received food and other essential aid,\" she recalled.","zh":"\"我赶到救灾前线，帮忙把世界粮食计划署的救济物资分发给家庭，确保他们收到食物和其他基本援助，\"她回忆道。","note":"ensuring 现在分词作结果状语"},{"en":"\"Despite coming from different countries, we are all united by the same belief: the desire to help and serve others,\" Wu said.","zh":"\"尽管来自不同国家，我们都因同一个信念团结在一起：帮助和服务他人的愿望，\"吴淼说。","note":"despite + doing；第 9 题 A\"有共同目标\"的依据"},{"en":"One of his inventions is an app called \"Sam\", which is also Liu's English name.","zh":"他的发明之一是一款叫\"Sam\"的应用，这也是刘漪阳的英文名。","note":"which 引导非限制性定语从句"},{"en":"\"The app keeps the tools I often use in one place, like my browser, environmental noise monitoring, QR code generation.\"","zh":"\"这款应用把我常用的工具集中在一处，比如浏览器、环境噪音监测、二维码生成。\"","note":"keep sth in one place；第 11 题 C\"把常用数字工具集中到一个平台\"的依据"},{"en":"He once talked to a primary school student on WeChat who planned to use a lunch card phone at school, hoping his teachers wouldn't realize it.","zh":"他曾在微信上和一名小学生聊天，对方打算在学校用饭卡手机，希望老师不会发现。","note":"hoping 现在分词作伴随状语；第 13 题 B\"可能被用于作弊\"的依据"},{"en":"This situation made Liu reflect on the role of technology, which he believes is a double-edged sword.","zh":"这件事让刘漪阳反思技术的作用，他认为技术是一把双刃剑。","note":"reflect on 反思；which 非限制性定语从句；第 14 题 A 的依据"},{"en":"In a city where East meets West on dining plates, Shanghai has launched a yearlong celebration of international cuisine, Global Taste in Shanghai, positioning itself as one of the world's premier culinary destinations.","zh":"在东西方于餐盘上交汇的城市，上海发起了一场为期一年的国际美食庆典\"环球美食在上海\"，把自己定位为世界顶级美食目的地之一。","note":"where 定语从句；positioning 现在分词作伴随状语"},{"en":"The festival kicked off this month, representing a move to showcase Shanghai's rich and diverse international dining scene and fusion of flavors and cultural intersections.","zh":"该活动于本月开幕，意在展示上海丰富多元的国际餐饮场景、风味融合与文化交汇。","note":"kick off 开幕；representing 现在分词作伴随；第 16 题 B 的依据"},{"en":"Global cuisine is not just a carrier of city culture, but is also a universal language for international exchange that transcends borders and speaks directly to hearts.","zh":"全球美食不仅是城市文化的载体，也是国际交流的通用语言，它跨越国界、直抵人心。","note":"not just ... but also ...；that 定语从句；第 17 题 B\"跨越国界、情感联结\"的依据"},{"en":"\"Today, 80 to 90 percent of our clientele is Chinese, reflecting a remarkable shift in local palates and preferences.\"","zh":"\"如今我们 80% 到 90% 的顾客是中国人，反映出本地人口味和偏好的显著转变。\"","note":"reflecting 现在分词作结果状语；第 18 题 A 的依据"},{"en":"\"Western restaurants are now learning from Chinese restaurants, particularly their expertise in sourcing exceptional ingredients from across regions.\"","zh":"\"西餐厅现在正向中餐厅学习，尤其是学习它们从各地搜寻优质食材的专长。\"","note":"expertise in doing sth；第 19 题 B 的依据"}],"phrases":[{"en":"close companions","zh":"亲密的伙伴","note":"篇首 Trees are close companions in our daily life","rel":"—"},{"en":"connect with sb","zh":"与某人建立联系","note":"connect with them by hugging and observing them；第 1 题","rel":"—"},{"en":"by doing sth","zh":"通过做某事（表方式）","note":"by hugging and observing them；全文多处 by doing 作方式状语","rel":"—"},{"en":"step into","zh":"走进；步入","note":"As we step into a summer filled with greenery","rel":"—"},{"en":"be filled with","zh":"充满……","note":"a summer filled with greenery（过去分词作后置定语）","rel":"—"},{"en":"be excited to do sth","zh":"兴奋地做某事","note":"many people are excited to embrace nature","rel":"—"},{"en":"make waves","zh":"引起轰动／热议","note":"made waves on social media","rel":"—"},{"en":"on social media","zh":"在社交媒体上","note":"抱树疗法在社交媒体上再次走红","rel":"—"},{"en":"ease stress and anxiety","zh":"缓解压力与焦虑","note":"it can ease stress and anxiety；第 3 题 A","rel":"—"},{"en":"catch one's eye","zh":"引人注目","note":"find a tree that catches your eye","rel":"—"},{"en":"spend time doing sth","zh":"花时间做某事","note":"spending some time each day hugging a tree","rel":"〔半重〕完形河南 1.4.2 spend more time at work（spend time doing 结构）"},{"en":"lower stress","zh":"减轻压力","note":"lower stress, lift your mood, boost immunity 并列","rel":"—"},{"en":"lift one's mood","zh":"改善心情","note":"lift your mood = make you feel happier","rel":"—"},{"en":"boost immunity","zh":"增强免疫力","note":"boost immunity；immunity 超纲，搭配要背","rel":"—"},{"en":"increase the level of","zh":"提高……的水平","note":"increase the level of oxytocin；第 4 题","rel":"〔半重〕完形河南 1.7.2 the number of（the + 名词 + of 结构）"},{"en":"examine the bark's texture and color","zh":"观察树皮的纹理和颜色","note":"第 4 题 B 依据","rel":"—"},{"en":"tell A from B","zh":"把 A 和 B 区分开","note":"tell single leaves from compound leaves","rel":"—"},{"en":"come across","zh":"偶遇；被理解","note":"come across a tree in bloom","rel":"—"},{"en":"in bloom","zh":"开花","note":"a tree in bloom","rel":"—"},{"en":"engage with","zh":"与……接触／互动","note":"engage with a tree's life story","rel":"—"},{"en":"the passage of time","zh":"时光的流逝","note":"feel the passage of time","rel":"—"},{"en":"press ... against ...","zh":"把……贴在／压在……上","note":"pressing your ear against the bark","rel":"—"},{"en":"be passionate about","zh":"对……充满热情","note":"I've always been passionate about volunteering","rel":"—"},{"en":"make a positive impact","zh":"产生积极影响","note":"want to make a positive impact","rel":"—"},{"en":"teach oneself sth","zh":"自学某物","note":"taught herself basic Spanish","rel":"—"},{"en":"learn about","zh":"了解（某方面知识）","note":"learned about Bolivia's history, environment and culture","rel":"—"},{"en":"pay off","zh":"取得成功；得到回报","note":"Her hard work paid off","rel":"—"},{"en":"be accepted into","zh":"被……录取／接纳","note":"she was finally accepted into the program","rel":"—"},{"en":"have trouble with sth","zh":"在……方面有困难","note":"Wu had trouble with altitude sickness；第 7 题","rel":"〔半重〕完形河南 1.6.2 have trouble with sth 类结构"},{"en":"get used to","zh":"习惯于……","note":"hard to get used to the local food（to 是介词）","rel":"〔重〕完形河南 1.7.2 be used to doing sth（to 作介词）"},{"en":"adjust to","zh":"适应……","note":"Wu quickly adjusted to the new environment","rel":"—"},{"en":"in one's role as","zh":"以……的身份","note":"in her role as a resource mobilization assistant","rel":"—"},{"en":"front line","zh":"前线","note":"hurried to the disaster front line","rel":"—"},{"en":"relief supplies","zh":"救济物资","note":"distribute WFP relief supplies to families","rel":"—"},{"en":"essential aid","zh":"基本援助","note":"food and other essential aid","rel":"—"},{"en":"cultural exchange","zh":"文化交流","note":"cultural exchange was an important part of Wu's experience","rel":"—"},{"en":"share sth with sb","zh":"与某人分享某物","note":"shared Chinese food with local people","rel":"—"},{"en":"teach sb how to do sth","zh":"教某人如何做某事","note":"teaching them how to use chopsticks","rel":"—"},{"en":"be united by","zh":"因……而团结","note":"we are all united by the same belief；第 9 题","rel":"—"},{"en":"the desire to do sth","zh":"做某事的愿望","note":"the desire to help and serve others","rel":"〔半重〕完形河南 1.2.3 desire（词）"},{"en":"be interested in","zh":"对……感兴趣","note":"students are interested in getting one","rel":"—"},{"en":"ask for a tutorial","zh":"求教程","note":"everyone was asking for a tutorial；第 12 题","rel":"—"},{"en":"both ... and ...","zh":"两者都","note":"designed both hardware and software","rel":"—"},{"en":"keep sth in one place","zh":"把某物集中在一处","note":"keeps the tools I often use in one place；第 11 题","rel":"—"},{"en":"so far","zh":"到目前为止","note":"So far, a lot of people have downloaded the app","rel":"—"},{"en":"have a bad influence on","zh":"对……有不良影响","note":"the idea could also have a bad influence on young people","rel":"〔半重〕完形河南 1.3.2 influence sb about sth"},{"en":"plan to do sth","zh":"计划做某事","note":"planned to use a lunch card phone at school","rel":"—"},{"en":"cancel all the orders","zh":"取消所有订单","note":"I canceled all the orders；第 13 题","rel":"—"},{"en":"as a reminder of","zh":"作为……的提醒","note":"keep the phones as a reminder of my work","rel":"—"},{"en":"reflect on","zh":"反思……","note":"made Liu reflect on the role of technology","rel":"—"},{"en":"a double-edged sword","zh":"双刃剑","note":"technology is a double-edged sword；第 14 题","rel":"—"},{"en":"negative impacts","zh":"负面影响","note":"consider the negative impacts of what we create","rel":"—"},{"en":"work on a patent","zh":"研究专利","note":"working on a patent that he hopes can help the medical industry","rel":"—"},{"en":"make the world a more convenient place","zh":"让世界更便利","note":"wants to make the world a more convenient place","rel":"—"},{"en":"East meets West","zh":"东西方交汇","note":"a city where East meets West on dining plates","rel":"—"},{"en":"position oneself as","zh":"把自身定位为","note":"positioning itself as one of the world's premier culinary destinations","rel":"—"},{"en":"kick off","zh":"开幕；启动","note":"The festival kicked off this month","rel":"—"},{"en":"showcase","zh":"展示","note":"a move to showcase Shanghai's rich and diverse international dining scene","rel":"—"},{"en":"fusion of flavors","zh":"风味的融合","note":"fusion of flavors and cultural intersections","rel":"—"},{"en":"across five continents","zh":"横跨五大洲","note":"restaurants representing 43 countries and regions across five continents","rel":"—"},{"en":"a carrier of","zh":"……的载体","note":"not just a carrier of city culture","rel":"—"},{"en":"not just ... but also ...","zh":"不仅……而且……","note":"not just a carrier of city culture, but is also a universal language","rel":"—"},{"en":"transcend borders","zh":"超越国界","note":"a universal language that transcends borders；第 17 题 B","rel":"—"},{"en":"speak directly to hearts","zh":"直抵人心","note":"transcends borders and speaks directly to hearts","rel":"—"},{"en":"of strategic significance","zh":"具有战略意义","note":"enhances its influence is of strategic significance（be + of + 抽象名词）","rel":"—"},{"en":"witness and shape","zh":"见证并塑造","note":"witnessed and shaped the city's gastronomic evolution","rel":"—"},{"en":"customer base","zh":"客户群","note":"expatriates dominated our customer base","rel":"—"},{"en":"a remarkable shift in","zh":"……的显著转变","note":"a remarkable shift in local palates and preferences；第 18 题","rel":"—"},{"en":"cater to local tastes","zh":"迎合本地口味","note":"evolved to cater to local tastes","rel":"—"},{"en":"signature dishes","zh":"招牌菜","note":"developed signature dishes like Napoli pizza","rel":"—"},{"en":"expertise in doing sth","zh":"做某事的专长","note":"expertise in sourcing exceptional ingredients；第 19 题","rel":"—"},{"en":"the opening season","zh":"开幕季","note":"The opening season features Italian food and wine carnivals；第 20 题","rel":"—"},{"en":"subsequent quarters","zh":"后续季度","note":"Subsequent quarters will celebrate flavors ...","rel":"—"},{"en":"be inspired by","zh":"受……启发","note":"flavors inspired by the Americas, Asian cuisines","rel":"—"}],"words":[{"en":"companion","pos":"n. 同伴；成双的物品之一；陪护","note":"篇首 close companions；近 acquaintances","num":"396","rel":"—"},{"en":"connect","pos":"vt. vi. (使) 连接，联结；把…联系起来；与某人建立关系","note":"connect with sb 与某人建立联系；connection 名词","num":"148","rel":"—"},{"en":"observe","pos":"vt. vi. 观察，注视；注意到；遵守；庆祝；评论","note":"by hugging and observing them；observation 名词","num":"1829","rel":"—"},{"en":"embrace","pos":"vi. vt. 拥抱；欣然接受；包括 / n. 拥抱，接受，信奉","note":"are excited to embrace nature；embrace 还可表\"欣然接受\"","num":"3340","rel":"—"},{"en":"nature","pos":"n. 自然；天性，性格；本质","note":"embrace nature 拥抱自然；natural adj.","num":"235","rel":"—"},{"en":"trend","pos":"n. 趋势，倾向 / vi. 趋向；在社交媒体上引起热议","note":"the trend of tree-hugging therapy；词表特意收了\"引起热议\"义","num":"1069","rel":"—"},{"en":"therapy","pos":"n. 疗法，治疗；心理治疗","note":"tree-hugging therapy 抱树疗法","num":"4109","rel":"—"},{"en":"social","pos":"adj. 社会的；社交的；群居的","note":"on social media 在社交媒体上；society 名词","num":"168","rel":"〔重〕完形河南 1.6.3"},{"en":"media","pos":"n. 媒体，传播媒介","note":"social media 是复数常用形","num":"1670","rel":"—"},{"en":"ease","pos":"n. 容易；舒适 / vi. vt. (使) 宽慰，缓解","note":"ease stress and anxiety 缓解压力焦虑","num":"724","rel":"—"},{"en":"stress","pos":"n. 压力；重音；强调 / vt. 强调；使焦虑不安","note":"lower stress 与第 3 题 easing stress 同义","num":"2121","rel":"—"},{"en":"anxiety","pos":"n. 忧虑，焦虑；渴望","note":"ease stress and anxiety；anxious adj.","num":"2075","rel":"—"},{"en":"effect","pos":"n. 影响，结果；特效 / vt. 引起，使发生","note":"the effects of tree-hugging therapy；第 3 题","num":"1544","rel":"〔重〕完形河南 1.6.3／1.7.3"},{"en":"research","pos":"n. 研究，调查 / vi. vt. 研究，调查","note":"Research shows that ...；不可数用法居多","num":"483","rel":"—"},{"en":"lower","pos":"adj. 下面的 / vt. vi. 减少，降低","note":"lower stress 减轻压力；lower 也可作形容词","num":"2239","rel":"—"},{"en":"lift","pos":"vt. vi. 提起；高兴起来；(使) 增长 / n. 电梯，搭便车","note":"lift your mood 改善心情","num":"935","rel":"—"},{"en":"mood","pos":"n. 情绪，心情；坏心情；气氛","note":"lift one's mood = make sb happier","num":"613","rel":"—"},{"en":"boost","pos":"vt. 使增长，推动 / n. 激励，增加","note":"boost immunity 增强免疫力","num":"54","rel":"—"},{"en":"brain","pos":"n. 大脑；智力；非常聪明的人","note":"change your brain chemistry；第 3 题 B 项偷换为 nutrients","num":"2882","rel":"〔重〕完形河南 1.5.3"},{"en":"chemistry","pos":"n. 化学；化学性质；互相吸引","note":"brain chemistry 大脑化学物质；chemist 化学家","num":"2796","rel":"—"},{"en":"increase","pos":"vi. vt. 增加，增长 / n. 增加","note":"increase the level of oxytocin；第 4 题","num":"2604","rel":"〔重〕完形河南 1.4.3"},{"en":"level","pos":"n. 水平；级别；水平高度；楼层 / adj. 平的 / vt. 使平坦","note":"the level of oxytocin 催产素水平","num":"127","rel":"—"},{"en":"trunk","pos":"n. 树干；后备箱；大箱子；象鼻","note":"pores on the trunk 树干上的气孔；一词多义","num":"4304","rel":"—"},{"en":"breathe","pos":"vi. vt. 呼吸；呼出；透气","note":"allow the tree to \"breathe\"；breath 名词","num":"2324","rel":"—"},{"en":"single","pos":"adj. 单个的；单身的；单人的 / n. 单程票；单曲","note":"single leaves 单叶，与 compound leaves 相对","num":"2701","rel":"—"},{"en":"compound","pos":"n. 化合物；混合物 / adj. 复合的 / vt. 使恶化","note":"compound leaves 复叶；compound 还可作动词","num":"88","rel":"—"},{"en":"examine","pos":"vt. 仔细研究；仔细检查；测验","note":"examine the bark's texture 观察树皮纹理","num":"123","rel":"—"},{"en":"shape","pos":"n. 形状；状况 / vt. 使成…形状；塑造，影响…发展","note":"the shape, edges, tips and veins of the leaves","num":"2243","rel":"—"},{"en":"touch","pos":"vt. 触摸；使感动；影响 / n. 触觉，触摸","note":"even touch and smell them","num":"185","rel":"—"},{"en":"smell","pos":"vi. 有…气味 / vt. 闻到；觉察出 / n. 气味；嗅觉","note":"touch and smell them；过去式 smelt/smelled","num":"1750","rel":"—"},{"en":"bloom","pos":"vi. 开花，绽放；繁荣 / n. 花，花朵","note":"a tree in bloom 开花的树","num":"52","rel":"—"},{"en":"scent","pos":"n. 香味；气味；香水；预感 / vt. 闻到；预感到","note":"the flower's shape, color, scent and structure","num":"4032","rel":"—"},{"en":"structure","pos":"n. 结构，构造；建筑物 / vt. 组织，安排","note":"the UN's structure；the flower's structure","num":"588","rel":"—"},{"en":"identify","pos":"vt. 认出，确认，识别；发现","note":"identify the species 识别物种；identity 名词","num":"2472","rel":"—"},{"en":"species","pos":"n. 物种，种","note":"identify the species；单复数同形","num":"1202","rel":"—"},{"en":"engage","pos":"vi. vt. 从事，参加；吸引；聘用 / vi. 建立密切关系","note":"engage with a tree's life story；engagement 名词","num":"1182","rel":"—"},{"en":"passage","pos":"n. 章节，段落；通道；通过；流逝","note":"the passage of time 时光流逝；本篇为阅读理解 Passage 标题","num":"1629","rel":"—"},{"en":"flow","pos":"n. 流，流动；不断供应 / vi. 流，流动；流畅进行","note":"the flow of energy 能量流动","num":"1604","rel":"—"},{"en":"energy","pos":"n. 力气，活力；能源；精力；能量","note":"sense the flow of energy within","num":"2096","rel":"〔重〕完形河南 1.6.3"},{"en":"passionate","pos":"adj. 热情的，热爱的；充满激情的","note":"be passionate about volunteering；passion 名词","num":"1115","rel":"—"},{"en":"impact","pos":"n. 影响；撞击 / vi. vt. 影响；撞击","note":"make a positive impact 产生积极影响","num":"1539","rel":"—"},{"en":"mission","pos":"n. 任务，使命；职责；宗旨","note":"the WFP's mission 世粮署的使命","num":"1496","rel":"—"},{"en":"teach","pos":"vi. vt. 教，教授，教导 / vt. 教训","note":"taught herself basic Spanish；过去式 taught","num":"4224","rel":"—"},{"en":"basic","pos":"adj. 基本的；最简单的；最重要的","note":"basic Spanish 基础西班牙语；base 名词","num":"585","rel":"—"},{"en":"history","pos":"n. 历史，历史学；(某人的) 经历","note":"Bolivia's history, environment and culture","num":"2771","rel":"—"},{"en":"environment","pos":"n. 生活环境；自然环境","note":"environmental adj. 自然环境的","num":"2305","rel":"—"},{"en":"culture","pos":"n. 文化；种植，栽培","note":"cultural exchange 文化交流；cultural adj.","num":"2757","rel":"—"},{"en":"accept","pos":"vi. vt. 接受，同意；认可；接纳","note":"accepted into the program 被项目录取","num":"248","rel":"—"},{"en":"program","pos":"n. 计划；程序；节目；课程 / vt. 编写程序","note":"accepted into the program；美式拼法 program","num":"330","rel":"—"},{"en":"trouble","pos":"n. 问题，苦恼；疾病；困境 / vt. 使烦恼","note":"have trouble with altitude sickness","num":"625","rel":"—"},{"en":"altitude","pos":"n. 海拔高度；高处，高地","note":"altitude sickness 高原反应","num":"1880","rel":"—"},{"en":"adjust","pos":"vt. 调整，调节 / vi. vt. (使) 适应","note":"adjust to the new environment；adjustment 名词","num":"289","rel":"—"},{"en":"resource","pos":"n. 资源，物力；资料；机敏","note":"a resource mobilization assistant 资源动员助理","num":"2039","rel":"—"},{"en":"assistant","pos":"n. 助手，助理 / adj. 助理的，副的","note":"resource mobilization assistant","num":"946","rel":"—"},{"en":"disaster","pos":"n. 灾难；不幸；失败的人(或事物)","note":"the disaster front line 救灾前线","num":"1984","rel":"—"},{"en":"front","pos":"n. 正面；前部；前线 / adj. 前面的 / vt. vi. 面向","note":"front line 前线","num":"3311","rel":"—"},{"en":"distribute","pos":"vt. 分发，分配；分销；使分布","note":"distribute relief supplies 分发救济物资；distribution 名词","num":"2745","rel":"〔重〕完形河南 1.5.3"},{"en":"relief","pos":"n. 宽慰；减轻；救济(金)","note":"relief supplies 救济物资","num":"2168","rel":"—"},{"en":"essential","pos":"adj. 必不可少的；基本的 / n. 必需品，要素","note":"other essential aid 其他基本援助","num":"2555","rel":"—"},{"en":"aid","pos":"n. 援助，救援物资 / vt. vi. 帮助，援助","note":"essential aid 基本援助","num":"947","rel":"—"},{"en":"recall","pos":"vt. vi. 记起，回忆起；召回 / n. 记忆力","note":"\"...\" she recalled 她回忆道","num":"2163","rel":"—"},{"en":"film","pos":"n. 电影；胶片；薄层 / vi. vt. 拍摄，录制","note":"film interviews for WFP's social media","num":"1597","rel":"—"},{"en":"interview","pos":"n. 面试；采访 / vt. 面试；采访 / vi. 接受面试","note":"film interviews 拍摄采访；interviewee 被采访者","num":"1702","rel":"〔重〕完形陕西 1.2.3"},{"en":"exchange","pos":"n. 交换，交流；兑换 / vt. 交换，交流","note":"cultural exchange 文化交流","num":"1438","rel":"—"},{"en":"share","pos":"vt. vi. 分享；分担 / n. 一份；股份","note":"shared Chinese food with local people","num":"78","rel":"—"},{"en":"fellow","pos":"adj. 同伴的，同类的 / n. 小伙子；同事，伙伴","note":"her fellow volunteers 她的同伴志愿者","num":"354","rel":"—"},{"en":"responsibility","pos":"n. 责任","note":"the responsibilities and challenges of their work；responsible adj.","num":"339","rel":"—"},{"en":"belief","pos":"n. 信念；信任；信仰","note":"united by the same belief；believe v.","num":"535","rel":"—"},{"en":"desire","pos":"n. 渴望，欲望 / vt. 渴望，期望","note":"the desire to help and serve others","num":"2022","rel":"〔重〕完形河南 1.2.3"},{"en":"serve","pos":"vt. vi. 服务；提供，端上；担任","note":"the desire to help and serve others；service 名词","num":"1820","rel":"—"},{"en":"positive","pos":"adj. 积极的；有益的；确信的；阳性的","note":"make a positive impact；反 negative","num":"1105","rel":"—"},{"en":"interested","pos":"adj. 感兴趣的，关心的","note":"be interested in getting one；interest n.","num":"3609","rel":"—"},{"en":"invent","pos":"vt. 发明，创造；捏造，虚构","note":"his cool invention；inventor / invention","num":"284","rel":"—"},{"en":"hardware","pos":"n. (电脑) 硬件；五金制品；重武器","note":"designed both hardware and software","num":"3364","rel":"—"},{"en":"software","pos":"n. 软件","note":"both hardware and software；不可数名词","num":"4206","rel":"—"},{"en":"environmental","pos":"adj. 自然环境的；(生活) 环境的","note":"environmental noise monitoring；environment n.","num":"2306","rel":"—"},{"en":"noise","pos":"n. 噪音，响声；电子干扰讯号","note":"noise monitoring 噪音监测","num":"3662","rel":"—"},{"en":"monitoring","pos":"n. 监测，监控","note":"environmental noise monitoring；词表收 monitor（v. 监视），-ing 形式按原形判为大纲内","num":"2285","rel":"—"},{"en":"generation","pos":"n. 一代；产生","note":"QR code generation 二维码生成；generate v.","num":"864","rel":"—"},{"en":"download","pos":"vt. 下载 / n. 下载的文件","note":"have downloaded the app；upload 反义","num":"1696","rel":"—"},{"en":"concept","pos":"n. 概念，想法","note":"The concept was already popular；近 idea","num":"249","rel":"—"},{"en":"original","pos":"adj. 起初的；原创的；原作的 / n. 原件，原文","note":"wasn't his original idea；origin n.","num":"2034","rel":"〔重〕完形河南 1.1.3"},{"en":"internet","pos":"n. 互联网，因特网","note":"popular on the Internet","num":"1693","rel":"—"},{"en":"influence","pos":"n. 影响(力) / vt. 影响","note":"have a bad influence on young people","num":"1537","rel":"—"},{"en":"primary","pos":"adj. 首要的；最早的；小学的","note":"a primary school student 小学生","num":"2561","rel":"—"},{"en":"realize","pos":"vt. vi. 意识到；实现；(担心的事) 发生","note":"hoping his teachers wouldn't realize it；realization 名词","num":"819","rel":"—"},{"en":"cancel","pos":"vt. 取消，废除；注销","note":"canceled all the orders；过去式 canceled","num":"610","rel":"—"},{"en":"order","pos":"n. 顺序；秩序；命令；订单 / vt. 命令；订购；点餐","note":"cancel all the orders 取消所有订单；一词多义","num":"1193","rel":"—"},{"en":"reflect","pos":"vt. 映出；反射；反映 / vi. vt. 认真思考","note":"reflect on the role of technology；reflection 名词","num":"1444","rel":"—"},{"en":"technology","pos":"n. 科技，技术","note":"the role of technology；technological adj.","num":"1953","rel":"—"},{"en":"double","pos":"adj. 两倍的；双重的；双人的 / n. 两倍 / vt. 使加倍；对折","note":"a double-edged sword 双刃剑","num":"1189","rel":"—"},{"en":"sword","pos":"n. 剑","note":"double-edged sword 双刃剑","num":"4059","rel":"—"},{"en":"consider","pos":"vi. vt. 考虑，斟酌 / vt. 认为；体谅","note":"consider the negative impacts；consideration 名词","num":"1235","rel":"—"},{"en":"negative","pos":"adj. 有害的；消极的；否定的；负的 / n. 否定词","note":"negative impacts 负面影响；反 positive","num":"1108","rel":"—"},{"en":"create","pos":"vt. 创造，创作，创建；授予","note":"what we create；creation n.","num":"1197","rel":"—"},{"en":"medical","pos":"adj. 医学的，医疗的 / n. 体检","note":"the medical industry 医疗行业；medicine n.","num":"2785","rel":"〔重〕完形河南 1.6.3"},{"en":"industry","pos":"n. 工业；行业，产业；勤奋","note":"the medical industry；industrial adj.","num":"2774","rel":"〔重〕完形河南 1.4.3"},{"en":"convenient","pos":"adj. 方便的；附近的，方便到达的","note":"make the world a more convenient place；convenience n.","num":"1276","rel":"—"},{"en":"celebrate","pos":"vi. vt. 祝贺，庆贺 / vt. 颂扬，赞美","note":"celebrate international cuisine；celebration 名词","num":"631","rel":"—"},{"en":"destination","pos":"n. 目的地，终点 / adj. 将要去的","note":"premier culinary destinations 顶级美食目的地","num":"1027","rel":"—"},{"en":"launch","pos":"vt. 发起，发动；发射；推出 / n. 发射；投放市场","note":"launched a yearlong celebration","num":"2140","rel":"—"},{"en":"diverse","pos":"adj. 多样的，形形色色的","note":"rich and diverse international dining scene；diversity n.","num":"2405","rel":"—"},{"en":"flavor","pos":"n. 味道，风味；特色；调味品 / vt. 给…调味","note":"fusion of flavors 风味融合；美式拼法 flavor","num":"1601","rel":"〔重〕完形河南 1.6.3"},{"en":"cultural","pos":"adj. 文化的；与文艺有关的","note":"cultural intersections 文化交汇；culture n.","num":"2758","rel":"—"},{"en":"continent","pos":"n. 洲，大陆；欧洲大陆","note":"across five continents 横跨五大洲","num":"2637","rel":"—"},{"en":"universal","pos":"adj. 普遍的，全体的，共同的","note":"a universal language 通用语言；universe n.","num":"2394","rel":"〔重〕完形河南 1.2.3"},{"en":"border","pos":"n. 边界，国界；镶边 / vt. 与…接壤","note":"transcends borders 超越国界；第 17 题","num":"1192","rel":"—"},{"en":"concentration","pos":"n. 全神贯注；汇集；浓度","note":"the concentration of global cuisines；concentrate v.","num":"2425","rel":"—"},{"en":"unique","pos":"adj. 独一无二的；独特的；特有的","note":"a unique charm of Shanghai；uniquely adv.","num":"2703","rel":"—"},{"en":"enhance","pos":"vt. 提高，增加，改进，改善","note":"enhances its influence 提升影响力","num":"929","rel":"—"},{"en":"strategic","pos":"adj. 战略性的","note":"of strategic significance 具有战略意义；strategy n.","num":"762","rel":"—"},{"en":"significance","pos":"n. 重要性，意义；意思","note":"be of strategic significance；significant adj.","num":"2571","rel":"—"},{"en":"witness","pos":"n. 目击者；证人 / vt. 目击，目睹；见证","note":"witnessed and shaped the city's ... evolution","num":"1303","rel":"—"},{"en":"evolution","pos":"n. 进化；演变，发展","note":"the city's gastronomic evolution；evolve v.","num":"2385","rel":"—"},{"en":"transformation","pos":"n. (彻底的) 改变，改造","note":"has lived this transformation；transform v.","num":"1640","rel":"—"},{"en":"dominate","pos":"vt. vi. 主宰，统治，支配；高耸","note":"expatriates dominated our customer base","num":"3044","rel":"—"},{"en":"remarkable","pos":"adj. 非凡的，不同寻常的","note":"a remarkable shift 显著转变；remark v./n.","num":"2577","rel":"—"},{"en":"shift","pos":"vi. vt. 转移，改变 / n. 改变，转变；轮班","note":"a remarkable shift in local palates","num":"2376","rel":"—"},{"en":"preference","pos":"n. 偏好；优惠，优待","note":"local palates and preferences；prefer v.","num":"1012","rel":"—"},{"en":"spark","pos":"n. 火花；诱因 / vt. 引发，触发","note":"has sparked innovation 激发创新","num":"4177","rel":"—"},{"en":"innovation","pos":"n. 创新，革新；新事物","note":"sparked innovation；innovative adj.","num":"2391","rel":"—"},{"en":"signature","pos":"n. 签名；鲜明特征 / adj. 标志性的","note":"signature dishes 招牌菜","num":"2569","rel":"—"},{"en":"expertise","pos":"n. 专门技术，专门知识，专长","note":"expertise in sourcing exceptional ingredients","num":"104","rel":"—"},{"en":"source","pos":"n. 来源，出处；根源 / vt. (从…) 获得","note":"sourcing exceptional ingredients 搜寻优质食材","num":"2038","rel":"—"},{"en":"ingredient","pos":"n. 配料，成分；因素","note":"exceptional ingredients 优质食材","num":"3434","rel":"—"},{"en":"master","pos":"n. 主人；大师；硕士学位 / vt. 精通，掌握 / adj. 熟练的","note":"master classes 大师课；一词多义","num":"1945","rel":"—"},{"en":"subsequent","pos":"adj. 随后的，后来的","note":"Subsequent quarters 后续季度","num":"4231","rel":"—"},{"en":"quarter","pos":"n. 四分之一；一刻钟；季度；群体","note":"subsequent quarters 后续季度","num":"850","rel":"—"}],"extra":[{"en":"hug / hugging","zh":"拥抱","note":"全文核心词（tree hugging），词表未收 hug，派生 hugging 也未收，必须整块背","rel":"—"},{"en":"greenery","zh":"绿色植物，草木","note":"第 2 题答案 Green leaves and plants；green 在表 #3326，但 greenery 整词未收","rel":"—"},{"en":"heartfelt","zh":"由衷的，真诚的","note":"give it a heartfelt hug；heart 在表、felt 未收，整词超纲","rel":"—"},{"en":"immunity","zh":"免疫力","note":"boost immunity；immune 在表 #1543，但名词 immunity 未收","rel":"—"},{"en":"oxytocin","zh":"催产素","note":"increase the level of oxytocin；第 4 题主题词，专业名词认识即可","rel":"—"},{"en":"bark","zh":"树皮","note":"examining the bark's texture；一词多义（犬吠），词表未收","rel":"—"},{"en":"texture","zh":"纹理，质地","note":"the bark's texture and color；词表未收","rel":"—"},{"en":"pore","zh":"气孔，毛孔","note":"pores on the trunk；词表未收","rel":"—"},{"en":"veins","zh":"叶脉；静脉","note":"the veins of the leaves；vein 未收，复数形式","rel":"—"},{"en":"magical","zh":"神奇的，有魔力的","note":"such magical effects；magic 在表 #55（可作 adj.），但 magical 未收","rel":"—"},{"en":"Spanish","zh":"西班牙语；西班牙的","note":"taught herself basic Spanish；语言/国别专有词","rel":"—"},{"en":"Bolivia","zh":"玻利维亚","note":"in Bolivia, a country in South America；地名专名","rel":"—"},{"en":"La Paz","zh":"拉巴斯","note":"the world's highest capital city；地名专名","rel":"—"},{"en":"WFP / World Food Programme","zh":"世界粮食计划署","note":"机构专名，认识即可","rel":"—"},{"en":"landslide","zh":"山体滑坡","note":"heavy rainfall caused landslides；land + slide 均在表，但整词未收","rel":"—"},{"en":"rainfall","zh":"降雨（量）","note":"heavy rainfall caused landslides；rain + fall 均在表，但整词未收","rel":"—"},{"en":"mobilization","zh":"动员","note":"resource mobilization assistant；mobile 在表 #1796，名词 mobilize 未收","rel":"—"},{"en":"photojournalism","zh":"新闻摄影","note":"photojournalism skills；photo 在表 #4001，整词未收","rel":"—"},{"en":"chopsticks","zh":"筷子","note":"teaching them how to use chopsticks；词表未收","rel":"—"},{"en":"upset stomach","zh":"肠胃不适","note":"so she upset stomach（回忆版原文）；upset / stomach 分别在表，作为固定说法记忆","rel":"—"},{"en":"canteen","zh":"食堂；饭盒","note":"a canteen card phone 饭卡手机；词表未收","rel":"—"},{"en":"tutorial","zh":"教程；辅导","note":"asked for a tutorial；tutor 在表 #28，但 tutorial 未收","rel":"—"},{"en":"browser","zh":"浏览器","note":"like my browser；browse 未收，整词超纲","rel":"—"},{"en":"QR code","zh":"二维码","note":"QR code generation；缩写 + code，认识即可","rel":"—"},{"en":"Xiaohongshu","zh":"小红书","note":"shared a video on my Xiaohongshu；平台专名","rel":"—"},{"en":"WeChat","zh":"微信","note":"talked to a primary school student on WeChat；平台专名","rel":"—"},{"en":"reminder","zh":"提醒物；提示","note":"as a reminder of my work；remind 在表 #2161，名词 reminder 未收","rel":"—"},{"en":"innovator","zh":"创新者","note":"As innovators, we should consider ...；innovate 未收、innovation 在表，但\"人\"名词未收","rel":"—"},{"en":"patent","zh":"专利","note":"working on a patent；词表未收","rel":"—"},{"en":"dining","zh":"用餐，就餐（的）","note":"on dining plates；dine 在表 #3077，但 dining 未收","rel":"—"},{"en":"cuisine","zh":"美食，烹饪（法）","note":"international cuisine；词表未收，本篇核心词","rel":"—"},{"en":"premier","zh":"首要的，顶级的","note":"premier culinary destinations；词表未收","rel":"—"},{"en":"culinary","zh":"烹饪的","note":"culinary destinations；词表未收，原文已给中文注释","rel":"—"},{"en":"showcase","zh":"展示","note":"a move to showcase ...；show + case 均在表，但整词未收","rel":"—"},{"en":"fusion","zh":"融合","note":"fusion of flavors；fuse 未收，整词超纲","rel":"—"},{"en":"intersection","zh":"交汇，交叉","note":"cultural intersections；interact 在表 #1700，但 intersection 未收","rel":"—"},{"en":"restaurateur","zh":"餐馆老板，餐饮经营者","note":"told through its restaurateurs；词表未收","rel":"—"},{"en":"gastronomic","zh":"美食的，烹饪的","note":"the city's gastronomic evolution；词表未收，原文已给中文注释","rel":"—"},{"en":"expatriate","zh":"外籍人士","note":"expatriates dominated our customer base；词表未收，原文已给中文注释","rel":"—"},{"en":"clientele","zh":"客户群，顾客","note":"80 to 90 percent of our clientele；词表未收","rel":"—"},{"en":"palate","zh":"口味，味觉","note":"a remarkable shift in local palates；词表未收","rel":"—"},{"en":"convergence","zh":"融合，汇聚","note":"a fascinating convergence；converge 未收，整词超纲","rel":"—"},{"en":"cater","zh":"迎合，满足需要","note":"cater to local tastes；词表未收，cater to 固定搭配必背","rel":"—"},{"en":"exceptional","zh":"卓越的，格外的","note":"sourcing exceptional ingredients；exception 在表 #145，但形容词未收","rel":"—"},{"en":"carnival","zh":"狂欢节，嘉年华","note":"Italian food and wine carnivals；词表未收","rel":"—"},{"en":"ham","zh":"火腿","note":"Spanish ham-tasting master classes；词表未收","rel":"—"},{"en":"John Liu / Scarpetta Trattoria / Napoli","zh":"约翰·刘／餐厅名／那不勒斯","note":"人名、餐厅名、地名专名，认识即可","rel":"—"},{"en":"Shanghai / Global Taste in Shanghai","zh":"上海／环球美食在上海","note":"地名、活动名专名","rel":"—"}]}]}]</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var listEl = document.getElementById('list');
+  var provsEl = document.getElementById('provs');
+  var qEl = document.getElementById('q');
+  var hitEl = document.getElementById('hit');
+  var cur = 0;
+  var query = '';
+
+  var AMP = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' };
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return AMP[c]; }); }
+  function inline(s){
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\x60([^\x60]+)\x60/g, '<code>$1</code>');
+  }
+  function hi(html, q){
+    if(!q) return html;
+    return html.split(/(<[^>]+>)/g).map(function(seg){
+      if(seg.charAt(0) === '<') return seg;
+      var i = seg.toLowerCase().indexOf(q.toLowerCase());
+      if(i < 0) return seg;
+      return seg.slice(0,i) + '<mark>' + seg.slice(i, i + q.length) + '</mark>' + seg.slice(i + q.length);
+    }).join('');
+  }
+  function relFilled(rel){ return !!rel && rel !== '—'; }
+  function relTag(rel){
+    if(!relFilled(rel)) return '';
+    var isDup = rel.indexOf('〔重〕') > -1;
+    return '<span class="tag ' + (isDup ? 'dup' : 'half') + '">' + (isDup ? '〔重〕' : '〔半重〕') + '</span>';
+  }
+  function relText(rel){
+    var t = (rel || '').replace(/〔重〕|〔半重〕/g, '').replace(/^[；;\s]+/, '').trim();
+    return /^[—–-]+$/.test(t) ? '' : t;
+  }
+  function noteOf(obj){
+    var extra = relText(obj.rel);
+    if(!extra) return obj.note || '';
+    return obj.note ? obj.note + '（' + extra + '）' : extra;
+  }
+  function match(text, q){ return !q || text.toLowerCase().indexOf(q.toLowerCase()) > -1; }
+
+  function row(item, q, cls){
+    var hay = [item.en, item.zh, item.pos, item.note, relText(item.rel)].join(' ');
+    if(!match(hay, q)) return '';
+    var num = item.num ? '<span class="num">#' + esc(item.num) + '</span>' : '';
+    return '<li class="row ' + (cls || '') + '">' +
+      '<div class="en">' + hi(inline(item.en), q) + num + relTag(item.rel) + '</div>' +
+      '<div class="zh">' + hi(inline(item.zh || item.pos || ''), q) + '</div>' +
+      '<div class="note">' + hi(inline(noteOf(item)), q) + '</div>' +
+    '</li>';
+  }
+
+  function btitle(title, total, open){
+    var isOpen = open !== false;
+    return '<button class="btitle" type="button" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+      '<span>' + title + '</span>' +
+      (total === '' || total == null ? '' : '<span class="cnt">' + total + '</span>') +
+      '<span class="chev">▾</span></button>';
+  }
+  function block(title, total, rows, open){
+    if(!rows.length) return '';
+    var on = open !== false;
+    return '<section class="blk' + (on ? ' open' : '') + '">' + btitle(title, total, on) +
+      '<ul class="rows">' + rows.join('') + '</ul></section>';
+  }
+  // 原文默认收起（用户要求：先看短语，需要时再展开上下文）
+  function blockRaw(title, inner){
+    if(!inner) return '';
+    return '<section class="blk">' + btitle(title, '', false) +
+      '<div class="blkbody">' + inner + '</div></section>';
+  }
+
+  function yearCard(y, idx, provName, showProv){
+    var tr = (y.translations || []).map(function(x){ return row(x, query, 'trans'); }).filter(Boolean);
+    var ph = y.phrases.map(function(x){ return row(x, query, ''); }).filter(Boolean);
+    var wd = y.words.map(function(x){ return row(x, query, 'words'); }).filter(Boolean);
+    var ex = y.extra.map(function(x){ return row(x, query, 'extra'); }).filter(Boolean);
+    var n = tr.length + ph.length + wd.length + ex.length;
+    if(query && !n) return { html: '', n: 0 };
+    var open = query ? true : idx === 0;
+    var sum = (y.translations || []).length + ' 译句 · ' + y.phrases.length + ' 短语 · ' + y.words.length + ' 词' +
+      (y.extra.length ? ' · ' + y.extra.length + ' 超纲' : '');
+    return {
+      n: n,
+      html: '<article class="year glass' + (open ? ' open' : '') + '">' +
+        '<button class="head" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<span class="yy">' + esc(y.year) + '</span>' +
+          '<span class="yt">' + esc(y.type) + '</span>' +
+          '<span class="yr">' + esc(y.span) + ' 题</span>' +
+          (showProv ? '<span class="pv">' + esc(provName) + '</span>' : '') +
+          '<span class="sum">' + sum + '</span>' +
+          '<span class="chev">▾</span>' +
+        '</button>' +
+        '<div class="body">' +
+          (y.intro ? '<p class="intro">' + hi(inline(y.intro), query) + '</p>' : '') +
+          blockRaw('原文（四篇）', y.passage
+            ? '<p class="passage">' + hi(inline(y.passage.replace(/\n/g, ' ')), query) + '</p>'
+            : '') +
+          block('重点难句翻译', tr.length || (y.translations || []).length, tr, true) +
+          block('常考短语', ph.length || y.phrases.length, ph, !!query) +
+          block('大纲内重难点词', wd.length || y.words.length, wd, !!query) +
+          block('超纲词', ex.length || y.extra.length, ex, !!query) +
+        '</div>' +
+      '</article>'
+    };
+  }
+
+  function render(){
+    var total = 0;
+    var html = '';
+    if(query){
+      DATA.forEach(function(pr){
+        pr.years.forEach(function(y, i){
+          var r = yearCard(y, i, pr.province, true);
+          if(r.n){ total += r.n; html += r.html; }
+        });
+      });
+    } else if(DATA[cur]){
+      html = DATA[cur].years.map(function(y, i){
+        var r = yearCard(y, i, DATA[cur].province, false);
+        total += r.n;
+        return r.html;
+      }).join('');
+    }
+    listEl.innerHTML = html ||
+      '<div class="glass empty">' + (query ? '没有匹配「' + esc(query) + '」的条目' : '暂无数据') + '</div>';
+    hitEl.textContent = query ? (total + ' 条匹配') : '';
+    renderProvHead(total);
+  }
+
+  // 事件委托 + 手风琴：同一张卡片里同时只开一个小节；展开某个年份时收掉其它年份
+  function setOpen(el, on){
+    if(!el) return;
+    el.classList.toggle('open', on);
+    var t = el.querySelector('.btitle, .head');
+    if(t) t.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  listEl.addEventListener('click', function(ev){
+    var btn = ev.target && ev.target.closest ? ev.target.closest('.btitle, .year>.head') : null;
+    if(!btn || !listEl.contains(btn)) return;
+    var box = btn.parentNode;
+    var wasOpen = box.classList.contains('open');
+    if(btn.classList.contains('btitle')){
+      var card = box.closest ? box.closest('.year') : null;
+      if(card){
+        card.querySelectorAll('.blk').forEach(function(b){ setOpen(b, false); });
+      }
+      setOpen(box, !wasOpen);
+    } else {
+      if(wasOpen){ setOpen(box, false); return; }
+      listEl.querySelectorAll('.year').forEach(function(y){ setOpen(y, false); });
+      setOpen(box, true);
+    }
+  });
+
+  // 预览面板里页面常被塞进 iframe / 带 sandbox，改 URL 会抛 SecurityError，
+  // 所以切换动作里先渲染、再「尽力」更新地址，并且整段包 try。
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch(e){ embedded = true; }
+
+  function syncHash(){
+    if(embedded) return;
+    try { history.replaceState(null, '', '#' + encodeURIComponent(DATA[cur].province)); } catch(e){}
+  }
+
+  var provHeadEl = document.getElementById('provhead');
+  function renderProvHead(total){
+    if(!provHeadEl) return;
+    if(query){
+      provHeadEl.innerHTML = '<b>全部省份</b><span class="sep">/</span><span class="muted">搜索「' +
+        esc(query) + '」共 ' + (total || 0) + ' 条命中，已跨省合并显示</span>';
+      return;
+    }
+    var pr = DATA[cur];
+    if(!pr){ provHeadEl.innerHTML = ''; return; }
+    var tr = 0, ph = 0, wd = 0, ex = 0;
+    pr.years.forEach(function(y){ tr += (y.translations || []).length; ph += y.phrases.length; wd += y.words.length; ex += y.extra.length; });
+    provHeadEl.innerHTML = '<b>' + esc(pr.province) + '</b><span class="sep">/</span>' +
+      '<span>' + pr.years.length + ' 年真题</span><span class="sep">·</span>' +
+      '<span>' + tr + ' 句翻译</span><span class="sep">·</span>' +
+      '<span>' + ph + ' 条短语</span><span class="sep">·</span>' +
+      '<span>' + wd + ' 个大纲内词</span>' +
+      (ex ? '<span class="sep">·</span><span>' + ex + ' 个超纲词</span>' : '');
+  }
+
+  function scrollToContent(){
+    var bar = document.querySelector('.bar');
+    var head = document.getElementById('provhead');
+    if(!head) return;
+    var target = head.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 6;
+    window.scrollTo({ top: Math.max(target, 0), behavior: 'smooth' });
+  }
+
+  function buildProvs(){
+    provsEl.innerHTML = DATA.map(function(p, i){
+      return '<button type="button" role="tab" aria-current="' + (i === cur) + '" data-i="' + i + '">' +
+        esc(p.province) + '<span class="n">' + p.years.length + '</span></button>';
+    }).join('');
+    provsEl.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        cur = Number(b.dataset.i);
+        qEl.value = '';
+        query = '';
+        provsEl.querySelectorAll('button').forEach(function(x){
+          x.setAttribute('aria-current', String(x === b));
+        });
+        render();
+        syncHash();
+        try { scrollToContent(); } catch(e){}
+        try { provsEl.scrollLeft = 0; } catch(e){}
+      });
+    });
+  }
+
+  qEl.addEventListener('input', function(){
+    query = qEl.value.trim();
+    render();
+  });
+
+  (function initFromHash(){
+    try {
+      var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+      if(!h) return;
+      var idx = DATA.findIndex(function(p){ return p.province === h; });
+      if(idx > -1) cur = idx;
+    } catch(e){}
+  })();
+
+  buildProvs();
+  render();
+})();
+</script>
+</body>
+</html>

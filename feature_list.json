@@ -443,13 +443,23 @@
     },
     {
       "id": "feat-051",
-      "name": "真题短语提炼：河南 2026 阅读理解（1–20，四篇）",
-      "description": "在 真题短语提炼/河南.md 追加 1.8 节，按四段结构整理 2026 年阅读理解四篇（抱树疗法 / 吴淼 WFP 志愿 / 饭卡手机与双刃剑 / 上海环球美食），含完整原文与重点难句翻译、常考短语、大纲内重难点词（带 4449 词表序号）、超纲词；同步重新生成 public/tools/phrase-digest.html 站点。",
+      "name": "真题阅读理解提炼：河南 2026 阅读（1–20，四篇）独立站点",
+      "description": "新建独立的「真题阅读理解提炼」可持续累积站点：内容源 真题阅读提炼/河南.md、生成脚本 scripts/build-reading-digest.mjs、产物 public/tools/reading-digest.html，并在首页与背诵页加可访问按钮。此前误把阅读内容补进「真题短语提炼」站点，本次按用户要求撤回，完形站点恢复纯完形。",
       "dependencies": [
         "feat-050"
       ],
       "status": "done",
-      "evidence": "2026-12-14：用户明确只指定「河南 2026 阅读」，未授权任何其它省/年份，做完即停，未扫描或推进其它年份。数据源：题库 article/英语真题Word/河南专升本英语历年真题（2015-2026年）.docx 段 32–552 的阅读理解部分——题库只给题目+解析定位句、无全文，故全文取自公开回忆版（库课网校 m.kuke99.com、微信公众号「Mr. liu 这个号」2026-03-27、中公教育 2026-03-23），与题库 20 题定位句逐条核对。20 题答案串 C A B A D / D C D A B / C D B A C / B B A B D 与公开版完全一致，无冲突。三处题库定位句比回忆版通顺按题库定稿并在文档注明（searching for things, pores / wouldn't realize it / a move to showcase ... rich and diverse）；回忆版明显笔误（school a lunch card、so she upset stomach）按原样保留并注明。整理结果：常考短语 74 条 / 大纲内重难点词 128 个（释义与序号逐条取自 4449 词表原文，monitoring 按原形 monitor #2285 判大纲内）/ 超纲词 48 个（hug、greenery、heartfelt、immunity、oxytocin、bark、texture、pore、veins、magical、Spanish、Bolivia、La Paz、WFP、landslide、rainfall、mobilization、photojournalism、chopsticks、upset stomach、canteen、tutorial、browser、QR code、Xiaohongshu、WeChat、reminder、innovator、patent、dining、cuisine、premier、culinary、showcase、fusion、intersection、restaurateur、gastronomic、expatriate、clientele、palate、convergence、cater、exceptional、carnival、ham 及专名）。重点翻译：四篇各挑 4–5 个长难句给参考译文。跨节引用：19 条〔重〕/〔半重〕全部脚本校验有效（0 问题），其中 interview〔重〕陕西 1.2.3。章节编号：1.8 直接追加，既有 1.1~1.7（2014–2020）未改；不新建同省文件。站点同步：node scripts/build-phrase-digest.mjs → 2 省 / 10 年 / 374 短语 / 594 词 / 120 超纲（160.8KB）；站点内嵌数据实测 1.8 解析为「2026 / 阅读理解 / 1–20 / 74 短语 / 128 词 / 48 超纲」。验证：python 脚本逐条校验 1.8 节 128 个词表序号与释义（monitoring 一项按派生原形处理）、超纲词逐词确认不在词表、跨节引用 19 条 0 无效引用；npx tsc --noEmit exit 0；npm run build exit 0。"
+      "evidence": "2026-12-14：用户明确「不是补充，而是新开一个 HTML」，新站点做可持续累积、撤回完形站点的阅读 1.8 节、放 public/tools/ 并在主站加入口按钮。撤回：真题短语提炼/河南.md 删除 1.8 节（回到 917 行、1.1~1.7 完形），node scripts/build-phrase-digest.mjs 恢复为 2 省/9 年/300 短语/466 词/72 超纲（123.6KB）。新内容源：真题阅读提炼/河南.md，节号 # 1.1 2026 年·阅读理解（1–20），五段结构 .1 原文（四篇）/ .2 重点难句翻译 18 句 / .3 常考短语 74 / .4 大纲内词 128（序号取自 4449 词表）/ .5 超纲词 48；跨节引用改为「完形河南/完形陕西 + 节号」前缀以免与阅读站点节号混淆。生成脚本 scripts/build-reading-digest.mjs 仿 build-phrase-digest.mjs 改造：解析 1.x.1~5、新增 translations 字段与统计、UI 增加「重点难句翻译」块并默认展开，题号单位显示「题」。产物 public/tools/reading-digest.html（1 省/1 年/18 译句/74 短语/128 词/48 超纲，62.3KB）。入口：HomePage.tsx banner-sub-links 加「真题阅读理解提炼·分省速查」，RecitePage.tsx rct-head-side 加「阅读提炼」按钮（新增 ScrollText 图标）。验证：npx tsc --noEmit exit 0；python 脚本校验 128 词条序号 0 问题、超纲词逐词确认、引用格式正确（唯一提示为说明行文字误报）；playwright 实测 390px 无横向溢出（sw=cw=390）、年份卡显示「2026 阅读理解 1–20 题 18 译句·74 短语·128 词·48 超纲」、展开后五块计数 0/18/74/128/48 正确、搜索 oxytocin 命中 4 条、console 仅 favicon 404。"
+    },
+    {
+      "id": "feat-052",
+      "name": "撤回阅读内容对完形站点的补充，恢复纯完形",
+      "description": "删除 真题短语提炼/河南.md 的 1.8 阅读节并重新生成 phrase-digest.html，使完形短语站点恢复为纯完形填空（2014–2020）。",
+      "dependencies": [
+        "feat-051"
+      ],
+      "status": "done",
+      "evidence": "2026-12-14：删除 真题短语提炼/河南.md 的 1.8 节（回到 917 行），node scripts/build-phrase-digest.mjs 重新生成 → 2 省/9 年/300 短语/466 词/72 超纲（123.6KB），与补充前提交状态一致。阅读内容全部迁移到独立站点（见 feat-051）。"
     }
   ]
 }

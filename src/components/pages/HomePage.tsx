@@ -162,6 +162,14 @@ export default function HomePage() {
             >
               真题短语提炼·分省速查 <ArrowUpRight size={14} />
             </a>
+            <a
+              className="banner-sub-link"
+              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/tools/reading-digest.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              真题阅读理解提炼·分省速查 <ArrowUpRight size={14} />
+            </a>
           </div>
         </div>
         <a className="btn primary" href={hrefFor('/recite')}>

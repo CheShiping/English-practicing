@@ -678,3 +678,15 @@
 - 站点重新生成：`2 省 / 10 年 / 374 短语 / 594 词 / 120 超纲`（160.8KB）；站点内嵌数据实测 1.8 解析正确（2026 / 阅读理解 / 1–20 / 74/128/48）。
 - 验证：128 词条序号与释义逐条比对词表（monitoring 按原形 monitor #2285 判大纲内）；超纲词逐词确认不在词表；跨节引用 19 条全部有效（0 问题）；`npx tsc --noEmit` 与 `npm run build` 均通过。
 - `feature_list.json` 追加 feat-051（依赖 feat-050，status done）。
+
+## 2026-12-14 独立站点：真题阅读理解提炼（feat-051/052）
+
+- 用户澄清：不是把河南2026阅读补充进「真题短语提炼」站点，而是**新开一个可持续累积的阅读理解提炼站点**；撤回完形站点的阅读 1.8 节；放 public/tools/ 并在主站加入口按钮。
+- 撤回：真题短语提炼/河南.md 删除 1.8 节（回到 917 行），build-phrase-digest 恢复为 2 省/9 年/300 短语/466 词/72 超纲（纯完形）。
+- 新内容源 `真题阅读提炼/河南.md`：`# 1.1 2026 年·阅读理解（1–20）`，五段结构（原文四篇 / 重点难句翻译 18 / 常考短语 74 / 大纲内词 128 / 超纲词 48）。跨站引用统一改为「完形河南/完形陕西 + 节号」前缀。
+- 新脚本 `scripts/build-reading-digest.mjs`（仿 phrase 脚本，加 translations 字段、翻译块默认展开、题号单位「题」）→ `public/tools/reading-digest.html`（62.3KB）。
+- 入口：首页 banner-sub-links 与背诵页 rct-head-side 各加一个按钮（RecitePage 新增 ScrollText 图标）。
+- 验证：tsc exit 0；128 词条序号 0 问题、超纲逐词确认、引用格式正确；playwright 390px 无横向溢出、五块计数 0/18/74/128/48、搜索命中正常、console 仅 favicon 404。
+- feature_list：feat-051 改为独立站点、追加 feat-052 记录撤回。
+
+**待办提醒**：阅读理解提炼以后只做用户明确指定的省份/年份，往 `真题阅读提炼/<省份>.md` 逐年累积，跑 `node scripts/build-reading-digest.mjs` 同步站点；不要写回完形站点。
