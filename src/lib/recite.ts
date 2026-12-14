@@ -4,7 +4,7 @@ import { KEYS } from '@/lib/storage';
 import { readJson, writeJson } from '@/lib/storage';
 import { escapeRegExp, todayKey } from '@/lib/utils';
 
-export type ReciteCat = 'phrase' | 'noun' | 'discrim' | 'fixed' | 'exam';
+export type ReciteCat = 'phrase' | 'noun' | 'discrim' | 'fixed' | 'classmate' | 'exam';
 
 export interface ReciteItem {
   id: string;
@@ -38,6 +38,7 @@ export const CAT_META: { key: ReciteCat; label: string; note: string }[] = [
   { key: 'noun', label: '名词辨析', note: '按语义场分组，考“同场挑最贴切”' },
   { key: 'discrim', label: '词汇辨析', note: '四词一组，考“想到该用哪个”' },
   { key: 'fixed', label: '固定搭配', note: '介词与动宾搭配，考“顺手”' },
+  { key: 'classmate', label: '同学分类', note: '同学总结：形容词 / 动词短语 / 非谓语 / 连词介词' },
   { key: 'exam', label: '真题包含的辨析题', note: '各省专升本真题，英→中 / 中→英两种形式' },
 ];
 
@@ -99,14 +100,16 @@ export function loadRecite(): Promise<ReciteData> {
   return Promise.all([
     load('recite.json'),
     load('exam-recite.json').catch(() => null), // 旧构建产物可以没有真题分类
-  ]).then(([main, exam]) => {
-    if (!exam) return main;
+    load('classmate-recite.json').catch(() => null), // 旧构建产物可以没有同学分类
+  ]).then(([main, exam, classmate]) => {
+    const extras = [exam, classmate].filter((e): e is ReciteData => Boolean(e));
+    if (!extras.length) return main;
     return {
       generatedAt: main.generatedAt,
-      total: main.total + exam.total,
-      counts: { ...main.counts, ...exam.counts },
-      groups: [...main.groups, ...exam.groups],
-      items: [...main.items, ...exam.items],
+      total: main.total + extras.reduce((n, e) => n + e.total, 0),
+      counts: extras.reduce((acc, e) => ({ ...acc, ...e.counts }), { ...main.counts }),
+      groups: [...main.groups, ...extras.flatMap((e) => e.groups)],
+      items: [...main.items, ...extras.flatMap((e) => e.items)],
     };
   });
 }

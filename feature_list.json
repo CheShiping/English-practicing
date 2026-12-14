@@ -470,6 +470,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-14：用户明确只指定「2025 河南阅读」，未授权其它年份。数据源：题库 docx 段 1301–1822 阅读部分只给题目+定位句、无全文，全文取自库课 2025 河南专升本公共英语真题回忆版 PDF（oss.kuke99.com，2025-03-27），PyMuPDF 提取 14 页。答案核对：题库 20 题答案串与回忆版官方参考答案完全一致——1–5 C A D B A / 6–10 D C C A B / 11–15 C B C D D / 16–20 B D D A A。四篇题材：①AI 陪伴宠物 Boo Boo；②国潮 Guochao/红包/山西文旅借《黑神话：悟空》；③西班牙游客 Francisco Lopez 的免签 China Travel；④一带一路绿色发展与中斐气候合作。整理结果：原文四篇 + 重点难句翻译 15 句 / 常考短语 52 条 / 大纲内重难点词 199 个 / 超纲词 39 个。章节编号：2025 早于 2026，按年份递增插入最前成为 1.1，2026 节整体重编号 1.1→1.2（含 1.1.1~1.1.5 → 1.2.1~1.2.5），2026 节内「完形河南 1.1.3」等跨站引用保持不变。校验修正：初稿有 14 处词表序号错填（meet/need/significantly/market/foreign/receive/revenue/official/data/face/climate/change/threat/air），已按 4449 词表原文逐一改正；notable/inbound/year-on-year 三个词词表未收，已从大纲内词表移入超纲词表；5 处跨节引用（integrate/provide/due to/exchange）目标不实，改为「—」。最终校验：python 脚本 199 词条序号与释义 0 问题、39 超纲词无整词在表误判、67 条跨节引用 0 无效。站点：node scripts/build-reading-digest.mjs → 1 省 / 2 年 / 33 译句 / 126 短语 / 327 词 / 87 超纲（105.1KB）；内嵌数据实测 2025=15/52/199/39、2026=18/74/128/48。playwright 实测 390px 无横向溢出（sw=cw=390）、年份卡顺序 2025→2026、2025 卡默认展开且五块计数 0/15/52/199/39 正确、搜索 companionship 命中 8 条、console 仅 favicon 404。"
+    },
+    {
+      "id": "feat-054",
+      "name": "背诵页新增「同学分类」+ 收集册同步 + 移动端头部适配",
+      "description": "按 article/同学总结搭配汇总.txt 新增第 6 个背诵分类 classmate（同学分类，144 条 / 13 组），内容源 JSON + 独立管线 + loadRecite 合并；词条收集册自动多出同学分类册；背诵页头部把金币与连续天数移到「词块街机」标题右侧，四个工具链接行允许换行，修复移动端横向溢出。",
+      "dependencies": [
+        "feat-053"
+      ],
+      "status": "done",
+      "evidence": "2026-12-14：内容源 src/data/classmate-recite.source.json（按 txt 四部分+子小节分 13 组：形容词 9 / come 7 / live 2 / 其他高频动词短语 8 / 只接 doing 32 / to do 与 doing 意义不同 10 / 只接 to do 17 / 其他固定句型 17 / 介词短语 25 / 连词 6 / 介词基本用法 5 / 动词搭配 4 / 语法提示 2，共 144 条）。node scripts/build-classmate-recite.mjs → public/data/classmate-recite.json（144 条 / 13 组）；package.json content 链追加该脚本。recite.ts：ReciteCat 加 classmate、CAT_META 加「同学分类」、loadRecite 三文件合并（旧构建缺失自动降级）。同义条目（come across/come upon、allow/permit、on account of/due to/because of、prefer/would rather、get/have sb do 系列、regret/be sorry 系列）用 twin 标记互相排除出干扰项，实测 144 题选项无重复、同义不撞题。RecitePage 头部：金币/天数移入 rct-title-row（词块街机右侧），rct-head-side 只留 4 个工具链接并 flex-wrap；recite.css 加 rct-title-row/rct-title-side，收集册 tabs 改 auto-fit minmax(150px,1fr) 容纳 6 册，640px 下缩 pills 与 page-head 间距。playwright 390px 实测：设置页 sw=cw=390 无溢出、标题右侧显示金币/天数、分类卡含「同学分类 144 条」、收集册 6 个 tab（同学分类 0/144）且 13 组与 txt 分类一致、仅选同学分类开局第一题 principal（形容词组）选项干净；收集册/答题页均无横向溢出。npx tsc --noEmit 通过；npm run build 通过。"
     }
   ]
 }

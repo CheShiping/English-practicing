@@ -35,6 +35,9 @@
 | `scripts/extract-exam-discrimination.py` | 一次性工具：只读解析真题 docx，抽出辨析类单选 → `src/data/exam-discrimination.source.json` |
 | `src/data/exam-discrimination.source.json` | 真题辨析词内容源（题源、四个选项词与中文释义） |
 | `scripts/build-exam-recite.mjs` | 真题辨析游戏管线：内容源 → `public/data/exam-recite.json`（每个词两种题面） |
+| `article/同学总结搭配汇总.txt` | 同学分类原始素材（四部分：形容词 / 动词短语 / 非谓语动词 / 连词介词），不进内容管线 |
+| `src/data/classmate-recite.source.json` | 同学分类内容源：按 txt 四部分 + 子小节分 13 组，每条 front/back/tip，`twin` 标记同义条目 |
+| `scripts/build-classmate-recite.mjs` | 同学分类管线：内容源 → `public/data/classmate-recite.json`（144 条英→中题面） |
 | `非谓语用法分类-to do与doing.md` | 非谓语闯关唯一内容源：三类表格「词条 / 提示 / 规则 / 题库例句 / 题号」 |
 | `scripts/build-nonfinite.mjs` | 非谓语管线：解析上述 md + `practice.json` 的答案 → `public/data/nonfinite.json` |
 | `src/data/answers/*.json` | 阅读题答案、解析、原文依据；`danxuan.json` 为单选练习答案与考点；`cloze-*.json` 为完型逐空答案与解析 |
@@ -45,6 +48,7 @@
 | `public/data/cloze.json` | 完型填空题库（生成产物，按需 fetch） |
 | `public/data/nonfinite.json` | 非谓语闯关题库（生成产物，按需 fetch） |
 | `public/data/exam-recite.json` | 真题辨析速记题库（生成产物，按需 fetch） |
+| `public/data/classmate-recite.json` | 同学分类题库（生成产物，按需 fetch） |
 | `public/dict/` | 离线词典块（生成产物，勿手改） |
 | `真题短语提炼/<省份>.md` | 真题重难点短语/词汇提炼文档：一省一文档、逐年累积；纯交付物，不进内容管线 |
 | `scripts/build-phrase-digest.mjs` | 短语提炼站点管线：解析上述 md → `public/tools/phrase-digest.html`（自包含单页，蓝色主题/白底/玻璃拟态/移动端适配） |
@@ -67,6 +71,7 @@
 - **完型标注**：复用阅读器的批注存储（`moread.annotations.v1`），`articleId` 用 `cloze:<篇 id>`，偏移以整段 `blocks` 文本为坐标、空格按 `___N___` 宽度计；渲染时按空格胶囊切段，注意一条标注会被切成多段，小圆点只在标注末尾输出一次。
 - **非谓语闯关**：只改根目录 `非谓语用法分类-to do与doing.md` 的三个一级章节（1.1 只接 to / 1.2 只接 doing / 1.3 两者都可）与五列表格，然后跑 `npm run content` 生成 `public/data/nonfinite.json`；题号必须能在 `practice.json` 中找到（答案由管线按字母取回），同一词条不能跨类重复，否则管线报错。
 - **真题辨析速记**：重抽真题用 `python scripts/extract-exam-discrimination.py`（只读 docx，生成 `src/data/exam-discrimination.source.json`），再跑 `npm run content` 生成 `public/data/exam-recite.json`；新分类 `exam` 独立于原有四类，每个词自动生成英→中 / 中→英两种题面，中文释义取自本地词典与真题解析。选项保留各自拼写（adopt / adopted / adopting 分开收录），只合并完全相同的拼写；双空选项用 `；` 拆开；收集册按拼写去重，同一拼写的英→中与中→英共用一张卡与点亮档，搜索只匹配词条与释义。
+- **同学分类（feat-054）**：内容源 `src/data/classmate-recite.source.json`（整理自 `article/同学总结搭配汇总.txt`），跑 `npm run content` 生成 `public/data/classmate-recite.json`；新分类 `classmate`（CAT_META 显示「同学分类」）挂在 `recite.ts` 的 `loadRecite()` 里与 exam 并列合并，旧构建产物缺失时自动降级。分组按 txt 四部分 + 子小节共 13 组；同义条目（如 due to / because of / on account of）用 `twin` 字段标记，生成干扰项时互相排除，避免同义选项同题出现。改内容只改 source JSON 再跑脚本，不要手改生成产物。
 - **真题短语提炼**：写在仓库根目录 `真题短语提炼/<省份>.md`，**一省一文档、文档内逐年累积**（新整理的年份往下接，不要给同省建第二个文件）。每节结构固定：`# 1.x <年份> 年 · <题型>（题号）` → `## 1.x.1 原文（答案已填入）` / `## 1.x.2 重难点短语（英中对照）` / `## 1.x.3 大纲内重难点词` / `## 1.x.4 超纲词`。**不要放进 `article/`**：`build-content.mjs` 会把 `article/` 顶层 md 当文章源，放进去会污染文章管线。
 - **短语站点**：改完任何 `<省份>.md` 后跑 `node scripts/build-phrase-digest.mjs`，重新生成 `public/tools/phrase-digest.html`；不要手改该 HTML。页面把四类小节解析成数据内嵌，按 `## 1.x.1~4` 的小节序号识别类型，新省份/新年份只要按格式写 md 就会自动出现；`与已提取内容的关系` 列会被识别成 `〔重〕`/`〔半重〕` 角标。
 - **md 与站点必须同步（用户明确要求）**：一次提炼交付包含两份产物——`真题短语提炼/<省份>.md` 与重新生成的 `public/tools/phrase-digest.html`。只改 md、不跑生成脚本视为未完成；提交时两者一起进同一个 commit。
@@ -105,7 +110,7 @@
 ## 范围边界
 
 - **一次只做一个功能**：从 `feature_list.json` 挑一个 `in-progress`，或首个依赖已满足的 `not-started` 功能。
-- **不改生成物**：`src/data/articles.generated.json`、`src/data/grammar.generated.json`、`public/data/practice.json`、`public/data/exam-recite.json`、`public/dict/`、`.next/`、`out/`、`node_modules/`。
+- **不改生成物**：`src/data/articles.generated.json`、`src/data/grammar.generated.json`、`public/data/practice.json`、`public/data/exam-recite.json`、`public/data/classmate-recite.json`、`public/dict/`、`.next/`、`out/`、`node_modules/`。
 - **不回滚用户改动**：已有的未提交修改可能属于用户，只做加法或明确要求的修改。
 - **架构/需求不清**：先查 `README.md` 与 `src/lib/types.ts`；仍不明确就问用户。
 - **范围模糊**：回到 `feature_list.json` 的完成定义收敛。

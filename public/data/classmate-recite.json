@@ -1,0 +1,2560 @@
+{
+  "generatedAt": "2026-12-14T07:41:40.134Z",
+  "total": 144,
+  "counts": {
+    "classmate": 144
+  },
+  "groups": [
+    {
+      "id": "cls-adj",
+      "cat": "classmate",
+      "label": "1. 形容词及形容词短语",
+      "count": 9
+    },
+    {
+      "id": "cls-v-come",
+      "cat": "classmate",
+      "label": "2. come 相关短语",
+      "count": 7
+    },
+    {
+      "id": "cls-v-live",
+      "cat": "classmate",
+      "label": "3. live 相关短语",
+      "count": 2
+    },
+    {
+      "id": "cls-v-other",
+      "cat": "classmate",
+      "label": "4. 其他高频动词短语",
+      "count": 8
+    },
+    {
+      "id": "cls-nf-doing",
+      "cat": "classmate",
+      "label": "5. 只接动名词（doing）",
+      "count": 32
+    },
+    {
+      "id": "cls-nf-both",
+      "cat": "classmate",
+      "label": "6. to do 与 doing 意义不同",
+      "count": 10
+    },
+    {
+      "id": "cls-nf-todo",
+      "cat": "classmate",
+      "label": "7. 只接不定式（to do）",
+      "count": 17
+    },
+    {
+      "id": "cls-nf-sent",
+      "cat": "classmate",
+      "label": "8. 其他固定句型",
+      "count": 17
+    },
+    {
+      "id": "cls-prep",
+      "cat": "classmate",
+      "label": "9. 介词短语",
+      "count": 25
+    },
+    {
+      "id": "cls-conj",
+      "cat": "classmate",
+      "label": "10. 连词及连接短语",
+      "count": 6
+    },
+    {
+      "id": "cls-prep-base",
+      "cat": "classmate",
+      "label": "11. 介词基本用法",
+      "count": 5
+    },
+    {
+      "id": "cls-verb",
+      "cat": "classmate",
+      "label": "12. 动词搭配",
+      "count": 4
+    },
+    {
+      "id": "cls-grammar",
+      "cat": "classmate",
+      "label": "13. 语法提示",
+      "count": 2
+    }
+  ],
+  "items": [
+    {
+      "id": "cls-adj-01",
+      "cat": "classmate",
+      "group": "cls-adj",
+      "groupLabel": "1. 形容词及形容词短语",
+      "kind": "en2cn",
+      "front": "principal",
+      "back": "adj. 最重要的，主要的",
+      "short": "adj. 最重要的",
+      "tip": "n. 校长；本金。易混：principle n. 原则，原理（拼写只差一个字母）",
+      "distractors": [
+        "adj. 微妙的",
+        "adj. 清楚的",
+        "adj. 遥远的"
+      ],
+      "answerShort": "adj. 最重要的"
+    },
+    {
+      "id": "cls-adj-02",
+      "cat": "classmate",
+      "group": "cls-adj",
+      "groupLabel": "1. 形容词及形容词短语",
+      "kind": "en2cn",
+      "front": "delicate",
+      "back": "adj. 微妙的，棘手的；灵敏的",
+      "short": "adj. 微妙的",
+      "tip": "",
+      "distractors": [
+        "adj. 最重要的",
+        "adj. 清楚的",
+        "adj. 遥远的"
+      ],
+      "answerShort": "adj. 微妙的"
+    },
+    {
+      "id": "cls-adj-03",
+      "cat": "classmate",
+      "group": "cls-adj",
+      "groupLabel": "1. 形容词及形容词短语",
+      "kind": "en2cn",
+      "front": "distinct",
+      "back": "adj. 清楚的，明显的；截然不同的",
+      "short": "adj. 清楚的",
+      "tip": "",
+      "distractors": [
+        "adj. 最重要的",
+        "adj. 微妙的",
+        "adj. 遥远的"
+      ],
+      "answerShort": "adj. 清楚的"
+    },
+    {
+      "id": "cls-adj-04",
+      "cat": "classmate",
+      "group": "cls-adj",
+      "groupLabel": "1. 形容词及形容词短语",
+      "kind": "en2cn",
+      "front": "distant",
+      "back": "adj. 遥远的；（时间上）久远的",
+      "short": "adj. 遥远的",
+      "tip": "",
+      "distractors": [
+        "adj. 最重要的",
+        "adj. 微妙的",
+        "adj. 清楚的"
+      ],
+      "answerShort": "adj. 遥远的"
+    },
+    {
+      "id": "cls-adj-05",
+      "cat": "classmate",
+      "group": "cls-adj",
+      "groupLabel": "1. 形容词及形容词短语",
+      "kind": "en2cn",
+      "front": "downward",
+      "back": "adj. 向下的；adv. 向下地",
+      "short": "adj. 向下的",
+      "tip": "",
+      "distractors": [
+        "adj. 最重要的",
+        "adj. 微妙的",
+        "adj. 清楚的"
+      ],
+      "answerShort": "adj. 向下的"
+    },
+    {
+      "id": "cls-adj-06",
+      "cat": "classmate",
+      "group": "cls-adj",
+      "groupLabel": "1. 形容词及形容词短语",
+      "kind": "en2cn",
+      "front": "be economical of / with sth.",
+      "back": "节约……；节省……",
+      "short": "节约……",
+      "tip": "with 更常用",
+      "distractors": [
+        "adj. 最重要的",
+        "adj. 微妙的",
+        "adj. 清楚的"
+      ],
+      "answerShort": "节约……"
+    },
+    {
+      "id": "cls-adj-07",
+      "cat": "classmate",
+      "group": "cls-adj",
+      "groupLabel": "1. 形容词及形容词短语",
+      "kind": "en2cn",
+      "front": "be responsible to sb. for sth.",
+      "back": "对某人负责某事（向某人负责）",
+      "short": "对某人负责某事（向某人负责）",
+      "tip": "to 后接人（向谁负责），for 后接事（对什么负责）。例：He is responsible to the manager for the sales. 对比：be responsible for sth. 对某事负责（只说明负责的事）",
+      "distractors": [
+        "adj. 最重要的",
+        "adj. 微妙的",
+        "adj. 清楚的"
+      ],
+      "answerShort": "对某人负责某事（向某人负责）"
+    },
+    {
+      "id": "cls-adj-08",
+      "cat": "classmate",
+      "group": "cls-adj",
+      "groupLabel": "1. 形容词及形容词短语",
+      "kind": "en2cn",
+      "front": "be resistant to sth.",
+      "back": "对……有抵抗力；抵抗……",
+      "short": "对……有抵抗力",
+      "tip": "",
+      "distractors": [
+        "adj. 最重要的",
+        "adj. 微妙的",
+        "adj. 清楚的"
+      ],
+      "answerShort": "对……有抵抗力"
+    },
+    {
+      "id": "cls-adj-09",
+      "cat": "classmate",
+      "group": "cls-adj",
+      "groupLabel": "1. 形容词及形容词短语",
+      "kind": "en2cn",
+      "front": "contrary to",
+      "back": "与……相反；违反",
+      "short": "与……相反",
+      "tip": "对比：on the contrary 恰恰相反（作状语）",
+      "distractors": [
+        "adj. 最重要的",
+        "adj. 微妙的",
+        "adj. 清楚的"
+      ],
+      "answerShort": "与……相反"
+    },
+    {
+      "id": "cls-v-come-01",
+      "cat": "classmate",
+      "group": "cls-v-come",
+      "groupLabel": "2. come 相关短语",
+      "kind": "en2cn",
+      "front": "come across",
+      "back": "偶然遇见；偶然发现",
+      "short": "偶然遇见",
+      "tip": "辨析：come across / come upon / run into 均可表示“偶然遇见”，其中 come upon 较书面",
+      "twin": "encounter",
+      "distractors": [
+        "走近",
+        "共计",
+        "提出"
+      ],
+      "answerShort": "偶然遇见"
+    },
+    {
+      "id": "cls-v-come-02",
+      "cat": "classmate",
+      "group": "cls-v-come",
+      "groupLabel": "2. come 相关短语",
+      "kind": "en2cn",
+      "front": "come up",
+      "back": "走近；发生；出现；（被）提出",
+      "short": "走近",
+      "tip": "例：The question came up at the meeting.",
+      "distractors": [
+        "偶然遇见",
+        "共计",
+        "提出"
+      ],
+      "answerShort": "走近"
+    },
+    {
+      "id": "cls-v-come-03",
+      "cat": "classmate",
+      "group": "cls-v-come",
+      "groupLabel": "2. come 相关短语",
+      "kind": "en2cn",
+      "front": "come to",
+      "back": "共计；达到；苏醒",
+      "short": "共计",
+      "tip": "例：The bill came to 200 yuan. / He came to after ten minutes.",
+      "distractors": [
+        "偶然遇见",
+        "走近",
+        "提出"
+      ],
+      "answerShort": "共计"
+    },
+    {
+      "id": "cls-v-come-04",
+      "cat": "classmate",
+      "group": "cls-v-come",
+      "groupLabel": "2. come 相关短语",
+      "kind": "en2cn",
+      "front": "come up with",
+      "back": "提出；想出（答案、办法）；拿出（一笔钱）",
+      "short": "提出",
+      "tip": "例：He came up with a good idea.",
+      "distractors": [
+        "偶然遇见",
+        "走近",
+        "共计"
+      ],
+      "answerShort": "提出"
+    },
+    {
+      "id": "cls-v-come-05",
+      "cat": "classmate",
+      "group": "cls-v-come",
+      "groupLabel": "2. come 相关短语",
+      "kind": "en2cn",
+      "front": "come into",
+      "back": "继承，得到（遗产）；开始进入（某种状态）",
+      "short": "继承，得到（遗产）",
+      "tip": "例：She came into a large fortune when her uncle died. 拓展：come into use 开始使用；come into being 产生，形成",
+      "distractors": [
+        "偶然遇见",
+        "走近",
+        "共计"
+      ],
+      "answerShort": "继承，得到（遗产）"
+    },
+    {
+      "id": "cls-v-come-06",
+      "cat": "classmate",
+      "group": "cls-v-come",
+      "groupLabel": "2. come 相关短语",
+      "kind": "en2cn",
+      "front": "come upon",
+      "back": "偶然遇见；偶然发现",
+      "short": "偶然遇见",
+      "tip": "例：I came upon an old friend in the street.",
+      "twin": "encounter",
+      "distractors": [
+        "走近",
+        "共计",
+        "提出"
+      ],
+      "answerShort": "偶然遇见"
+    },
+    {
+      "id": "cls-v-come-07",
+      "cat": "classmate",
+      "group": "cls-v-come",
+      "groupLabel": "2. come 相关短语",
+      "kind": "en2cn",
+      "front": "come through",
+      "back": "（重病、危机后）康复；安然度过",
+      "short": "（重病、危机后）康复",
+      "tip": "例：He came through the operation successfully.",
+      "distractors": [
+        "偶然遇见",
+        "走近",
+        "共计"
+      ],
+      "answerShort": "（重病、危机后）康复"
+    },
+    {
+      "id": "cls-v-live-01",
+      "cat": "classmate",
+      "group": "cls-v-live",
+      "groupLabel": "3. live 相关短语",
+      "kind": "en2cn",
+      "front": "live up to",
+      "back": "达到；符合；不辜负（期望）",
+      "short": "达到",
+      "tip": "例：He worked hard to live up to his parents' expectations.",
+      "distractors": [
+        "经历",
+        "adj. 最重要的",
+        "adj. 微妙的"
+      ],
+      "answerShort": "达到"
+    },
+    {
+      "id": "cls-v-live-02",
+      "cat": "classmate",
+      "group": "cls-v-live",
+      "groupLabel": "3. live 相关短语",
+      "kind": "en2cn",
+      "front": "live through",
+      "back": "经历；度过（困难时期）",
+      "short": "经历",
+      "tip": "例：She lived through two world wars.",
+      "distractors": [
+        "达到",
+        "adj. 最重要的",
+        "adj. 微妙的"
+      ],
+      "answerShort": "经历"
+    },
+    {
+      "id": "cls-v-other-01",
+      "cat": "classmate",
+      "group": "cls-v-other",
+      "groupLabel": "4. 其他高频动词短语",
+      "kind": "en2cn",
+      "front": "take advantage of",
+      "back": "利用；占……的便宜",
+      "short": "利用",
+      "tip": "例：We should take advantage of the fine weather.",
+      "distractors": [
+        "容忍",
+        "用A代替B（A 是替代者",
+        "可以接近、使用"
+      ],
+      "answerShort": "利用"
+    },
+    {
+      "id": "cls-v-other-02",
+      "cat": "classmate",
+      "group": "cls-v-other",
+      "groupLabel": "4. 其他高频动词短语",
+      "kind": "en2cn",
+      "front": "put up with",
+      "back": "容忍；忍受",
+      "short": "容忍",
+      "tip": "例：I can't put up with the noise any longer. 辨析：put up with 侧重“忍受（人或行为）”；bear、stand 也可表示忍受，语气更书面",
+      "distractors": [
+        "利用",
+        "用A代替B（A 是替代者",
+        "可以接近、使用"
+      ],
+      "answerShort": "容忍"
+    },
+    {
+      "id": "cls-v-other-03",
+      "cat": "classmate",
+      "group": "cls-v-other",
+      "groupLabel": "4. 其他高频动词短语",
+      "kind": "en2cn",
+      "front": "substitute A for B",
+      "back": "用A代替B（A 是替代者，B 是被替代者）",
+      "short": "用A代替B（A 是替代者",
+      "tip": "例：You can substitute oil for butter. = You can replace butter with oil. 对比：substitute for sb./sth. 代替某人/某物",
+      "distractors": [
+        "利用",
+        "容忍",
+        "可以接近、使用"
+      ],
+      "answerShort": "用A代替B（A 是替代者"
+    },
+    {
+      "id": "cls-v-other-04",
+      "cat": "classmate",
+      "group": "cls-v-other",
+      "groupLabel": "4. 其他高频动词短语",
+      "kind": "en2cn",
+      "front": "have access to sth.",
+      "back": "可以接近、使用；有接触……的机会",
+      "short": "可以接近、使用",
+      "tip": "例：Students must have access to good resources.",
+      "distractors": [
+        "利用",
+        "容忍",
+        "用A代替B（A 是替代者"
+      ],
+      "answerShort": "可以接近、使用"
+    },
+    {
+      "id": "cls-v-other-05",
+      "cat": "classmate",
+      "group": "cls-v-other",
+      "groupLabel": "4. 其他高频动词短语",
+      "kind": "en2cn",
+      "front": "prevent sb./sth. from doing sth.",
+      "back": "阻止某人/某物做某事",
+      "short": "阻止某人/某物做某事",
+      "tip": "例：The heavy rain prevented us from going out. 注意：主动语态中 from 可以省略；变为被动时 from 必须保留",
+      "distractors": [
+        "利用",
+        "容忍",
+        "用A代替B（A 是替代者"
+      ],
+      "answerShort": "阻止某人/某物做某事"
+    },
+    {
+      "id": "cls-v-other-06",
+      "cat": "classmate",
+      "group": "cls-v-other",
+      "groupLabel": "4. 其他高频动词短语",
+      "kind": "en2cn",
+      "front": "set up",
+      "back": "建立，设立；搭起",
+      "short": "建立，设立",
+      "tip": "例：They set up a company last year. 辨析：set up 建立（组织、机构）；put up 搭起、张贴；build up 逐步建立、增强",
+      "distractors": [
+        "利用",
+        "容忍",
+        "用A代替B（A 是替代者"
+      ],
+      "answerShort": "建立，设立"
+    },
+    {
+      "id": "cls-v-other-07",
+      "cat": "classmate",
+      "group": "cls-v-other",
+      "groupLabel": "4. 其他高频动词短语",
+      "kind": "en2cn",
+      "front": "adapt to",
+      "back": "（使）适应",
+      "short": "（使）适应",
+      "tip": "例：Freshmen soon adapt to college life. 对比：adapt sth. for sth. 把……改编为……；be adapted from 改编自……",
+      "distractors": [
+        "利用",
+        "容忍",
+        "用A代替B（A 是替代者"
+      ],
+      "answerShort": "（使）适应"
+    },
+    {
+      "id": "cls-v-other-08",
+      "cat": "classmate",
+      "group": "cls-v-other",
+      "groupLabel": "4. 其他高频动词短语",
+      "kind": "en2cn",
+      "front": "get to",
+      "back": "到达；开始做（某事）",
+      "short": "到达",
+      "tip": "例：We got to the station at six. 注意：后接 home、here、there 等副词时省略 to，如 get home",
+      "distractors": [
+        "利用",
+        "容忍",
+        "用A代替B（A 是替代者"
+      ],
+      "answerShort": "到达"
+    },
+    {
+      "id": "cls-nf-doing-01",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "suggest doing sth.",
+      "back": "建议做某事",
+      "short": "建议做某事",
+      "tip": "",
+      "distractors": [
+        "建议某人做某事",
+        "介意做某事",
+        "完成做某事"
+      ],
+      "answerShort": "建议做某事"
+    },
+    {
+      "id": "cls-nf-doing-02",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "suggest sb.'s doing sth.",
+      "back": "建议某人做某事",
+      "short": "建议某人做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "介意做某事",
+        "完成做某事"
+      ],
+      "answerShort": "建议某人做某事"
+    },
+    {
+      "id": "cls-nf-doing-03",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "mind doing sth.",
+      "back": "介意做某事",
+      "short": "介意做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "完成做某事"
+      ],
+      "answerShort": "介意做某事"
+    },
+    {
+      "id": "cls-nf-doing-04",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "finish doing sth.",
+      "back": "完成做某事",
+      "short": "完成做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "完成做某事"
+    },
+    {
+      "id": "cls-nf-doing-05",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "imagine doing sth.",
+      "back": "想象做某事",
+      "short": "想象做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "想象做某事"
+    },
+    {
+      "id": "cls-nf-doing-06",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "avoid doing sth.",
+      "back": "避免做某事",
+      "short": "避免做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "避免做某事"
+    },
+    {
+      "id": "cls-nf-doing-07",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "consider doing sth.",
+      "back": "考虑做某事",
+      "short": "考虑做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "考虑做某事"
+    },
+    {
+      "id": "cls-nf-doing-08",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "appreciate doing sth.",
+      "back": "感激做某事；欣赏做某事",
+      "short": "感激做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "感激做某事"
+    },
+    {
+      "id": "cls-nf-doing-09",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "practice doing sth.",
+      "back": "练习做某事",
+      "short": "练习做某事",
+      "tip": "英式拼写 practise",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "练习做某事"
+    },
+    {
+      "id": "cls-nf-doing-10",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "allow doing sth.",
+      "back": "允许做某事",
+      "short": "允许做某事",
+      "tip": "",
+      "twin": "allow-doing",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "允许做某事"
+    },
+    {
+      "id": "cls-nf-doing-11",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "allow sb. to do sth.",
+      "back": "允许某人做某事",
+      "short": "允许某人做某事",
+      "tip": "",
+      "twin": "allow-sb",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "允许某人做某事"
+    },
+    {
+      "id": "cls-nf-doing-12",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "permit doing sth.",
+      "back": "允许做某事",
+      "short": "允许做某事",
+      "tip": "",
+      "twin": "allow-doing",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "允许做某事"
+    },
+    {
+      "id": "cls-nf-doing-13",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "permit sb. to do sth.",
+      "back": "允许某人做某事",
+      "short": "允许某人做某事",
+      "tip": "",
+      "twin": "allow-sb",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "允许某人做某事"
+    },
+    {
+      "id": "cls-nf-doing-14",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "deny doing sth.",
+      "back": "否认做过某事",
+      "short": "否认做过某事",
+      "tip": "易错：deny 后不接 to do；“拒绝做某事”用 refuse to do sth.",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "否认做过某事"
+    },
+    {
+      "id": "cls-nf-doing-15",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "escape doing sth.",
+      "back": "逃脱、避免做某事",
+      "short": "逃脱、避免做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "逃脱、避免做某事"
+    },
+    {
+      "id": "cls-nf-doing-16",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "be busy doing sth.",
+      "back": "忙于做某事",
+      "short": "忙于做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "忙于做某事"
+    },
+    {
+      "id": "cls-nf-doing-17",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "be capable of doing sth.",
+      "back": "有能力做某事",
+      "short": "有能力做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "有能力做某事"
+    },
+    {
+      "id": "cls-nf-doing-18",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "be devoted to doing sth.",
+      "back": "致力于做某事；献身于做某事",
+      "short": "致力于做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "致力于做某事"
+    },
+    {
+      "id": "cls-nf-doing-19",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "devote sth. to doing sth.",
+      "back": "把……奉献给、用于做某事",
+      "short": "把……奉献给、用于做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "把……奉献给、用于做某事"
+    },
+    {
+      "id": "cls-nf-doing-20",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "have objection to doing sth.",
+      "back": "反对做某事",
+      "short": "反对做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "反对做某事"
+    },
+    {
+      "id": "cls-nf-doing-21",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "spend time (in) doing sth.",
+      "back": "花时间做某事",
+      "short": "花时间做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "花时间做某事"
+    },
+    {
+      "id": "cls-nf-doing-22",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "have difficulty / trouble / problem (in) doing sth.",
+      "back": "做某事有困难",
+      "short": "做某事有困难",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "做某事有困难"
+    },
+    {
+      "id": "cls-nf-doing-23",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "It is no good / no use doing sth.",
+      "back": "做某事没有用",
+      "short": "做某事没有用",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "做某事没有用"
+    },
+    {
+      "id": "cls-nf-doing-24",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "There is no point in doing sth.",
+      "back": "做某事没有意义",
+      "short": "做某事没有意义",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "做某事没有意义"
+    },
+    {
+      "id": "cls-nf-doing-25",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "feel like doing sth.",
+      "back": "想要做某事",
+      "short": "想要做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "想要做某事"
+    },
+    {
+      "id": "cls-nf-doing-26",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "can't help doing sth.",
+      "back": "情不自禁做某事",
+      "short": "情不自禁做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "情不自禁做某事"
+    },
+    {
+      "id": "cls-nf-doing-27",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "can't help (to) do sth.",
+      "back": "不能帮助做某事",
+      "short": "不能帮助做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "不能帮助做某事"
+    },
+    {
+      "id": "cls-nf-doing-28",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "can't / couldn't help but do sth.",
+      "back": "只能做某事",
+      "short": "只能做某事",
+      "tip": "= cannot but do sth. = can / could do nothing but do sth. 注意：“前有 do 后无 to”——but 前有实义动词 do 时，but 后省略 to",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "只能做某事"
+    },
+    {
+      "id": "cls-nf-doing-29",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "catch sb. doing sth.",
+      "back": "撞见、发现某人正在做某事",
+      "short": "撞见、发现某人正在做某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "撞见、发现某人正在做某事"
+    },
+    {
+      "id": "cls-nf-doing-30",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "get sb. doing sth.",
+      "back": "使某人一直做某事",
+      "short": "使某人一直做某事",
+      "tip": "",
+      "twin": "sb-doing",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "使某人一直做某事"
+    },
+    {
+      "id": "cls-nf-doing-31",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "intimidate sb. into doing sth.",
+      "back": "恐吓某人做某事",
+      "short": "恐吓某人做某事",
+      "tip": "into 为介词，后接动名词",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "恐吓某人做某事"
+    },
+    {
+      "id": "cls-nf-doing-32",
+      "cat": "classmate",
+      "group": "cls-nf-doing",
+      "groupLabel": "5. 只接动名词（doing）",
+      "kind": "en2cn",
+      "front": "keep sb. informed of sth.",
+      "back": "使某人了解某事；随时告知某人某事",
+      "short": "使某人了解某事",
+      "tip": "",
+      "distractors": [
+        "建议做某事",
+        "建议某人做某事",
+        "介意做某事"
+      ],
+      "answerShort": "使某人了解某事"
+    },
+    {
+      "id": "cls-nf-both-01",
+      "cat": "classmate",
+      "group": "cls-nf-both",
+      "groupLabel": "6. to do 与 doing 意义不同",
+      "kind": "en2cn",
+      "front": "forget to do sth.",
+      "back": "忘记要做某事（事情未做）",
+      "short": "忘记要做某事（事情未做）",
+      "tip": "",
+      "distractors": [
+        "忘记做过某事（事情已做）",
+        "遗憾、抱歉要做某事",
+        "后悔做过某事"
+      ],
+      "answerShort": "忘记要做某事（事情未做）"
+    },
+    {
+      "id": "cls-nf-both-02",
+      "cat": "classmate",
+      "group": "cls-nf-both",
+      "groupLabel": "6. to do 与 doing 意义不同",
+      "kind": "en2cn",
+      "front": "forget doing sth.",
+      "back": "忘记做过某事（事情已做）",
+      "short": "忘记做过某事（事情已做）",
+      "tip": "",
+      "distractors": [
+        "忘记要做某事（事情未做）",
+        "遗憾、抱歉要做某事",
+        "后悔做过某事"
+      ],
+      "answerShort": "忘记做过某事（事情已做）"
+    },
+    {
+      "id": "cls-nf-both-03",
+      "cat": "classmate",
+      "group": "cls-nf-both",
+      "groupLabel": "6. to do 与 doing 意义不同",
+      "kind": "en2cn",
+      "front": "regret to do sth.",
+      "back": "遗憾、抱歉要做某事",
+      "short": "遗憾、抱歉要做某事",
+      "tip": "对将要说或做的事",
+      "twin": "sorry-todo",
+      "distractors": [
+        "忘记要做某事（事情未做）",
+        "忘记做过某事（事情已做）",
+        "后悔做过某事"
+      ],
+      "answerShort": "遗憾、抱歉要做某事"
+    },
+    {
+      "id": "cls-nf-both-04",
+      "cat": "classmate",
+      "group": "cls-nf-both",
+      "groupLabel": "6. to do 与 doing 意义不同",
+      "kind": "en2cn",
+      "front": "regret doing sth.",
+      "back": "后悔做过某事",
+      "short": "后悔做过某事",
+      "tip": "",
+      "twin": "sorry-doing",
+      "distractors": [
+        "忘记要做某事（事情未做）",
+        "忘记做过某事（事情已做）",
+        "遗憾、抱歉要做某事"
+      ],
+      "answerShort": "后悔做过某事"
+    },
+    {
+      "id": "cls-nf-both-05",
+      "cat": "classmate",
+      "group": "cls-nf-both",
+      "groupLabel": "6. to do 与 doing 意义不同",
+      "kind": "en2cn",
+      "front": "try to do sth.",
+      "back": "努力、设法做某事",
+      "short": "努力、设法做某事",
+      "tip": "",
+      "distractors": [
+        "忘记要做某事（事情未做）",
+        "忘记做过某事（事情已做）",
+        "遗憾、抱歉要做某事"
+      ],
+      "answerShort": "努力、设法做某事"
+    },
+    {
+      "id": "cls-nf-both-06",
+      "cat": "classmate",
+      "group": "cls-nf-both",
+      "groupLabel": "6. to do 与 doing 意义不同",
+      "kind": "en2cn",
+      "front": "try doing sth.",
+      "back": "尝试做某事",
+      "short": "尝试做某事",
+      "tip": "",
+      "distractors": [
+        "忘记要做某事（事情未做）",
+        "忘记做过某事（事情已做）",
+        "遗憾、抱歉要做某事"
+      ],
+      "answerShort": "尝试做某事"
+    },
+    {
+      "id": "cls-nf-both-07",
+      "cat": "classmate",
+      "group": "cls-nf-both",
+      "groupLabel": "6. to do 与 doing 意义不同",
+      "kind": "en2cn",
+      "front": "prefer doing A to doing B",
+      "back": "比起B更喜欢做A",
+      "short": "比起B更喜欢做A",
+      "tip": "A、B 可以是名词或动名词；to 是介词，后面接名词或 doing。例：I prefer tea to coffee. / I prefer staying at home to going out.",
+      "distractors": [
+        "忘记要做某事（事情未做）",
+        "忘记做过某事（事情已做）",
+        "遗憾、抱歉要做某事"
+      ],
+      "answerShort": "比起B更喜欢做A"
+    },
+    {
+      "id": "cls-nf-both-08",
+      "cat": "classmate",
+      "group": "cls-nf-both",
+      "groupLabel": "6. to do 与 doing 意义不同",
+      "kind": "en2cn",
+      "front": "prefer to do A rather than do B",
+      "back": "宁愿做A而不愿做B",
+      "short": "宁愿做A而不愿做B",
+      "tip": "",
+      "twin": "rather",
+      "distractors": [
+        "忘记要做某事（事情未做）",
+        "忘记做过某事（事情已做）",
+        "遗憾、抱歉要做某事"
+      ],
+      "answerShort": "宁愿做A而不愿做B"
+    },
+    {
+      "id": "cls-nf-both-09",
+      "cat": "classmate",
+      "group": "cls-nf-both",
+      "groupLabel": "6. to do 与 doing 意义不同",
+      "kind": "en2cn",
+      "front": "would rather do A than do B",
+      "back": "宁愿做A而不愿做B",
+      "short": "宁愿做A而不愿做B",
+      "tip": "",
+      "twin": "rather",
+      "distractors": [
+        "忘记要做某事（事情未做）",
+        "忘记做过某事（事情已做）",
+        "遗憾、抱歉要做某事"
+      ],
+      "answerShort": "宁愿做A而不愿做B"
+    },
+    {
+      "id": "cls-nf-both-10",
+      "cat": "classmate",
+      "group": "cls-nf-both",
+      "groupLabel": "6. to do 与 doing 意义不同",
+      "kind": "en2cn",
+      "front": "want / need / require + doing",
+      "back": "需要被……",
+      "short": "需要被……",
+      "tip": "主语是“物”；doing 用主动形式表被动，相当于 want / need / require + to be done。例：The bike wants repairing. = The bike wants to be repaired. / The room needs cleaning. = The room needs to be cleaned.",
+      "distractors": [
+        "忘记要做某事（事情未做）",
+        "忘记做过某事（事情已做）",
+        "遗憾、抱歉要做某事"
+      ],
+      "answerShort": "需要被……"
+    },
+    {
+      "id": "cls-nf-todo-01",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "manage to do sth.",
+      "back": "设法做成某事",
+      "short": "设法做成某事",
+      "tip": "",
+      "distractors": [
+        "未能做成某事",
+        "拒绝做某事",
+        "假装做某事"
+      ],
+      "answerShort": "设法做成某事"
+    },
+    {
+      "id": "cls-nf-todo-02",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "fail to do sth.",
+      "back": "未能做成某事",
+      "short": "未能做成某事",
+      "tip": "",
+      "distractors": [
+        "设法做成某事",
+        "拒绝做某事",
+        "假装做某事"
+      ],
+      "answerShort": "未能做成某事"
+    },
+    {
+      "id": "cls-nf-todo-03",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "refuse to do sth.",
+      "back": "拒绝做某事",
+      "short": "拒绝做某事",
+      "tip": "",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "假装做某事"
+      ],
+      "answerShort": "拒绝做某事"
+    },
+    {
+      "id": "cls-nf-todo-04",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "pretend to do sth.",
+      "back": "假装做某事",
+      "short": "假装做某事",
+      "tip": "",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "假装做某事"
+    },
+    {
+      "id": "cls-nf-todo-05",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "ask sb. to do sth.",
+      "back": "请、要求某人做某事",
+      "short": "请、要求某人做某事",
+      "tip": "",
+      "twin": "sb-do",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "请、要求某人做某事"
+    },
+    {
+      "id": "cls-nf-todo-06",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "persuade sb. to do sth.",
+      "back": "说服某人做某事",
+      "short": "说服某人做某事",
+      "tip": "= persuade sb. into doing sth.",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "说服某人做某事"
+    },
+    {
+      "id": "cls-nf-todo-07",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "encourage sb. to do sth.",
+      "back": "鼓励某人做某事",
+      "short": "鼓励某人做某事",
+      "tip": "",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "鼓励某人做某事"
+    },
+    {
+      "id": "cls-nf-todo-08",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "warn sb. to do sth.",
+      "back": "警告、提醒某人做某事",
+      "short": "警告、提醒某人做某事",
+      "tip": "",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "警告、提醒某人做某事"
+    },
+    {
+      "id": "cls-nf-todo-09",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "arrange for sb. to do sth.",
+      "back": "安排某人做某事",
+      "short": "安排某人做某事",
+      "tip": "",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "安排某人做某事"
+    },
+    {
+      "id": "cls-nf-todo-10",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "get sb. to do sth.",
+      "back": "让某人做某事",
+      "short": "让某人做某事",
+      "tip": "",
+      "twin": "sb-do",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "让某人做某事"
+    },
+    {
+      "id": "cls-nf-todo-11",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "can't wait to do sth.",
+      "back": "迫不及待做某事",
+      "short": "迫不及待做某事",
+      "tip": "",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "迫不及待做某事"
+    },
+    {
+      "id": "cls-nf-todo-12",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "have no desire to do sth.",
+      "back": "不想做某事",
+      "short": "不想做某事",
+      "tip": "",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "不想做某事"
+    },
+    {
+      "id": "cls-nf-todo-13",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "be supposed to do sth.",
+      "back": "理应做某事",
+      "short": "理应做某事",
+      "tip": "",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "理应做某事"
+    },
+    {
+      "id": "cls-nf-todo-14",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "be sorry to do sth.",
+      "back": "对要做、正在做的事感到遗憾或抱歉",
+      "short": "对要做、正在做的事感到遗憾或抱歉",
+      "tip": "",
+      "twin": "sorry-todo",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "对要做、正在做的事感到遗憾或抱歉"
+    },
+    {
+      "id": "cls-nf-todo-15",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "be sorry for doing sth.",
+      "back": "为做过的事道歉、后悔",
+      "short": "为做过的事道歉、后悔",
+      "tip": "",
+      "twin": "sorry-doing",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "为做过的事道歉、后悔"
+    },
+    {
+      "id": "cls-nf-todo-16",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "had better (not) do sth.",
+      "back": "最好（不）做某事",
+      "short": "最好（不）做某事",
+      "tip": "",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "最好（不）做某事"
+    },
+    {
+      "id": "cls-nf-todo-17",
+      "cat": "classmate",
+      "group": "cls-nf-todo",
+      "groupLabel": "7. 只接不定式（to do）",
+      "kind": "en2cn",
+      "front": "sb./sth. is said / reported / believed + to do",
+      "back": "据说、据报道、据信……",
+      "short": "据说、据报道、据信……",
+      "tip": "按不定式形式判断时间：to do 将要做或正在做（He is said to know the answer.）；to be done 将要被做（The meeting is said to be held next week.）；to have done 已经做了（He is said to have left.）；to have been done 已经被做（The book is said to have been translated.）。注意：be reported to do sth. 据报道……，不是“报道某人做某事”",
+      "distractors": [
+        "设法做成某事",
+        "未能做成某事",
+        "拒绝做某事"
+      ],
+      "answerShort": "据说、据报道、据信……"
+    },
+    {
+      "id": "cls-nf-sent-01",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "It is + adj. + of sb. to do sth.",
+      "back": "某人做某事真是……",
+      "short": "某人做某事真是……",
+      "tip": "形容词说明“人”的品质、性格时用 of，常用词：kind, nice, clever, foolish, polite, brave, careless。例：It is kind of you to help me. 对比：It is + adj. + for sb. to do sth.——形容词说明“事情”本身的性质时用 for，常用词：difficult, easy, important, necessary, possible。例：It is important for us to learn English well.",
+      "distractors": [
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）",
+        "主动形式表示被动意义"
+      ],
+      "answerShort": "某人做某事真是……"
+    },
+    {
+      "id": "cls-nf-sent-02",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "It is / was + 名词 + to do sth.",
+      "back": "it 作形式主语，真正的主语是后面的不定式",
+      "short": "it 作形式主语",
+      "tip": "例：It is a good habit to get up early.",
+      "distractors": [
+        "某人做某事真是……",
+        "结果却……、竟然……（作结果状语）",
+        "主动形式表示被动意义"
+      ],
+      "answerShort": "it 作形式主语"
+    },
+    {
+      "id": "cls-nf-sent-03",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "only to do / only to be done",
+      "back": "结果却……、竟然……（作结果状语）",
+      "short": "结果却……、竟然……（作结果状语）",
+      "tip": "多含出乎意料、遗憾。例：He hurried to the station, only to find the train had left.",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "主动形式表示被动意义"
+      ],
+      "answerShort": "结果却……、竟然……（作结果状语）"
+    },
+    {
+      "id": "cls-nf-sent-04",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "主语 + be + 形容词 + to do",
+      "back": "主动形式表示被动意义",
+      "short": "主动形式表示被动意义",
+      "tip": "主语是不定式的逻辑宾语，不定式用主动形式。常用词：easy, hard, difficult, comfortable, interesting, pleasant。例：The book is easy to read.（书是被读的，但用 to read）",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "主动形式表示被动意义"
+    },
+    {
+      "id": "cls-nf-sent-05",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "have / has + 宾语 + to do",
+      "back": "主动形式表示被动意义",
+      "short": "主动形式表示被动意义",
+      "tip": "宾语是不定式的逻辑宾语。例：I have a lot of homework to do.",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "主动形式表示被动意义"
+    },
+    {
+      "id": "cls-nf-sent-06",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "There be + 名词 + to do",
+      "back": "主动形式表示被动意义",
+      "short": "主动形式表示被动意义",
+      "tip": "名词是不定式的逻辑宾语。例：There is nothing to worry about.",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "主动形式表示被动意义"
+    },
+    {
+      "id": "cls-nf-sent-07",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "序数词 / 最高级 + 名词 + to do",
+      "back": "用不定式作后置定语",
+      "short": "用不定式作后置定语",
+      "tip": "名词被 the first, the second… 或最高级修饰时。例：He is the first to come.",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "用不定式作后置定语"
+    },
+    {
+      "id": "cls-nf-sent-08",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "使役动词 have / make / let + sb. + do sth.",
+      "back": "让某人做某事（主动语态省略 to）",
+      "short": "让某人做某事（主动语态省略 to）",
+      "tip": "make 变被动时补回 to。例：They made him work late. → He was made to work late. 注意：let 变被动时一般用 be allowed to do sth",
+      "twin": "sb-do",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "让某人做某事（主动语态省略 to）"
+    },
+    {
+      "id": "cls-nf-sent-09",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "have sb. do sth.",
+      "back": "让某人做某事",
+      "short": "让某人做某事",
+      "tip": "宾语是动作执行者（主动）。例：I had him clean the room.",
+      "twin": "sb-do",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "让某人做某事"
+    },
+    {
+      "id": "cls-nf-sent-10",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "have sth. done",
+      "back": "请、让别人做某事（被动）",
+      "short": "请、让别人做某事（被动）",
+      "tip": "宾语是动作承受者。例：I had my hair cut.",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "请、让别人做某事（被动）"
+    },
+    {
+      "id": "cls-nf-sent-11",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "have sb./sth. doing sth.",
+      "back": "让……一直做某事（强调持续、正在进行）",
+      "short": "让……一直做某事（强调持续、正在进行）",
+      "tip": "例：Don't have the water running.",
+      "twin": "sb-doing",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "让……一直做某事（强调持续、正在进行）"
+    },
+    {
+      "id": "cls-nf-sent-12",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "make oneself understood / heard",
+      "back": "使自己被听懂、被听见",
+      "short": "使自己被听懂、被听见",
+      "tip": "oneself 与 done 是被动关系。例：He couldn't make himself understood in English.",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "使自己被听懂、被听见"
+    },
+    {
+      "id": "cls-nf-sent-13",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "get sth. done",
+      "back": "使某事被做（被动）",
+      "short": "使某事被做（被动）",
+      "tip": "宾语是动作承受者。例：I got my bike repaired.",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "使某事被做（被动）"
+    },
+    {
+      "id": "cls-nf-sent-14",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "get sb. to do sth.",
+      "back": "让某人做某事",
+      "short": "让某人做某事",
+      "tip": "宾语是动作执行者（主动）。例：I got him to help me.",
+      "twin": "sb-do",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "让某人做某事"
+    },
+    {
+      "id": "cls-nf-sent-15",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "get sb. doing sth.",
+      "back": "使某人开始、一直做某事",
+      "short": "使某人开始、一直做某事",
+      "tip": "例：The story got us laughing.",
+      "twin": "sb-doing",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "使某人开始、一直做某事"
+    },
+    {
+      "id": "cls-nf-sent-16",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "judging by / from sth.",
+      "back": "根据……判断（作独立成分）",
+      "short": "根据……判断（作独立成分）",
+      "tip": "例：Judging from his accent, he is from the south.",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "根据……判断（作独立成分）"
+    },
+    {
+      "id": "cls-nf-sent-17",
+      "cat": "classmate",
+      "group": "cls-nf-sent",
+      "groupLabel": "8. 其他固定句型",
+      "kind": "en2cn",
+      "front": "sb.'s (not) doing sth.",
+      "back": "动名词复合结构（所有格表示动作的执行者）",
+      "short": "动名词复合结构（所有格表示动作的执行者）",
+      "tip": "动名词前加物主代词或名词所有格，表示动作的执行者；口语可用宾格。例：Would you mind my opening the window? / I don't mind him coming late.",
+      "distractors": [
+        "某人做某事真是……",
+        "it 作形式主语",
+        "结果却……、竟然……（作结果状语）"
+      ],
+      "answerShort": "动名词复合结构（所有格表示动作的执行者）"
+    },
+    {
+      "id": "cls-prep-01",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in the way",
+      "back": "妨碍，挡道",
+      "short": "妨碍，挡道",
+      "tip": "辨析：in a way 在某种程度上；on the way 在途中",
+      "distractors": [
+        "值班，监视",
+        "看得见",
+        "处于危险中，面临风险"
+      ],
+      "answerShort": "妨碍，挡道"
+    },
+    {
+      "id": "cls-prep-02",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "on watch",
+      "back": "值班，监视",
+      "short": "值班，监视",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "看得见",
+        "处于危险中，面临风险"
+      ],
+      "answerShort": "值班，监视"
+    },
+    {
+      "id": "cls-prep-03",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in sight",
+      "back": "看得见",
+      "short": "看得见",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "处于危险中，面临风险"
+      ],
+      "answerShort": "看得见"
+    },
+    {
+      "id": "cls-prep-04",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "on the line",
+      "back": "处于危险中，面临风险",
+      "short": "处于危险中，面临风险",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "处于危险中，面临风险"
+    },
+    {
+      "id": "cls-prep-05",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "on account of",
+      "back": "由于，因为",
+      "short": "由于，因为",
+      "tip": "",
+      "twin": "because-of",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "由于，因为"
+    },
+    {
+      "id": "cls-prep-06",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in response to",
+      "back": "回应，响应",
+      "short": "回应，响应",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "回应，响应"
+    },
+    {
+      "id": "cls-prep-07",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in view of",
+      "back": "考虑到，鉴于",
+      "short": "考虑到，鉴于",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "考虑到，鉴于"
+    },
+    {
+      "id": "cls-prep-08",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "with regard to",
+      "back": "关于，至于",
+      "short": "关于，至于",
+      "tip": "易错：regard 不加 s；in regard to 也可以，不说 with regards to",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "关于，至于"
+    },
+    {
+      "id": "cls-prep-09",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in particular",
+      "back": "特别，尤其",
+      "short": "特别，尤其",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "特别，尤其"
+    },
+    {
+      "id": "cls-prep-10",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in turn",
+      "back": "轮流，依次",
+      "short": "轮流，依次",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "轮流，依次"
+    },
+    {
+      "id": "cls-prep-11",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in charge (of)",
+      "back": "负责，管理",
+      "short": "负责，管理",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "负责，管理"
+    },
+    {
+      "id": "cls-prep-12",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in time",
+      "back": "及时；（最终）迟早",
+      "short": "及时",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "及时"
+    },
+    {
+      "id": "cls-prep-13",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "on purpose",
+      "back": "故意地",
+      "short": "故意地",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "故意地"
+    },
+    {
+      "id": "cls-prep-14",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in all",
+      "back": "总计，总共",
+      "short": "总计，总共",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "总计，总共"
+    },
+    {
+      "id": "cls-prep-15",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "on time",
+      "back": "按时，准时",
+      "short": "按时，准时",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "按时，准时"
+    },
+    {
+      "id": "cls-prep-16",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "after all",
+      "back": "毕竟，终究",
+      "short": "毕竟，终究",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "毕竟，终究"
+    },
+    {
+      "id": "cls-prep-17",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "on board",
+      "back": "在船（飞机、火车）上",
+      "short": "在船（飞机、火车）上",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "在船（飞机、火车）上"
+    },
+    {
+      "id": "cls-prep-18",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "due to",
+      "back": "因为，由于",
+      "short": "因为，由于",
+      "tip": "",
+      "twin": "because-of",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "因为，由于"
+    },
+    {
+      "id": "cls-prep-19",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "except for",
+      "back": "除了……之外",
+      "short": "除了……之外",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "除了……之外"
+    },
+    {
+      "id": "cls-prep-20",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "along with",
+      "back": "和……一起；随着",
+      "short": "和……一起",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "和……一起"
+    },
+    {
+      "id": "cls-prep-21",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "regardless of",
+      "back": "不管，不顾",
+      "short": "不管，不顾",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "不管，不顾"
+    },
+    {
+      "id": "cls-prep-22",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "because of",
+      "back": "因为（后接名词、代词或动名词）",
+      "short": "因为（后接名词、代词或动名词）",
+      "tip": "",
+      "twin": "because-of",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "因为（后接名词、代词或动名词）"
+    },
+    {
+      "id": "cls-prep-23",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in case of",
+      "back": "万一，如果发生",
+      "short": "万一，如果发生",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "万一，如果发生"
+    },
+    {
+      "id": "cls-prep-24",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "in spite of",
+      "back": "尽管",
+      "short": "尽管",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "尽管"
+    },
+    {
+      "id": "cls-prep-25",
+      "cat": "classmate",
+      "group": "cls-prep",
+      "groupLabel": "9. 介词短语",
+      "kind": "en2cn",
+      "front": "instead of",
+      "back": "代替，而不是",
+      "short": "代替，而不是",
+      "tip": "",
+      "distractors": [
+        "妨碍，挡道",
+        "值班，监视",
+        "看得见"
+      ],
+      "answerShort": "代替，而不是"
+    },
+    {
+      "id": "cls-conj-01",
+      "cat": "classmate",
+      "group": "cls-conj",
+      "groupLabel": "10. 连词及连接短语",
+      "kind": "en2cn",
+      "front": "on the contrary",
+      "back": "恰恰相反（作状语）",
+      "short": "恰恰相反（作状语）",
+      "tip": "对比：contrary to 与……相反；违反",
+      "distractors": [
+        "相比之下",
+        "换句话说，换言之",
+        "总而言之"
+      ],
+      "answerShort": "恰恰相反（作状语）"
+    },
+    {
+      "id": "cls-conj-02",
+      "cat": "classmate",
+      "group": "cls-conj",
+      "groupLabel": "10. 连词及连接短语",
+      "kind": "en2cn",
+      "front": "in contrast",
+      "back": "相比之下；与……形成对比",
+      "short": "相比之下",
+      "tip": "",
+      "distractors": [
+        "恰恰相反（作状语）",
+        "换句话说，换言之",
+        "总而言之"
+      ],
+      "answerShort": "相比之下"
+    },
+    {
+      "id": "cls-conj-03",
+      "cat": "classmate",
+      "group": "cls-conj",
+      "groupLabel": "10. 连词及连接短语",
+      "kind": "en2cn",
+      "front": "in other words",
+      "back": "换句话说，换言之",
+      "short": "换句话说，换言之",
+      "tip": "",
+      "distractors": [
+        "恰恰相反（作状语）",
+        "相比之下",
+        "总而言之"
+      ],
+      "answerShort": "换句话说，换言之"
+    },
+    {
+      "id": "cls-conj-04",
+      "cat": "classmate",
+      "group": "cls-conj",
+      "groupLabel": "10. 连词及连接短语",
+      "kind": "en2cn",
+      "front": "all in all",
+      "back": "总而言之",
+      "short": "总而言之",
+      "tip": "",
+      "distractors": [
+        "恰恰相反（作状语）",
+        "相比之下",
+        "换句话说，换言之"
+      ],
+      "answerShort": "总而言之"
+    },
+    {
+      "id": "cls-conj-05",
+      "cat": "classmate",
+      "group": "cls-conj",
+      "groupLabel": "10. 连词及连接短语",
+      "kind": "en2cn",
+      "front": "as a result",
+      "back": "结果，因此",
+      "short": "结果，因此",
+      "tip": "",
+      "distractors": [
+        "恰恰相反（作状语）",
+        "相比之下",
+        "换句话说，换言之"
+      ],
+      "answerShort": "结果，因此"
+    },
+    {
+      "id": "cls-conj-06",
+      "cat": "classmate",
+      "group": "cls-conj",
+      "groupLabel": "10. 连词及连接短语",
+      "kind": "en2cn",
+      "front": "on the other hand",
+      "back": "另一方面",
+      "short": "另一方面",
+      "tip": "",
+      "distractors": [
+        "恰恰相反（作状语）",
+        "相比之下",
+        "换句话说，换言之"
+      ],
+      "answerShort": "另一方面"
+    },
+    {
+      "id": "cls-prep-base-01",
+      "cat": "classmate",
+      "group": "cls-prep-base",
+      "groupLabel": "11. 介词基本用法",
+      "kind": "en2cn",
+      "front": "in",
+      "back": "在……里；在……方面",
+      "short": "在……里",
+      "tip": "",
+      "distractors": [
+        "在两者之间",
+        "在三者及以上之间",
+        "关于"
+      ],
+      "answerShort": "在……里"
+    },
+    {
+      "id": "cls-prep-base-02",
+      "cat": "classmate",
+      "group": "cls-prep-base",
+      "groupLabel": "11. 介词基本用法",
+      "kind": "en2cn",
+      "front": "between",
+      "back": "在两者之间",
+      "short": "在两者之间",
+      "tip": "",
+      "distractors": [
+        "在……里",
+        "在三者及以上之间",
+        "关于"
+      ],
+      "answerShort": "在两者之间"
+    },
+    {
+      "id": "cls-prep-base-03",
+      "cat": "classmate",
+      "group": "cls-prep-base",
+      "groupLabel": "11. 介词基本用法",
+      "kind": "en2cn",
+      "front": "among",
+      "back": "在三者及以上之间",
+      "short": "在三者及以上之间",
+      "tip": "",
+      "distractors": [
+        "在……里",
+        "在两者之间",
+        "关于"
+      ],
+      "answerShort": "在三者及以上之间"
+    },
+    {
+      "id": "cls-prep-base-04",
+      "cat": "classmate",
+      "group": "cls-prep-base",
+      "groupLabel": "11. 介词基本用法",
+      "kind": "en2cn",
+      "front": "on",
+      "back": "关于；在……上",
+      "short": "关于",
+      "tip": "",
+      "distractors": [
+        "在……里",
+        "在两者之间",
+        "在三者及以上之间"
+      ],
+      "answerShort": "关于"
+    },
+    {
+      "id": "cls-prep-base-05",
+      "cat": "classmate",
+      "group": "cls-prep-base",
+      "groupLabel": "11. 介词基本用法",
+      "kind": "en2cn",
+      "front": "be keen on",
+      "back": "热衷于，对……非常喜爱",
+      "short": "热衷于，对……非常喜爱",
+      "tip": "",
+      "distractors": [
+        "在……里",
+        "在两者之间",
+        "在三者及以上之间"
+      ],
+      "answerShort": "热衷于，对……非常喜爱"
+    },
+    {
+      "id": "cls-verb-01",
+      "cat": "classmate",
+      "group": "cls-verb",
+      "groupLabel": "12. 动词搭配",
+      "kind": "en2cn",
+      "front": "convince sb. of sth.",
+      "back": "使某人相信某事",
+      "short": "使某人相信某事",
+      "tip": "",
+      "distractors": [
+        "被……打动",
+        "为某人提供某物",
+        "再住一晚"
+      ],
+      "answerShort": "使某人相信某事"
+    },
+    {
+      "id": "cls-verb-02",
+      "cat": "classmate",
+      "group": "cls-verb",
+      "groupLabel": "12. 动词搭配",
+      "kind": "en2cn",
+      "front": "be struck by",
+      "back": "被……打动",
+      "short": "被……打动",
+      "tip": "",
+      "distractors": [
+        "使某人相信某事",
+        "为某人提供某物",
+        "再住一晚"
+      ],
+      "answerShort": "被……打动"
+    },
+    {
+      "id": "cls-verb-03",
+      "cat": "classmate",
+      "group": "cls-verb",
+      "groupLabel": "12. 动词搭配",
+      "kind": "en2cn",
+      "front": "provide sb. with sth.",
+      "back": "为某人提供某物",
+      "short": "为某人提供某物",
+      "tip": "= provide sth. for sb.",
+      "distractors": [
+        "使某人相信某事",
+        "被……打动",
+        "再住一晚"
+      ],
+      "answerShort": "为某人提供某物"
+    },
+    {
+      "id": "cls-verb-04",
+      "cat": "classmate",
+      "group": "cls-verb",
+      "groupLabel": "12. 动词搭配",
+      "kind": "en2cn",
+      "front": "stay for another night",
+      "back": "再住一晚",
+      "short": "再住一晚",
+      "tip": "",
+      "distractors": [
+        "使某人相信某事",
+        "被……打动",
+        "为某人提供某物"
+      ],
+      "answerShort": "再住一晚"
+    },
+    {
+      "id": "cls-grammar-01",
+      "cat": "classmate",
+      "group": "cls-grammar",
+      "groupLabel": "13. 语法提示",
+      "kind": "en2cn",
+      "front": "按时刻表、日程安排发生的动作",
+      "back": "可用一般现在时表将来",
+      "short": "可用一般现在时表将来",
+      "tip": "例：The train to the airport leaves at 8:00.",
+      "distractors": [
+        "表示“在……之后”",
+        "adj. 最重要的",
+        "adj. 微妙的"
+      ],
+      "answerShort": "可用一般现在时表将来"
+    },
+    {
+      "id": "cls-grammar-02",
+      "cat": "classmate",
+      "group": "cls-grammar",
+      "groupLabel": "13. 语法提示",
+      "kind": "en2cn",
+      "front": "in + 一段时间",
+      "back": "表示“在……之后”，与将来时连用",
+      "short": "表示“在……之后”",
+      "tip": "",
+      "distractors": [
+        "可用一般现在时表将来",
+        "adj. 最重要的",
+        "adj. 微妙的"
+      ],
+      "answerShort": "表示“在……之后”"
+    }
+  ]
+}

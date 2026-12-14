@@ -663,9 +663,19 @@ export default function RecitePage({
         <div className="page-head">
           <div>
             <span className="eyebrow">Vocabulary arcade</span>
-            <h1 className="section-title" style={{ marginTop: 12 }}>
-              词块街机
-            </h1>
+            <div className="rct-title-row">
+              <h1 className="section-title" style={{ marginTop: 12 }}>
+                词块街机
+              </h1>
+              <div className="rct-title-side">
+                <div className="rct-coin">
+                  <Coins size={15} /> {stats?.coins || 0}
+                </div>
+                <div className="rct-streak">
+                  <Flame size={15} /> {streak} 天
+                </div>
+              </div>
+            </div>
             <p className="section-sub">
               连击翻倍、三颗心、三分钟一局。答错的题会在下一局自己找上门，直到你记住为止。
             </p>
@@ -707,12 +717,6 @@ export default function RecitePage({
             >
               <ScrollText size={15} /> 阅读提炼
             </a>
-            <div className="rct-coin">
-              <Coins size={15} /> {stats?.coins || 0}
-            </div>
-            <div className="rct-streak">
-              <Flame size={15} /> {streak} 天
-            </div>
           </div>
         </div>
 

@@ -700,3 +700,13 @@
 - 校验：初稿 14 处序号错填已改（meet→3760、need→3700 等）；notable/inbound/year-on-year 词表未收移入超纲；5 处不实引用改「—」；最终 199 序号 0 问题、39 超纲无误判、67 引用 0 无效。
 - 站点：1 省 / 2 年 / 33 译句 / 126 短语 / 327 词 / 87 超纲（105.1KB）；playwright 390px 无溢出、2025 卡计数 0/15/52/199/39、搜索正常。
 - **经验**：手填词表序号极易错，务必先用脚本查真实序号再写；notable/inbound 这类看似常用其实词表未收，要脚本确认后再定大纲内/超纲。
+
+## 2026-12-14 feat-054：背诵页新增「同学分类」+ 收集册同步 + 移动端头部适配
+
+- 用户要求：按 `article/同学总结搭配汇总.txt` 在「背哪几类」卡片上新增分类，进入内容后按 txt 分类分组；词条收集册同步加「同学分类」册；背诵页移动端把金币与天数移到「词块街机」右边（原来辨析速记/高频统计一行超出屏幕）。
+- 内容源：`src/data/classmate-recite.source.json`，按 txt 四部分 + 子小节分 13 组、144 条（形容词 9 / come 7 / live 2 / 其他高频动词短语 8 / 只接 doing 32 / to do 与 doing 意义不同 10 / 只接 to do 17 / 其他固定句型 17 / 介词短语 25 / 连词及连接短语 6 / 介词基本用法 5 / 动词搭配 4 / 语法提示 2）。txt 原文保留在 `article/同学总结搭配汇总.txt`。
+- 管线：`scripts/build-classmate-recite.mjs` → `public/data/classmate-recite.json`，已加进 `package.json` 的 content 链。`recite.ts`：`ReciteCat` 加 `classmate`，`CAT_META` 插在固定搭配与真题辨析之间（「同学分类」），`loadRecite()` 三文件合并、旧构建缺失时自动降级。
+- 同义条目处理：come across/come upon、allow/permit 系列、on account of/due to/because of、prefer to do A rather than do B/would rather do A than do B、get/have sb do 系列、regret/be sorry 系列等，用 source JSON 的 `twin` 字段标记，干扰项生成时互相排除；脚本还校验每题 4 选项 short 互不重复（144 题全过）。
+- 移动端：`rct-head-side` 里的金币/连续天数移入新增的 `rct-title-row`（`词块街机` 标题右侧），链接行 `flex-wrap` 并在 640px 下缩小 pills 与间距；收集册 tabs 从固定 4 列改 `auto-fit minmax(150px, 1fr)` 容纳 6 册。
+- 验证：`npx tsc --noEmit` 通过；`npm run build` 通过；playwright 390px 实测设置页/收集册/答题页均 `sw=cw=390` 无横向溢出，标题右侧显示金币与天数，分类卡含「同学分类 144 条」，收集册 6 tab、同学分类册 13 组与 txt 分类完全一致，仅选同学分类开局出题正常（principal / 形容词及形容词短语）。
+- `feature_list.json` 追加 feat-054（依赖 feat-053，status done）。
