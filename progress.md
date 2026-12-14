@@ -649,3 +649,14 @@
 - 重复标记：exercise〔重〕河南 1.9.3、widespread〔重〕河南 1.5.3、quick〔重〕河南 1.9.3、require〔重〕河南 1.1.3/1.8.3、health〔重〕河南 1.5.3、individual〔重〕河南 1.10.3、maintain〔重〕河南 1.11.3、busy〔重〕河南 1.7.3、mark〔重〕河南 1.11.3、work〔重〕河南 1.3.3/1.8.3/1.9.3、food〔重〕河南 1.4.3/1.5.3/1.8.3、traditional〔重〕河南 1.3.3、eat〔重〕河南 1.8.3、expert〔重〕河南 1.10.3、benefit〔重〕河南 1.9.3、function〔重〕河南 1.3.3/1.6.3、method〔重〕河南 1.7.3、mind〔重〕河南 1.4.3/1.8.3/1.9.3、practice〔重〕河南 1.9.3、effort〔重〕河南 1.9.3、attention〔重〕河南 1.11.3；短语侧 not only ... but also ... 标〔半重〕河南 1.11.2、capture sb's attention 标〔半重〕河南 1.11.2（draw attention 同义不同词）。
 - **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 14 年 / 438 短语 / 769 词 / 136 超纲`（188.1KB）。
 - 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；`out` 与 `public` 版站点 md5 一致（90b5acd2…）；playwright 实测 390px 无横向溢出、年份顺序 2015~2026、2026 卡内四块计数 27/66/30、默认展开「重难点短语」、同卡手风琴同时只开一块、搜索「朋克养生」命中并自动展开、控制台 0 报错。
+
+## 2026-12-14 真题短语提炼：河南 2014 完形（feat-050）
+
+- 新增：`真题短语提炼/河南.md` 插入 `# 1.1 2014 年 · 完形填空（41–60）`——1.1.1 原文（答案已填入）/ 1.1.2 重难点短语 28 条 / 1.1.3 大纲内重难点词 72 个 / 1.1.4 超纲词 27 个。
+- **重编号**：2014 早于既有 1.1（2015），插到最前后河南原 1.1~1.12 整体 +1 变为 1.2~1.13；陕西.md 两处对河南引用同步改（河南 1.2.2 → 1.3.2，latest / through 两条）。脚本确认无裸编号自引用、其它文件无河南编号引用。
+- 题材：英国国家公园——从「游客只去伦敦」切入，介绍英国 15 座国家公园、Cairngorms 的户外运动与野生动物、Loch Ness 与湖区，最后用湖区交通今昔对比收尾。
+- 数据源：用户直接提供原文、选项、答案串与全文翻译。答案裁决：公开真题三源（答案串 + 逐题精析 + 考点解析）一致，43 空作 A. certainly、49 空作 C. walk，与用户答案串的 43 C. normally、49 A. way 冲突；从语境取公开真题定稿，其余 18 空一致，差异在文档注明。题面笔误 `en mass` → `en masse`、`two hundreds years ago` → `two hundred years ago` 亦注明。
+- 答案串（41–60）：to be found / If / certainly / Created / to / after / popular / Wildlife / walk / above / which / In / attraction / deep / originally / travelling / when / While / transporting / tourists。
+- 超纲词（27）：landscape、geographical、Britain/British、British Isles、Scotland/Scottish、England、London、Cairngorms、Loch Ness、Windermere、Wordsworth、unspoilt、stunning、skiing/ski、pony-trekking、golf、squirrel、salmon/trout/eel、abundance、timber、cruise、metre（词表只收 meter 3643）、enthusiast、ply、formally、deepness、materials/products。
+- **md 与网站同步**：已跑 `node scripts/build-phrase-digest.mjs`，站点更新为 `2 省 / 15 年 / 466 短语 / 841 词 / 163 超纲`（203.8KB）。
+- 验证：`npx tsc --noEmit` exit 0；`npm run build` exit 0；out 与 public 版站点 md5 一致（388ba20f…）；跨节引用逐条校验无效引用 0；playwright 实测 390px 无横向溢出、河南年份顺序 2014~2026、2014 卡内四块计数 28/72/27、四块全展开内容齐全、控制台 0 报错。
