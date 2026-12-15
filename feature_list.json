@@ -482,7 +482,7 @@
       "evidence": "2026-12-14：内容源 src/data/classmate-recite.source.json（按 txt 四部分+子小节分 13 组：形容词 9 / come 7 / live 2 / 其他高频动词短语 8 / 只接 doing 32 / to do 与 doing 意义不同 10 / 只接 to do 17 / 其他固定句型 17 / 介词短语 25 / 连词 6 / 介词基本用法 5 / 动词搭配 4 / 语法提示 2，共 144 条）。node scripts/build-classmate-recite.mjs → public/data/classmate-recite.json（144 条 / 13 组）；package.json content 链追加该脚本。recite.ts：ReciteCat 加 classmate、CAT_META 加「同学分类」、loadRecite 三文件合并（旧构建缺失自动降级）。同义条目（come across/come upon、allow/permit、on account of/due to/because of、prefer/would rather、get/have sb do 系列、regret/be sorry 系列）用 twin 标记互相排除出干扰项，实测 144 题选项无重复、同义不撞题。RecitePage 头部：金币/天数移入 rct-title-row（词块街机右侧），rct-head-side 只留 4 个工具链接并 flex-wrap；recite.css 加 rct-title-row/rct-title-side，收集册 tabs 改 auto-fit minmax(150px,1fr) 容纳 6 册，640px 下缩 pills 与 page-head 间距。playwright 390px 实测：设置页 sw=cw=390 无溢出、标题右侧显示金币/天数、分类卡含「同学分类 144 条」、收集册 6 个 tab（同学分类 0/144）且 13 组与 txt 分类一致、仅选同学分类开局第一题 principal（形容词组）选项干净；收集册/答题页均无横向溢出。npx tsc --noEmit 通过；npm run build 通过。"
     },
     {
-      "id": "feat-051",
+      "id": "feat-055",
       "name": "真题短语提炼：江苏 2018+2019 完形（PDF 扫描版录入）",
       "description": "用户提供 article/英语真题Word/江苏专升本完型.pdf（图片型扫描 PDF），逐页转图人工录入江苏 2018（15 空）与 2019（20 空）两篇完形，新建 真题短语提炼/江苏.md（1.1/1.2 两节，四段结构），答案逐空推导并与公开原版（两篇均为四级经典）核对定稿，超纲判定按 4449 词表，同步重新生成 public/tools/phrase-digest.html。",
       "dependencies": [
