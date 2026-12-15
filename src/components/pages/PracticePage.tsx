@@ -59,6 +59,55 @@ import {
 type Phase = 'loading' | 'setup' | 'quiz' | 'result' | 'error';
 type Drill = 'answer' | 'recite';
 
+// 真题来源标注：省份 + 年份 + 原题号
+function QuestionSource({ q }: { q: PracticeQuestion }) {
+  if (!q.province || !q.year) return null;
+  return (
+    <div className="practice-source-line">
+      <span className="practice-source-badge">{q.province}</span>
+      <span>
+        {q.year} 年真题 · 词汇语法第 {q.num} 题
+      </span>
+    </div>
+  );
+}
+
+// 详细解析：考点 / 正答 / 排除逐条列出（真题题库自带）
+function QuestionExplanation({ q }: { q: PracticeQuestion }) {
+  const hasStructured = Boolean(q.point || q.right || (q.excludes && q.excludes.length));
+  if (!hasStructured) {
+    return q.explanation ? <p className="practice-explanation">{q.explanation}</p> : null;
+  }
+  return (
+    <div className="practice-explanation practice-explanation-rich">
+      {q.point && (
+        <div className="pe-row">
+          <span className="pe-label">考点</span>
+          <span>{q.point}</span>
+        </div>
+      )}
+      {q.right && (
+        <div className="pe-row">
+          <span className="pe-label">正答</span>
+          <span>{q.right}</span>
+        </div>
+      )}
+      {q.excludes && q.excludes.length > 0 && (
+        <div className="pe-row">
+          <span className="pe-label">排除</span>
+          <span className="pe-excludes">
+            {q.excludes.map((x, i) => (
+              <span key={i} className="pe-exclude">
+                {x}
+              </span>
+            ))}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
 interface Paper {
   questions: PracticeQuestion[];
   label: string;
@@ -505,6 +554,7 @@ export default function PracticePage({ tab }: { tab?: 'wrong' | 'marked' }) {
           </div>
 
           <div className="practice-qcard practice-recite-card">
+            <QuestionSource q={q} />
             <p
               className="practice-stem"
               ref={stemRef}
@@ -545,7 +595,7 @@ export default function PracticePage({ tab }: { tab?: 'wrong' | 'marked' }) {
                   <span className="practice-tag sub">{q.sub}</span>
                 </span>
               </div>
-              {q.explanation && <p className="practice-explanation">{q.explanation}</p>}
+              <QuestionExplanation q={q} />
             </div>
           </div>
 
@@ -670,6 +720,7 @@ export default function PracticePage({ tab }: { tab?: 'wrong' | 'marked' }) {
         </div>
 
         <div className="practice-qcard">
+          <QuestionSource q={q} />
           <p
             className="practice-stem"
             ref={stemRef}
@@ -714,7 +765,7 @@ export default function PracticePage({ tab }: { tab?: 'wrong' | 'marked' }) {
                   <span className="practice-tag sub">{q.sub}</span>
                 </span>
               </div>
-              {q.explanation && <p className="practice-explanation">{q.explanation}</p>}
+              <QuestionExplanation q={q} />
             </div>
           )}
         </div>
@@ -874,12 +925,13 @@ export default function PracticePage({ tab }: { tab?: 'wrong' | 'marked' }) {
                       <span className="practice-tag sub">{q.sub}</span>
                     </span>
                   </div>
+                  <QuestionSource q={q} />
                   <p className="practice-stem">{q.stem}</p>
                   <div className="practice-review-answers">
                     <span className="wrong-mine">你的答案：{mine}. {q.options[LETTERS.indexOf(mine)] || ''}</span>
                     <span className="right">正确答案：{q.answer}. {q.options[LETTERS.indexOf(q.answer)] || ''}</span>
                   </div>
-                  {q.explanation && <p className="practice-explanation">{q.explanation}</p>}
+                  <QuestionExplanation q={q} />
                 </div>
               );
             })}
@@ -962,13 +1014,14 @@ export default function PracticePage({ tab }: { tab?: 'wrong' | 'marked' }) {
                       <Trash2 size={14} />
                     </button>
                   </div>
+                  <QuestionSource q={q} />
                   <p className="practice-stem">{q.stem}</p>
                   <div className="practice-review-answers">
                     <span className="right">
                       正确答案：{q.answer}. {q.options[LETTERS.indexOf(q.answer)] || ''}
                     </span>
                   </div>
-                  {q.explanation && <p className="practice-explanation">{q.explanation}</p>}
+                  <QuestionExplanation q={q} />
                 </div>
               );
             })}
@@ -1061,12 +1114,13 @@ export default function PracticePage({ tab }: { tab?: 'wrong' | 'marked' }) {
                       <Trash2 size={14} />
                     </button>
                   </div>
+                  <QuestionSource q={q} />
                   <p className="practice-stem">{q.stem}</p>
                   <div className="practice-review-answers">
                     <span className="wrong-mine">你的答案：{e.myAnswer || '未作答'}</span>
                     <span className="right">正确答案：{q.answer}. {q.options[LETTERS.indexOf(q.answer)] || ''}</span>
                   </div>
-                  {q.explanation && <p className="practice-explanation">{q.explanation}</p>}
+                  <QuestionExplanation q={q} />
                 </div>
               );
             })}

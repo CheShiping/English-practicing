@@ -17,6 +17,8 @@ export interface Question {
 export interface PracticeQuestion {
   id: string;
   num: number;
+  province?: string; // 真题来源省份
+  year?: string; // 真题年份
   section: string;
   sectionTitle: string;
   part: string;
@@ -26,6 +28,9 @@ export interface PracticeQuestion {
   category: string;
   sub: string;
   explanation: string;
+  point?: string; // 考点
+  right?: string; // 正答思路
+  excludes?: string[]; // 逐项排除
 }
 
 export interface PracticeData {

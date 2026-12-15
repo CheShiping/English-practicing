@@ -730,3 +730,31 @@
 - 校验：全文档 485 词条序号 0 问题、129 引用 0 无效；站点 3 年 / 54 译句 / 234 短语 / 485 词 / 140 超纲（157.8KB）；playwright 390px 无溢出、2024 卡计数 0/21/108/158/53、搜索正常；tsc exit 0。
 - 经验：interactive 生成时 programmatic 从词表取释义/序号（<br> → " / "）可彻底避免手填错误；earthquake 这种看似超纲的常规词仍要脚本确认。
 - AGENTS.md 补了阅读提炼管线记录。
+
+## 2026-12-15 feat-057：单选题库全量替换为真题 + 背诵页移除旧4类
+
+- 用户要求：现有单选题全部换成真题 Word 里的单选题；游戏页（背诵页）去掉由旧单选题库整理的「动词短语 / 名词辨析 / 词汇辨析 / 固定搭配」四类；真题单选仍按语法框架排布；出题标明省份 + 原题号；答案要具体详细。用户确认范围：全部 4499 道、删旧4类。
+- 新内容源：`scripts/extract-exam-single-choice.py` 从 25 省 212 套真题 docx（其中浙江卷无词汇语法段，实际 24 省入选） 的「词汇语法」段抽出 4499 题（浙江卷无此段），每题带省份/年份/原题号/四选项/答案/考点/正答/排除 → `src/data/exam-single-choice.source.json`。
+- 关键坑：docx 段落含软换行（p.text 带 \n），必须拆成行再解析，否则题号行不识别、下一题解析并进上一题；修正后题量 4275 → 4499（与【答案】标签数一致）。另外湖北 2024 的 10 题本身只有 A/B 两个选项，按原样保留。
+- 分类（先只按考点关键词、未命中再看题干）：六大词性 765 / 两个态 275 / 三大从句 671 / 五大句型 318 / 四个重点 1013 / 其他 1457。若把题干一起参与匹配，Although/While 等会把词汇题误判成从句题，故改为考点优先。
+- 练习页：`build-practice.mjs` 改读新源生成 practice.json（新增 province/year/num/point/right/excludes）；PracticePage 加省份徽标 + 「YYYY 年真题 · 词汇语法第 N 题」来源行，与考点/正答/排除逐条的详细解析（5 处解析渲染 + 3 处回顾列表）。
+- 背诵页：ReciteCat 收窄为 `exam | classmate`，loadRecite 不再加载 recite.json；content 链去掉 build-recite.mjs，删除 public/data/recite.json。收集册只剩 2 个 tab。
+- 非谓语闯关：原本按 qid 从 practice.json 取答案，题库已换；冻结 123 道旧题答案到 `src/data/answers/nonfinite-legacy.json`，build-nonfinite 改读它，127 条闯关题保持原样。
+- 验证：npm run content / npx tsc --noEmit / npm run build 全通过；playwright 实测练习 4499 题、题头来源、答题后考点/正答/逐项排除、背诵页 2 类（2040/144）、收集册 2 tab、控制台 0 错误；README / AGENTS / feature_list 同步。
+
+## 2026-12-15 feat-058：三类词块改用真题来源，移除真题辨析题
+
+- 用户要求：重新整理动词短语、名词辨析、固定搭配，全部基于真题；原「真题包含的辨析题」去掉（因为新的三类已完全基于真题）。
+- 新增 `scripts/extract-exam-phrase-blocks.py`：从 `exam-single-choice.source.json`（4499 真题单选）+ `exam-discrimination.source.json`（校验释义补充）提炼 524 词——动词短语 208 / 名词辨析 149 / 固定搭配 167；每题带省份、年份、原题号、题干与同题四选项。
+- 中文释义优先级：本题解析语境义 > 全局真题解析索引 > 真题辨析库校验释义 > 词典。修正旧辨析库 `put on → 动作` 错义（用本题解析的「举办、上演」）。
+- 新增 `scripts/build-exam-phrase-blocks.mjs`：每词生成英→中、中→英两题面，共 1048 题；英→中干扰项用同题干扰词的中文释义（保证四选项语言一致、无重复），中→英用同题英文选项。
+- 背诵页：ReciteCat 改为 verbPhrase / nounDiscrim / fixedColloc / classmate；cardUnits 推广为「按词合并两种题面」；收集册按词成卡、按省份分组（64 组）；删除 `exam` 分类与 `public/data/exam-recite.json`，`/recite/exam` 保留为 `/recite/blocks` 兼容别名。
+- 坑：广东卷文件名无「专升本」字样，省名正则需同时切 `专升本|专插本|英语历年真题`，否则收集册出现超长分组名。
+- 验证：content / tsc / build 全过；playwright 实测四类卡片、题面四中文选项、收集册 4 tab 与省份分组、两个路由直达、0 控制台错误；README / AGENTS 同步。
+
+## 2026-12-15 feat-059：完整恢复真题辨析题（不遗漏任何辨析词）
+
+- 用户要求全部真题辨析词都在、不要遗漏，且不保留三类词块。核查：原辨析库 911 题 / 2040 词 / 10 题型，feat-058 的三类词块只覆盖 370 词，漏约 1700 词（动词辨析 585、名词辨析 325、形容词辨析 309、动词短语辨析 192、副词辨析 166 等）。
+- 恢复 `scripts/build-exam-recite.mjs` 进 content 链，重新生成 `public/data/exam-recite.json`（2040 词 / 4080 题面 / 10 题型）；按 build 脚本口径核对原辨析词 2040 个全覆盖、漏 0。
+- 撤销 feat-058 三类词块：删除两个脚本、内容源与产物；recite.ts 收窄为 exam|classmate；RecitePage 恢复 exam 默认与题面形式选择器，移除三类分类卡与 blocks 模式卡；router 保留 `/recite/blocks` → `/recite/exam` 兼容别名。
+- 验证：content / tsc / build 全过；out/data 只剩 exam-recite.json + classmate-recite.json；playwright 实测背诵页 2 类（2040/144）、题面四中文选项、收集册 2 tab、/recite/exam 直达、0 控制台错误。README / AGENTS / feature_list 同步（feat-058 标为撤销）。

@@ -4,7 +4,7 @@ import { KEYS } from '@/lib/storage';
 import { readJson, writeJson } from '@/lib/storage';
 import { escapeRegExp, todayKey } from '@/lib/utils';
 
-export type ReciteCat = 'phrase' | 'noun' | 'discrim' | 'fixed' | 'classmate' | 'exam';
+export type ReciteCat = 'exam' | 'classmate';
 
 export interface ReciteItem {
   id: string;
@@ -34,12 +34,8 @@ export interface ReciteData {
 }
 
 export const CAT_META: { key: ReciteCat; label: string; note: string }[] = [
-  { key: 'phrase', label: '动词短语', note: '按核心动词分组，考“见到认得”' },
-  { key: 'noun', label: '名词辨析', note: '按语义场分组，考“同场挑最贴切”' },
-  { key: 'discrim', label: '词汇辨析', note: '四词一组，考“想到该用哪个”' },
-  { key: 'fixed', label: '固定搭配', note: '介词与动宾搭配，考“顺手”' },
+  { key: 'exam', label: '真题包含的辨析题', note: '真题全部辨析词 2040 个，按 10 种题型分组，英→中 / 中→英' },
   { key: 'classmate', label: '同学分类', note: '同学总结：形容词 / 动词短语 / 非谓语 / 连词介词' },
-  { key: 'exam', label: '真题包含的辨析题', note: '各省专升本真题，英→中 / 中→英两种形式' },
 ];
 
 export const SESSION_SIZE = 15;
@@ -97,19 +93,18 @@ export function loadRecite(): Promise<ReciteData> {
       if (!r.ok) throw new Error(`题库加载失败（${r.status}）`);
       return r.json() as Promise<ReciteData>;
     });
+  // 真题辨析题（2040 词 / 10 种题型，覆盖全部辨析词）+ 同学分类
   return Promise.all([
-    load('recite.json'),
-    load('exam-recite.json').catch(() => null), // 旧构建产物可以没有真题分类
+    load('exam-recite.json'),
     load('classmate-recite.json').catch(() => null), // 旧构建产物可以没有同学分类
-  ]).then(([main, exam, classmate]) => {
-    const extras = [exam, classmate].filter((e): e is ReciteData => Boolean(e));
-    if (!extras.length) return main;
+  ]).then(([exam, classmate]) => {
+    const sources = [exam, classmate].filter((e): e is ReciteData => Boolean(e));
     return {
-      generatedAt: main.generatedAt,
-      total: main.total + extras.reduce((n, e) => n + e.total, 0),
-      counts: extras.reduce((acc, e) => ({ ...acc, ...e.counts }), { ...main.counts }),
-      groups: [...main.groups, ...extras.flatMap((e) => e.groups)],
-      items: [...main.items, ...extras.flatMap((e) => e.items)],
+      generatedAt: exam.generatedAt,
+      total: sources.reduce((n, e) => n + e.total, 0),
+      counts: sources.reduce((acc, e) => ({ ...acc, ...e.counts }), {}),
+      groups: sources.flatMap((e) => e.groups),
+      items: sources.flatMap((e) => e.items),
     };
   });
 }
@@ -346,14 +341,12 @@ export interface GroupProgress {
   badge: boolean;
 }
 
-/** 收集册按「一个词一张卡」计数：exam 分类的英→中 / 中→英合并成一张 */
+/** 收集册按「一个词一张卡」计数：两种题面（英→中 / 中→英）合并成一张 */
 export function cardUnits(list: ReciteItem[]): { item: ReciteItem; ids: string[] }[] {
   const map = new Map<string, { item: ReciteItem; ids: string[] }>();
   for (const item of list) {
-    const key =
-      item.cat === 'exam'
-        ? `exam|${(item.front || item.answer || '').toLowerCase()}`
-        : `${item.cat}|${item.id}`;
+    const word = (item.front || item.answer || '').toLowerCase();
+    const key = word ? `${item.cat}|${word}` : `${item.cat}|${item.id}`;
     const cur = map.get(key);
     if (cur) cur.ids.push(item.id);
     else map.set(key, { item, ids: [item.id] });

@@ -1,7 +1,8 @@
 // 非谓语闯关内容管线：
 // 解析《非谓语用法分类-to do与doing.md》的三类表格 → public/data/nonfinite.json
 // 三类：只接 to do（to）/ 只接 doing（ing）/ 两者都可（both）
-// 例句的正确答案从 practice.json 按题号与答案字母取回，供答题反馈展示。
+// 例句的正确答案从 src/data/answers/nonfinite-legacy.json 按题号取回（旧单选题库
+// 已被真题单选替换，这里冻结了 Old 题库 123 道题的答案文本，专供非谓语闯关展示）。
 // 任一行缺列、题号找不到、词条跨类重复都会直接报错退出。
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, '非谓语用法分类-to do与doing.md');
-const PRACTICE = path.join(ROOT, 'public', 'data', 'practice.json');
+const LEGACY = path.join(ROOT, 'src', 'data', 'answers', 'nonfinite-legacy.json');
 const OUT = path.join(ROOT, 'public', 'data', 'nonfinite.json');
 
 function die(msg) {
@@ -18,16 +19,12 @@ function die(msg) {
   process.exit(1);
 }
 
-for (const f of [SRC, PRACTICE]) {
+for (const f of [SRC, LEGACY]) {
   if (!fs.existsSync(f)) die(`找不到 ${path.relative(ROOT, f)}`);
 }
 
-const practice = JSON.parse(fs.readFileSync(PRACTICE, 'utf8'));
-const answerOf = new Map();
-for (const q of practice.questions) {
-  const idx = { A: 0, B: 1, C: 2, D: 3 }[String(q.answer).trim()[0]];
-  answerOf.set(q.id, idx === undefined ? '' : (q.options[idx] || '').trim());
-}
+const legacy = JSON.parse(fs.readFileSync(LEGACY, 'utf8'));
+const answerOf = new Map(Object.entries(legacy).map(([k, v]) => [k, String(v)]));
 
 const CATS = { 1: 'to', 2: 'ing', 3: 'both' };
 const items = [];
@@ -51,7 +48,7 @@ for (const raw of fs.readFileSync(SRC, 'utf8').split(/\r?\n/)) {
   if (cols.length !== 5) die(`表格列数应为 5：${raw.slice(0, 80)}`);
   const [word, hint, rule, example, qid] = cols;
   if (!word || !hint || !rule || !example) die(`表格字段为空：${raw.slice(0, 80)}`);
-  if (!answerOf.has(qid)) die(`题号 ${qid} 在 practice.json 中不存在（${word}）`);
+  if (!answerOf.has(qid)) die(`题号 ${qid} 在 nonfinite-legacy.json 中不存在（${word}）`);
 
   items.push({
     id: `nf-${String(items.length + 1).padStart(3, '0')}`,

@@ -126,7 +126,7 @@ export default function RecitePage({
   const [data, setData] = useState<ReciteData | null>(null);
   const [phase, setPhase] = useState<Phase>('loading');
   const [error, setError] = useState('');
-  const [cats, setCats] = useState<ReciteCat[]>(view === 'exam' ? ['exam'] : ['phrase']);
+  const [cats, setCats] = useState<ReciteCat[]>(['exam']);
   const [examForm, setExamForm] = useState<'all' | 'en2cn' | 'cn2en'>('all');
   const [session, setSession] = useState<ReciteSession | null>(null);
   const [question, setQuestion] = useState<Question | null>(null);
@@ -141,7 +141,7 @@ export default function RecitePage({
   const [panel, setPanel] = useState<Panel>(
     view === 'book' ? 'book' : view === 'revenge' ? 'revenge' : view === 'nonfinite' ? 'nonfinite' : 'setup',
   );
-  const [bookCat, setBookCat] = useState<ReciteCat>('phrase');
+  const [bookCat, setBookCat] = useState<ReciteCat>('exam');
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [bookQuery, setBookQuery] = useState('');
   const [bookScopeAll, setBookScopeAll] = useState(false);
@@ -759,7 +759,7 @@ export default function RecitePage({
         <section className="rct-picker">
           <div className="rct-picker-head">
             <b>背哪几类</b>
-            <span>可多选，默认只背动词短语</span>
+            <span>可多选，默认只背真题包含的辨析题</span>
           </div>
           <div className="rct-cats">
             {CAT_META.map((c) => {
@@ -838,7 +838,7 @@ export default function RecitePage({
             <span className="rct-mode-text">
               <b>真题包含的辨析题</b>
               <span>
-                {data.counts.exam || 0} 条 · 英→中 / 中→英两种形式
+                {data.counts.exam || 0} 词 · 10 种题型 · 英→中 / 中→英
               </span>
             </span>
             <ArrowRight size={15} />

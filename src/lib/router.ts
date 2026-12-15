@@ -41,7 +41,7 @@ export function parseRoute(hash: string): Route {
               ? 'revenge'
               : rest[0] === 'nonfinite'
                 ? 'nonfinite'
-                : rest[0] === 'exam'
+                : rest[0] === 'exam' || rest[0] === 'blocks'
                   ? 'exam'
                   : undefined,
       };

@@ -500,6 +500,40 @@
       ],
       "status": "done",
       "evidence": "2026-12-15：用户明确只指定「2024 河南阅读」。数据源：题库 docx 段 2574–3094 阅读只有题目+定位句、无全文；全文取自库课网校《2024年公共英语专升本真题（回忆版）》docx（oss.kuke99.com，2025-02-13）并用题库 20 题定位句逐条核对。库课回忆版 Passage 3 缺「These new stores have centered on catering...」段（第 13、14 题据此设题），按同源原文深圳新闻网英文版 eyeshenzhen.com（2023-08-14《121 first stores opened in Shenzhen》）补回；Passage 1、Passage 4 亦用 China Daily 同源原文核对。答案裁决：题库答案 1–5 CAACC / 6–10 ACBBD / 11–15 BADBB / 16–20 DDBBD；第 14 题题库给 B，与原文「fashion and lifestyle account for 24%..., clothing at 18%, leisure dining at 13%」矛盾，按原文应为 D（Lifestyle）；库课回忆版答案页 11–15 作 CAADC、16–20 作 ACBBD，与原文多处矛盾（11 应为 B、13 应为 D、15 应为 B、16 应为 D、17 应为 D），不采纳。最终答案串 CAACC / ACBBD / BADDB / DDBBD，裁决说明与 Aska=Аксу 笔误均写入节首。整理结果：原文四篇 + 重点难句翻译 21 句 / 常考短语 108 条 / 大纲内重难点词 158 个 / 超纲词 53 个。章节编号：2024 早于 2025，按年份递增插入最前成为 1.1，2025 整体 1.1→1.2、2026 整体 1.2→1.3（含各五小节），2025 节内「阅读河南 1.2.x」引用同步改为 1.3.x；其它文档对阅读河南无引用。校验：全文档 485 个大纲内词条序号与释义 0 问题；超纲词条 140（仅 2026 的 QR code 因缩写+code 组合按超纲，属预期）；129 条跨节引用 0 无效；earthquake 初稿误入超纲已移回词表 #2404。站点：node scripts/build-reading-digest.mjs → 1 省 / 3 年 / 54 译句 / 234 短语 / 485 词 / 140 超纲（157.8KB）；内嵌数据 2024=21/108/158/53、2025=15/52/199/39、2026=18/74/128/48。playwright 实测 390px 无横向溢出（sw=cw=390）、年份卡顺序 2024→2025→2026、2024 卡默认展开五块计数 0/21/108/158/53、搜索 reservoir 命中 7 条、console 仅 favicon 404；npx tsc --noEmit exit 0。AGENTS.md 补齐阅读提炼管线（项目地图 3 行 + 内容管线 1 条）。"
+    },
+    {
+      "id": "feat-057",
+      "name": "单选题库全量替换为真题词汇语法 + 背诵页移除旧4类",
+      "description": "把单选练习的 2774 道旧题库全部换成从 25 省专升本真题 docx 抽取的 4499 道词汇语法单选：按语法框架六大类+细分分类，题面标注省份/年份/原题号，答案用题库自带考点/正答/排除逐条展示；背诵页同步移除由旧单选题库整理的动词短语/名词辨析/词汇辨析/固定搭配四类，只留真题辨析与同学分类；非谓语闯关改用冻结的旧题答案文件保持可用。",
+      "dependencies": [
+        "feat-010",
+        "feat-035",
+        "feat-054"
+      ],
+      "status": "done",
+      "evidence": "2026-12-15：新增 scripts/extract-exam-single-choice.py（python-docx 只读解析 25 省 212 套真题，按年份/「一、词汇语法」段落切块；docx 段落内软换行必须拆行否则题号行认不出、下一题解析并进上一题，修复后题量从误计 4275 校正为 4499，与【答案】标签数一致）。每题抽题干/四选项/答案/考点/正答/排除，写成 src/data/exam-single-choice.source.json；分类用「先只按考点关键词、未命中再看题干」的顺序规则（否则题干里 Although/While 会把词汇题误判成从句题），分布：六大词性 765 / 两个态 275 / 三大从句 671 / 五大句型 318 / 四个重点 1013 / 其他 1457。湖北 2024 的 10 道二选一题按原样保留（题库本身只有 A/B 两个选项）。重写 scripts/build-practice.mjs 读新内容源 → public/data/practice.json，字段新增 province/year/num/point/right/excludes；src/lib/types.ts 的 PracticeQuestion 同步扩展。src/components/pages/PracticePage.tsx 新增 QuestionSource（省份徽标 + 年份 + 词汇语法第 N 题）与 QuestionExplanation（考点/正答/排除逐条），替换全部 5 处解析渲染并在 3 处回顾列表加来源；app/pages.css 配套样式（白底/夜间均可读）。非谓语闯关原按 qid 从 practice.json 取答案，因题库已换，冻结 123 道旧题答案到 src/data/answers/nonfinite-legacy.json 并把 build-nonfinite.mjs 改为读它。背诵页移除旧4类：recite.ts 的 ReciteCat 收窄为 exam|classmate、CAT_META 与 loadRecite 只加载 exam-recite.json + classmate-recite.json（不再依赖 recite.json），RecitePage 默认分类与提示文案改为真题辨析，package.json content 链去掉 build-recite.mjs，git rm public/data/recite.json（无运行时引用）。验证：npm run content 无警告（4499 单选 / 含详细解析 4499 / 非谓语 127 / 真题辨析 4080 / 同学分类 144）；npx tsc --noEmit exit 0；npm run build 导出 2/2；playwright 实测练习设置显示「4499 题」、答题页题头「云南 / 2024 年真题 · 词汇语法第 1 题」、选 C 后显示考点「be indifferent to 固定搭配」+ 正答 + A/B/D 三条排除、背诵页只剩 2 张分类卡（2040/144）与收集册 2 个 tab、控制台 0 错误；out/data 下无 recite.json。README/AGENTS 的题量、内容源、管线规则、旧题库说明已同步。"
+    },
+    {
+      "id": "feat-058",
+      "name": "[已撤销] 三类词块改用真题来源（现恢复完整真题辨析题）",
+      "description": "用户要求重新整理动词短语/名词辨析/固定搭配三类，全部基于真题，并移除原「真题包含的辨析题」。新增抽取脚本从真题单选库+真题辨析词库生成三类词块内容源（524词：动词短语208/名词辨析149/固定搭配167），每题带省份/年份/原题号与同题真实干扰项；中文释义按本题解析语境>全局真题解析>辨析库>词典优先级取。背诵页改为三类+同学分类两种题面共1048题，收集册按词合并为一张卡、按省份分组；旧 exam 分类与 exam-recite.json 移除，/recite/exam 保留为 /recite/blocks 兼容别名。",
+      "dependencies": [
+        "feat-057",
+        "feat-054"
+      ],
+      "status": "deleted",
+      "evidence": "2026-12-15：新增 scripts/extract-exam-phrase-blocks.py 与 scripts/build-exam-phrase-blocks.mjs，内容源 src/data/exam-phrase-blocks.source.json → 产物 public/data/exam-phrase-blocks.json（1048 题）。关键坑：①英文题干里的 Although/While 等不能参与分类，三类只按题库 sub（动词短语/固定搭配）与考点「名词辨析」判定；②中文释义按「本题解析有…的意思/表示 > 全局真题解析索引 > 真题辨析库已校验释义 > 词典」优先级，修掉旧辨析库 put on→动作 的错义（正确为举办、上演）；③英→中题面的干扰项必须是干扰词的中文释义而非英文词，曾在 source 里只存英文干扰词导致四个选项三种语言混排，已补 distractorMeanings 并按词去重（0 重复选项）；④省名清洗：广东卷文件名是「广东专插本/广东英语历年真题…」没有专升本字样，省名正则需同时切 专升本|专插本|英语历年真题，否则收集册出现超长分组名。名词辨析补自 exam-discrimination.source.json 的名词辨析 167 题（51 词入块），其余 473 词来自真题单选。ReciteCat 改为 verbPhrase|nounDiscrim|fixedColloc|classmate；cardUnits 由「exam 特殊合并」改为「有 front/answer 就按词合并」，四种分类共用；router 把 /recite/exam 兼容映射到 blocks 视图。验证：npm run content / npx tsc --noEmit / npm run build 全通过；playwright 实测设置页四类卡片 208/149/167/144、题面 en2cn 四个中文选项、收集册 4 tab 与省份分组、/recite/blocks 与 /recite/exam 均可直达、控制台 0 错误；git rm public/data/exam-recite.json 与 recite.json。README/AGENTS 同步。 \n【2026-12-15 撤销】用户要求不保留三类词块、完全恢复辨析词；本 feature 的实现已回退。"
+    },
+    {
+      "id": "feat-059",
+      "name": "完整恢复真题辨析题（全部2040辨析词无遗漏）",
+      "description": "用户要求全部真题辨析词都要在、不要遗漏，且不保留三类真题词块。核查发现三类词块只覆盖原辨析库370词、漏1700词；撤销 feat-058 的三类词块（动词短语/名词辨析/固定搭配），恢复完整「真题包含的辨析题」分类：911题/2040词/10种题型，4080 题面。背诵页回到 exam + classmate 两类。",
+      "dependencies": [
+        "feat-058",
+        "feat-035"
+      ],
+      "status": "done",
+      "evidence": "2026-12-15：交叉核查原 src/data/exam-discrimination.source.json（911 题 / 2040 词 / 10 题型）与三类词块 src/data/exam-phrase-blocks.source.json（524 词），发现仅 370 词重合，漏约 1700 词（动词辨析漏 585、名词辨析漏 325、形容词辨析漏 309、动词短语辨析漏 192、副词辨析漏 166 等）。恢复 scripts/build-exam-recite.mjs 进 content 链、重新生成 public/data/exam-recite.json（2040 词 / 4080 题面 / 10 题型）；按 build 脚本口径核对原辨析词 2040 个全部覆盖、漏 0。撤销三类词块：删除 scripts/extract-exam-phrase-blocks.py、scripts/build-exam-phrase-blocks.mjs、src/data/exam-phrase-blocks.source.json、public/data/exam-phrase-blocks.json；recite.ts 的 ReciteCat 收窄为 exam|classmate、CAT_META 与 loadRecite 只保留 exam-recite.json + classmate-recite.json；RecitePage 默认 exam、移除 blocks 模式卡与三类分类卡，恢复 examForm 题面形式选择器；router 的 /recite/blocks 作为 /recite/exam 兼容别名，blocks view 移除。验证：npm run content / npx tsc --noEmit / npm run build 全通过；out/data 只剩 exam-recite.json + classmate-recite.json（无 blocks）；playwright 实测背诵页 2 类（2040/144）、题面四个中文选项、收集册 2 tab、/recite/exam 直达、控制台 0 错误。README/AGENTS/feature_list 同步。"
     }
   ]
 }
