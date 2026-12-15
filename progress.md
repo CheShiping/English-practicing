@@ -710,3 +710,13 @@
 - 移动端：`rct-head-side` 里的金币/连续天数移入新增的 `rct-title-row`（`词块街机` 标题右侧），链接行 `flex-wrap` 并在 640px 下缩小 pills 与间距；收集册 tabs 从固定 4 列改 `auto-fit minmax(150px, 1fr)` 容纳 6 册。
 - 验证：`npx tsc --noEmit` 通过；`npm run build` 通过；playwright 390px 实测设置页/收集册/答题页均 `sw=cw=390` 无横向溢出，标题右侧显示金币与天数，分类卡含「同学分类 144 条」，收集册 6 tab、同学分类册 13 组与 txt 分类完全一致，仅选同学分类开局出题正常（principal / 形容词及形容词短语）。
 - `feature_list.json` 追加 feat-054（依赖 feat-053，status done）。
+
+## 2026-12-15 真题短语提炼：江苏 2018+2019 完形（feat-051）
+
+- 新增：`真题短语提炼/江苏.md`（新省，一省一文档）——`# 1.1 2018 年 · 完形填空（1–15）`、`# 1.2 2019 年 · 完形填空（1–20）`，各含四段结构。
+- 数据源：用户提供的 `article/英语真题Word/江苏专升本完型.pdf` 为图片型扫描 PDF（3 页无文字层），逐页渲染 PNG 人工录入；PDF 未附答案，逐空推导并与公开原版（两篇均为四级完形经典文章）核对定稿，差异在文档注明。
+- 2018（20 短语 / 65 词 / 2 超纲）：原版 ideal/minimum/prefer/Therefore 在江苏版选项中无原词，取 good/the smallest/expect/So；题面 lies with student 应为 the students，注明。
+- 2019（20 短语 / 72 词 / 5 超纲）：原版 involve→concern、possession→介词 from、prior/formal 写死并把空给 from/who、distinction→介词 of；末句省略 words is，注明。
+- 超纲：2018 = appointment（appoint 名词未收）、long-reading；2019 = speaker、schoolmate、market-place、theme、diversity。actively/cultivated/educated/comparatively/understanding 按原形在表内算大纲内；learned（3623）本身在词表内。
+- 站点同步：3 省 / 11 年 / 340 短语 / 603 词 / 79 超纲（147.4KB）。
+- 验证：tsc / build 通过；out 与 public md5 一致（92ff610d…）；playwright 390px 实测省份切换、年份卡、四块计数、无溢出、0 报错。
