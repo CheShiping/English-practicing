@@ -720,3 +720,13 @@
 - 超纲：2018 = appointment（appoint 名词未收）、long-reading；2019 = speaker、schoolmate、market-place、theme、diversity。actively/cultivated/educated/comparatively/understanding 按原形在表内算大纲内；learned（3623）本身在词表内。
 - 站点同步：3 省 / 11 年 / 340 短语 / 603 词 / 79 超纲（147.4KB）。
 - 验证：tsc / build 通过；out 与 public md5 一致（92ff610d…）；playwright 390px 实测省份切换、年份卡、四块计数、无溢出、0 报错。
+
+## 2026-12-15 feat-056：真题阅读提炼 河南 2024 阅读（1–20，四篇）
+
+- 用户明确只指定「2024 河南阅读」。全文取自库课网校 2024 回忆版 docx（含四篇原文+题目），与题库定位句核对；Passage 3 回忆版缺「These new stores have centered on catering...」段，按深圳新闻网英文版同源原文补回；P1/P4 用 China Daily 原文核对。
+- 答案裁决：题库 14 题给 B 错（原文 lifestyle 24% 最高 → D）；库课答案页 11/13/15/16/17 多处错，不采纳。最终 CAACC/ACBBD/BADDB/DDBBD，说明写入节首。
+- 2024 按年份递增插入最前成为 1.1；2025 1.1→1.2、2026 1.2→1.3（含小节），2025 节内「阅读河南 1.2.x」引用同步改 1.3.x。
+- 产出：原文四篇 + 重点难句翻译 21 / 常考短语 108 / 大纲内词 158 / 超纲词 53（earthquake 误入超纲已移回词表 #2404）。
+- 校验：全文档 485 词条序号 0 问题、129 引用 0 无效；站点 3 年 / 54 译句 / 234 短语 / 485 词 / 140 超纲（157.8KB）；playwright 390px 无溢出、2024 卡计数 0/21/108/158/53、搜索正常；tsc exit 0。
+- 经验：interactive 生成时 programmatic 从词表取释义/序号（<br> → " / "）可彻底避免手填错误；earthquake 这种看似超纲的常规词仍要脚本确认。
+- AGENTS.md 补了阅读提炼管线记录。
