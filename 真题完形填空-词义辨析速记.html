@@ -210,7 +210,7 @@ function renderTabs(){
   tabs.innerHTML = items.map(it =>
     `<button role="tab" data-k="${it.k}" aria-selected="${it.k===curPos}">${it.label}<span class="cnt">${it.n}</span></button>`
   ).join('');
-  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{curPos=b.dataset.k;renderTabs();render();});
+  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{curPos=b.dataset.k;renderTabs();updateDims();render();});
 }
 
 const dims = document.getElementById('dims');
@@ -225,6 +225,25 @@ dims.querySelectorAll('button').forEach(b=>b.onclick=()=>{
 
 const q = document.getElementById('q');
 q.addEventListener('input', ()=>{ kw = q.value.trim().toLowerCase(); render(); });
+
+function updateDims(){
+  if(curPos==='hot'){ dims.style.display='none'; return; }
+  dims.style.display='';
+  const pool = curPos==='all' ? D.groups : D.groups.filter(g=>g.pos===curPos);
+  let zeroCur=false;
+  D.dimOrder.forEach(d=>{
+    const btn = dims.querySelector('button[data-d="'+d+'"]');
+    if(!btn) return;
+    const n = pool.filter(g=>g.dims.includes(d)).length;
+    btn.style.display = n ? '' : 'none';
+    btn.innerHTML = d+'<span style="opacity:.6"> '+n+'</span>';
+    if(curDim===d && !n) zeroCur=true;
+  });
+  if(zeroCur){
+    curDim=null;
+    dims.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  }
+}
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
@@ -287,6 +306,7 @@ function render(){
 }
 
 renderTabs();
+updateDims();
 render();
 </script>
 </body>
