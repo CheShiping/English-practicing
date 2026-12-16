@@ -758,3 +758,13 @@
 - 恢复 `scripts/build-exam-recite.mjs` 进 content 链，重新生成 `public/data/exam-recite.json`（2040 词 / 4080 题面 / 10 题型）；按 build 脚本口径核对原辨析词 2040 个全覆盖、漏 0。
 - 撤销 feat-058 三类词块：删除两个脚本、内容源与产物；recite.ts 收窄为 exam|classmate；RecitePage 恢复 exam 默认与题面形式选择器，移除三类分类卡与 blocks 模式卡；router 保留 `/recite/blocks` → `/recite/exam` 兼容别名。
 - 验证：content / tsc / build 全过；out/data 只剩 exam-recite.json + classmate-recite.json；playwright 实测背诵页 2 类（2040/144）、题面四中文选项、收集册 2 tab、/recite/exam 直达、0 控制台错误。README / AGENTS / feature_list 同步（feat-058 标为撤销）。
+
+## 2026-12-16 真题短语提炼：江苏 2016+2017+2020 完形（feat-060）
+
+- 数据源：`article/英语真题Word/英语习题.pdf`（Passage 16=江苏 2017、Passage 17=江苏 2016）与 `article/英语真题Word/英语习题(1).pdf`（江苏 2020），均为图片型扫描 PDF，渲染 PNG 逐页人工录入。PDF 未附答案（(1).pdf 有铅笔手写痕迹，未采信），逐空推导并与公开原版核对定稿。
+- 新增节：`# 1.1 2016 年 · 完形填空（1–10）`（Nick 停车罚单，原版 PETS-2 2003 真题）、`# 1.2 2017 年 · 完形填空（1–10）`（Harry/Peter 挖渠寓言）、`# 1.5 2020 年 · 完形填空（1–20）`（空气的必要性，原版四级经典 20 空版）。
+- **重编号**：2016/2017 插入最前，江苏原 1.1（2018）→1.3、1.2（2019）→1.4；其它省份无对江苏的引用，无需联动。江苏内部自引用按新编号书写并逐条核对。
+- 答案核对：2016 与原版逐空吻合（angrily/but/total/buried/careless/left/mailed/space/when/next time）；2017 经短文填词版逐词验证；2020 原版第 4 空解析标 B 有误（原文 so obvious 取 C），已在文档注明；铅笔手写答案未采信。
+- 整理量：2016 = 20 短语 / 51 词 / 7 超纲；2017 = 18 / 49 / 4；2020 = 12 / 49 / 11。超纲边界复核发现 hall（847）/cleaner（1851）实为词表内词，已纠正回大纲内表；breeze 超纲。
+- 站点同步：3 省 / 14 年 / 390 短语 / 752 词 / 101 超纲（176.1KB）。
+- 验证：tsc / build 通过；out 与 public md5 一致（29182899…）；playwright 390px 实测江苏五张年份卡齐全、新旧节内容均在、无溢出、0 报错。
