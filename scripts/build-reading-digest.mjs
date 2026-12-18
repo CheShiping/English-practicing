@@ -473,7 +473,7 @@ mark{background:rgba(47,111,237,.16);color:inherit;border-radius:4px;padding:0 2
         '</button>' +
         '<div class="body">' +
           (y.intro ? '<p class="intro">' + hi(inline(y.intro), query) + '</p>' : '') +
-          blockRaw('原文（四篇）', y.passage
+          blockRaw('原文', y.passage
             ? '<p class="passage">' + hi(inline(y.passage.replace(/\\n/g, ' ')), query) + '</p>'
             : '') +
           block('重点难句翻译', tr.length || (y.translations || []).length, tr, true) +
