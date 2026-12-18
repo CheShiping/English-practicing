@@ -564,6 +564,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-17：用户提供 article/英语真题Word/去除手写 黑龙江5套完型.pdf（5 页图片型扫描 PDF，已去手写），明确要求提炼 2015、2016、2017、2018、2020 五套完形。渲染 PNG 逐页人工录入：Passage 18=2015（10 空，为钱结婚）、Passage 19=2016（10 空，压力下路怒）、Passage 20=2017（10 空，名字与命运）、Passage 21=2018（10 空，七秒第一印象）、Passage 22=2020（10 空，外语学习的苦与乐）。PDF 未附答案，逐空推导并与公开原文核对定稿：2015 出自《新视野大学英语》第二版（2）Unit 3（above all rich，非 after all）；2016 出自同教材完形（教材 barely，题库选项取 hardly）；2017 出自同教材 Unit 6（entirely/rather than/claim/likely/on/declined/more than/written/how/as 逐词吻合）；2018 找到 20 空原版带解析（题库把首句 Within seven seconds 写死，空位改在 consciously or __1__；题库第 7 空无 at，取 smile to sb.）；2020 找到同题带解析版（eagerly/making/excitement/However/different from/before/such as/of/it/between 逐空吻合）。整理结果：2015 = 16 短语 / 32 词 / 3 超纲（midlife、illusion、swimming pool）；2016 = 17 / 44 / 4（bike、boyfriend、crack、overwork）；2017 = 17 / 46 / 4（baseball、boyfriend〔重〕黑龙江 1.2.4、solely、well-liked）；2018 = 14 / 37 / 2（unconsciously、personality）；2020 = 17 / 44 / 2（rewarding、eagerly）。超纲判定边界复核：well-known（1532）在词表内，不能放超纲表；understanding/written/seen/others/using/thinking 等派生形式按原形在表内算大纲内，词表行统一改用原形（understand/write/see/other/use/think）；illusion/baseball/bike/crack/overwork/personality/swimming pool/well-liked/solely 整词未收算超纲。新省文档：真题短语提炼/黑龙江.md（1.1=2015、1.2=2016、1.3=2017、1.4=2018、1.5=2020，年份递增，无重编号）；跨省引用全部带省份前缀（河南/陕西/江苏/黑龙江），逐条校验无效引用 0。站点同步：node scripts/build-phrase-digest.mjs → 4 省 / 19 年 / 471 短语 / 955 词 / 116 超纲（216.6KB）。验证：npx tsc --noEmit exit 0；npm run build exit 0；out 与 public 版站点 md5 一致（95a9687a…）；playwright 实测 390px：省份切换到黑龙江正常、年份卡 2015/2016/2017/2018/2020、五篇原文/答案关键词均可见、无横向溢出、控制台 0 报错。"
+    },
+    {
+      "id": "feat-063",
+      "name": "真题短语提炼：广东 2022+2023 完形（21–35）",
+      "description": "用户提供广东专插本真题 docx，提炼其中 2022、2023 两篇完形（各 15 空，21–35）：新建 真题短语提炼/广东.md（1.1=2022、1.2=2023，四段结构），题库无完整原文按解析信号句拼合语境链，答案与公开真题核对逐空吻合，超纲判定按 4449 词表，同步重新生成 public/tools/phrase-digest.html。",
+      "dependencies": [
+        "feat-062"
+      ],
+      "status": "done",
+      "evidence": "2026-12-18：用户提供广东专插本真题 docx（article/英语真题Word/广东专插本英语历年真题（2016-2026年）.docx），明确要求提炼 2022、2023 两篇完形。两篇在 docx 中均为「三、完形填空」小节（2023=段 3220–3550、2022=段 4123–4453），各 15 空（21–35），题库只有「信号：」半句、无完整原文，按既定规则改写为「原文语境链（按解析信号句拼合）」，按题号顺序串接信号句、答案加粗、缺口用 …… 标注，不自行补写英文原文。答案核对：2023 出自公开真题（希赛网 / 湛江专升本培训中心解析），2022 出自库课网校 / 希赛网公开真题，题库 15 个答案均与公开版逐空吻合，无需裁决差异。整理结果：2022 = 18 短语 / 38 词 / 9 超纲（psychologist、gender、housework、communicative、compartment、spatial、differently、newly、traditionally）；2023 = 17 短语 / 44 词 / 4 超纲（app、roommate、surrounding、Ella）。超纲判定：ability（34）/communicate（174）/traditional（1272）/different（1004）/new/psychology（2761）等原形在表内、其派生形式按规则算大纲内的由词表行改用原形；整词未收的才进超纲表。新省文档：真题短语提炼/广东.md（1.1=2022、1.2=2023，按年份递增排；写完后发现按用户提供顺序写成 2023/2022，已交换节号并复验站点年份顺序为 2022,2023）。跨省引用逐条校验无效引用 0。站点同步：node scripts/build-phrase-digest.mjs → 5 省 / 21 年 / 506 短语 / 1037 词 / 129 超纲（234.8KB）。验证：npx tsc --noEmit exit 0；npm run build exit 0；out 与 public 版站点 md5 一致（5e6e4fe4…）；playwright 实测 390px：省份切换到广东正常、年份卡 2022/2023 递增、两篇原文/答案关键词均可见、无横向溢出、控制台 0 报错。"
     }
   ]
 }
