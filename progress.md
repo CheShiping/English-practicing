@@ -815,3 +815,10 @@
 - 超纲边界：colonize/closest/earthlike/one-way、baking/specialized、anymore/teammate、eatable/expired、carefully/unemployed/part-time、lawnmower、Kung Fu·Shaolin·mantis/Reportedly 等整词未收；indoors（231）在表内移回大纲内；experienced 等派生形式词表行用原形。
 - 站点同步：6 省 / 28 年 / 599 短语 / 1199 词 / 151 超纲（272.8KB）。
 - 验证：tsc / build 通过；out 与 public md5 一致（20f0c20b…）；playwright 390px 实测安徽七卡齐全、年份递增、内容可见、无溢出、0 报错。
+
+## 2026-12-21 feat-066：真题阅读提炼 广东 2026 阅读（1–15，三篇）
+
+- 用户明确指定「广东2026年阅读」，只做这一年。题库 docx 段 31–421 只给定位句；三篇全文取自 2026 广东专升本英语真题公开回忆版（求学考场/库课 PDF/人人文库），题库 1–15 题依据句逐句吻合；公开版 Passage 顺序与题库不同（Rico 编为 B），按题库题号顺序排。
+- 三篇：主题咖啡馆 / Rico 明星宠物侦探 / 旱作农业。答案 ACBDC/ADBBD/CACDB 与公开回忆版一致。
+- 广东.md 1.1=2022 不变，新增 1.2=2026（年份递增直接接后）。产出：15 译句 / 42 短语 / 80 词 / 24 超纲。
+- 校验：80 词条序号+释义 0 问题、超纲 0 误判（homeless/irrigation 复检发现其实在词表 #2612/#3530 已移回）；站点 3 省/10 年/340.5KB；playwright 390px 无溢出、广东两卡计数全对、2026 卡含 Rico、搜索正常；tsc exit 0。

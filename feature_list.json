@@ -594,6 +594,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-21：用户要求提炼安徽全部年份完形。数据源 article/英语真题Word/安徽专升本英语历年真题（2020-2026年）.docx，共 7 篇：2020（20 空 46–65，太空殖民/霍金）、2021（10 空 16–25，烹饪学校）、2022（10 空，**篮球帮我克服害羞**）、2023（10 空，食物银行 John Van Hengel）、2024（10 空，求职规划）、2025（10 空，Alvin 开割草机访友）、2026（10 空，功夫的动物起源/少林寺）。题库全部只有「信号：」半句、无完整原文，按既定规则做「原文语境链（按解析信号句拼合）」，缺口 …… 标注，不自行补写英文。答案逐篇与公开真题核对：2020 人人文库/希赛网、2021 易学仕/希赛网答案串 BACBD CDABC、2022 安徽专升本网 ahsxez.com、2023 希赛网 food bank 篇、2024 ahsxez.com 答案串 CBBAA DCCAD、2025 微信公众号安徽天一专升本回忆版、2026 微信公众号 2026 安徽专升本真题卷——7 篇题库答案全部正确。整理结果：2020=15/51/8、2021=14/22/2、2022=13/18/2、2023=13/16/3、2024=14/15/3、2025=12/14/2、2026=12/26/2（短语/词/超纲）。超纲词：colonize/closest/earthlike/one-way/Stephen Hawking/Elon Musk·SpaceX/Robert Zubrin/India·Japan·Russia·European（2020）；baking/specialized（2021）；anymore/teammate（2022）；eatable/expired/John Van Hengel·St. Mary's（2023）；carefully/unemployed/part-time（2024）；lawnmower/Alvin·Lyle（2025）；Kung Fu·Shaolin·mantis/Reportedly（2026）。跨省引用逐条校验无效引用 0；年份递增 2020–2026 无重编号。站点同步：node scripts/build-phrase-digest.mjs → 6 省 / 28 年 / 599 短语 / 1199 词 / 151 超纲（272.8KB）。验证：npx tsc --noEmit exit 0；npm run build exit 0；out 与 public md5 一致（20f0c20b…）；playwright 实测 390px：省份切换到安徽正常、年份卡 2020–2026 递增、七篇原文关键词均可见、无横向溢出、控制台 0 报错。"
+    },
+    {
+      "id": "feat-066",
+      "name": "真题阅读提炼：广东 2026 阅读（1–15，三篇）",
+      "description": "在 真题阅读提炼/广东.md 追加 1.2 节 2026 年阅读理解（1–15，三篇：主题咖啡馆 / Rico 明星宠物侦探 / 旱作农业），沿用五段结构；同步重新生成 public/tools/reading-digest.html。",
+      "dependencies": [
+        "feat-065"
+      ],
+      "status": "done",
+      "evidence": "2026-12-21：用户明确指定「广东2026年阅读提炼」，只做这一年。题库 docx（广东专插本）段 31–421 只给题目+定位句；三篇全文取自 2026 广东普通专升本英语真题公开回忆版（求学考场 5iqiuxue.cn、库课网校回忆版 PDF、人人文库），题库 1–15 题定位句与依据句逐条吻合（fell short / Kiwi 水豚 / at around 8 p.m. / 8000 年旱作史等细节一致）；公开回忆版 Passage 顺序与题库不同（公开版把 Rico 编为 B），按题库题号顺序排列。答案串 ACBDC/ADBBD/CACDB 与公开回忆版一致。编号：广东.md 1.1=2022 不变，新增 1.2=2026（年份递增直接接后）。生成沿用模块化脚本：词表释义/序号程序化从 4449 词表取，初次预检 12 词未收移超纲，复检发现 homeless/irrigation 其实在词表（#2612/#3530）已移回大纲内词；最终 80 词条序号+释义 0 问题、超纲 24 词 0 整词误判。站点 node scripts/build-reading-digest.mjs → 3 省 / 10 年 / 182 译句 / 571 短语 / 1012 词 / 400 超纲（340.5KB），广东 2 年（2022/2026）解析正确。playwright 390px 无横向溢出、广东两卡计数正确（2026=15 译句/42 短语/80 词/24 超纲）、2026 卡原文含 Rico、搜索 capybara 命中 3 条、console 仅 favicon 404；npx tsc --noEmit exit 0。"
     }
   ]
 }
