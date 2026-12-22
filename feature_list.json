@@ -614,6 +614,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-22：用户明确指定「公共英语的完型提炼，标签就叫公共英语」，只做该 PDF。13 篇答案逐篇与公开真题核对（第一范文网/东奥/坦途/环球青藤/中公/精英家教网/微信公众号等）全部吻合；2022 篮球与安徽 2022 同源。词表序号+释义程序化从 4449 词表取，254 词条 0 问题；超纲边界复核把 account(673)/TV(4251)/email(3376) 从超纲移回大纲内，automatically 串篇删除、destruction 去重、inability/networking/mutual 释义笔误与「第 25 空→第 5 空」修正；Apple/Google 为公司专名（apple 2993 为水果义）保留超纲并注明。互引按六省+公共英语前序节自动重算，238 条引用 0 无效、0 前向自引。整理量 117 短语/254 词/71 超纲。站点 node scripts/build-phrase-digest.mjs → 7 省/41 年/716 短语/1453 词/222 超纲（342.4KB），公共英语 13 节解析正确（含 3 个未标注年份节）。npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；out 与 public md5 一致（3b9a3f04…）；playwright 390px 实测公共英语 13 卡齐全、四段结构完整、搜索 consist of 命中 1 条、0 横向溢出、0 报错。"
+    },
+    {
+      "id": "feat-068",
+      "name": "真题阅读提炼：广东 2025 阅读（1–15，三篇）",
+      "description": "在 真题阅读提炼/广东.md 中插入 2025 年阅读理解（1–15，三篇：冷门兼职 / Alen 逆袭 / 幸福排名）为 1.2 节，原 2026 节由 1.2 顺延为 1.3；同步重新生成 public/tools/reading-digest.html。",
+      "dependencies": [
+        "feat-067"
+      ],
+      "status": "done",
+      "evidence": "2026-12-22：用户明确指定「2025广东阅读提炼」，只做这一年。题库 docx（广东专插本）段 933–1325 只给定位句；三篇全文取自 2025 广东专升本英语真题公开回忆版（库课网校 2025 阅读真题、夜雨聆风、微信公众号考生回忆版），题库 1–15 题定位句与依据句逐条吻合（Pet psychologists / Dog Trainers 15-30 dollars / Alen 四段 / World Happiness Report 2024 / Tanzania 200 人 / Kuba Krys 等细节一致）；公开回忆版主角名有 Alen 与 Tim 两种写法，按题库收录 Alen。答案串 CBBAC/CBBCC/CACDB 与公开回忆版一致。编号：广东 1.1=2022 不变，新增 1.2=2025，原 1.2=2026 顺延为 1.3（标题/小节号已改，2026 节内「阅读广东 1.1.4」引用指向 2022 不受影响，且无「阅读广东 1.2.x」引用）；其它文档未引用阅读广东。产出：19 译句 / 77 短语 / 161 词 / 72 超纲。生成沿用模块化脚本：词表释义/序号程序化从 4449 词表取，初检 52 词未收移超纲（其中 7 词已在超纲表未重复），复检发现 well-being 其实在词表（#1767）已移回大纲内词；最终 161 词条序号+释义 0 问题、超纲 0 整词误判；全文档 158 条引用 0 无效。站点 node scripts/build-reading-digest.mjs → 3 省 / 11 年 / 201 译句 / 648 短语 / 1173 词 / 472 超纲（383.7KB），广东 3 年（2022/2025/2026）解析正确。playwright 390px 无横向溢出（sw=cw=390）、广东三卡顺序与计数正确、2025 卡原文含 Alen 与 World Happiness、搜索 happiness 命中 25 条、console 仅 favicon 404；npx tsc --noEmit exit 0。"
     }
   ]
 }
