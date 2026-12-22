@@ -15,7 +15,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SRC_DIR = path.join(ROOT, '真题短语提炼');
 const OUT = path.join(ROOT, 'public', 'tools', 'phrase-digest.html');
 
-const YEAR_HEAD = /^#\s+(\d+\.\d+)\s+(\d{4})\s*年\s*·\s*(.+?)（\s*(\d+\s*[–—-]\s*\d+)\s*）\s*$/;
+const YEAR_HEAD = /^#\s+(\d+\.\d+)\s+(\d{4}\s*年|未标注年份)\s*·\s*(.+?)（\s*(\d+\s*[–—-]\s*\d+)\s*）\s*$/;
 const SUB_HEAD = /^##\s+(\d+\.\d+)\.(\d)\s*(.*)$/;
 
 const norm = (s) => s.replace(/\u00a0/g, ' ').trim();
