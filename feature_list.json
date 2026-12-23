@@ -624,6 +624,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-22：用户明确指定「2025广东阅读提炼」，只做这一年。题库 docx（广东专插本）段 933–1325 只给定位句；三篇全文取自 2025 广东专升本英语真题公开回忆版（库课网校 2025 阅读真题、夜雨聆风、微信公众号考生回忆版），题库 1–15 题定位句与依据句逐条吻合（Pet psychologists / Dog Trainers 15-30 dollars / Alen 四段 / World Happiness Report 2024 / Tanzania 200 人 / Kuba Krys 等细节一致）；公开回忆版主角名有 Alen 与 Tim 两种写法，按题库收录 Alen。答案串 CBBAC/CBBCC/CACDB 与公开回忆版一致。编号：广东 1.1=2022 不变，新增 1.2=2025，原 1.2=2026 顺延为 1.3（标题/小节号已改，2026 节内「阅读广东 1.1.4」引用指向 2022 不受影响，且无「阅读广东 1.2.x」引用）；其它文档未引用阅读广东。产出：19 译句 / 77 短语 / 161 词 / 72 超纲。生成沿用模块化脚本：词表释义/序号程序化从 4449 词表取，初检 52 词未收移超纲（其中 7 词已在超纲表未重复），复检发现 well-being 其实在词表（#1767）已移回大纲内词；最终 161 词条序号+释义 0 问题、超纲 0 整词误判；全文档 158 条引用 0 无效。站点 node scripts/build-reading-digest.mjs → 3 省 / 11 年 / 201 译句 / 648 短语 / 1173 词 / 472 超纲（383.7KB），广东 3 年（2022/2025/2026）解析正确。playwright 390px 无横向溢出（sw=cw=390）、广东三卡顺序与计数正确、2025 卡原文含 Alen 与 World Happiness、搜索 happiness 命中 25 条、console 仅 favicon 404；npx tsc --noEmit exit 0。"
+    },
+    {
+      "id": "feat-069",
+      "name": "真题阅读提炼：广东 2024 阅读（1–15，三篇）",
+      "description": "在 真题阅读提炼/广东.md 中插入 2024 年阅读理解（1–15，三篇：亲子农场一日游 / 把森林搬上天花板 / 淡水资源短缺）为 1.2 节，原 2025 节 1.2→1.3、2026 节 1.3→1.4 顺延并同步文内引用；重新生成 public/tools/reading-digest.html。",
+      "dependencies": [
+        "feat-068"
+      ],
+      "status": "done",
+      "evidence": "2026-12-23：用户明确指定「2024年广东阅读提炼」，只做这一年。题库 docx（广东专插本）段 1840–2231 只给定位句；三篇全文取自公开来源：P1 亲子农场（Organic EcoPark/Go Green Farm/Sunrise Village/Butterfly Valley/Holiday Farm）与 P2 Hayden 教室取自 2024 广东专升本英语真题公开回忆版（微信考生回忆版、人人文库/原创力文档完整版真题），题库 1–10 题依据句逐条吻合（bouncy castle / pet-friendly / make a reservation / concentration span / printed onto the ceilings / class attendance 等）；P3 淡水篇全文取自百度教育同源阅读题（76–80 题），题库 11–15 题依据句逐句吻合（only 3% is fresh / leading cause of blindness / three-quarters of the world’s surface / children have to get water 等）。第 11 题题库答案 C（依据句即公开版 B 项内容，选项顺序不同），以题库为准。答案串 BADCB/CDBAD/CBDAC 与公开回忆版一致（第 11 题顺序例外按题库）。编号：1.1=2022 不变，新增 1.2=2024，原 2025（1.2→1.3）、2026（1.3→1.4）顺延；2025 节内 6+1 条指向 2026 的「阅读广东 1.3.x」引用同步改为 1.4.x。产出：18 译句 / 69 短语 / 96 词 / 36 超纲。生成沿用模块化脚本：词表释义/序号程序化从 4449 词表取，初检 13 词未收移超纲，复检发现 frequently/typically 其实在词表已移回大纲内词（94→96 词）；最终 96 词条 0 问题、超纲 0 误判；全文档 212 条引用 0 无效。站点 node scripts/build-reading-digest.mjs → 3 省 / 12 年 / 219 译句 / 717 短语 / 1269 词 / 508 超纲（414.1KB），广东 4 年（2022/2024/2025/2026）解析正确。playwright 390px 无横向溢出、广东四卡顺序与计数正确、2024 卡原文含 Hayden 与 fresh、搜索 Hayden 命中 5 条、console 仅 favicon 404；npx tsc --noEmit exit 0。"
     }
   ]
 }
