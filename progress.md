@@ -2,8 +2,17 @@
 
 ## 当前状态
 
-**最后更新：** 2026-12-11
-**当前功能：** feat-038 真题短语提炼分省站点（3.9，已完成）
+**最后更新：** 2026-12-23
+**当前功能：** feat-070 作文模块（课堂作文模板文档站，已完成）
+
+## 2026-12-23 作文模块：课堂作文模板文档站（feat-070）
+
+- **用户需求**：基于 `article/作文/` 新增「作文」模块，按文档类网站展示（分类目录 + 正文阅读区）；只提取 docx 已有文字、按原分类/标题层级/文件结构分门别类，不添加/改写/摘要/补全/编造；放导航末尾替换原数据页入口，数据页保留并在首页加按钮进入；响应式适配移动端。用户中途明确「只访问 docx，不要访问 PDF」
+- **内容提取**：`scripts/extract-writing-docx.py`（python-docx 只读）解析 16 份 docx → `public/data/writing.json`（595.8KB）+ `public/writing/img/` 4 张内联正文插图。逐段保真校验：1716 个非空段 / 93240 字与原文完全一致。标题层级取自文档自身强调（首段居中大字→h1；整段加粗段按本文档字号排名→h2–h6）；保留加粗/下划线/斜体/字色（色相映射主题色，夜间提亮）、对齐、首行缩进、Word 编号列表、段内制表符。分类名全部来自原文件夹（应用文/书信/8 信+演讲稿+通知、议论文 6 类），无发明。微小批注残迹图（1–3px）与浮动装饰碎片跳过
+- **管线**：`scripts/build-writing.mjs` 接入 `npm run content`（缺 Python 时沿用现有产物并提示，不阻断 CI）；`build-content.mjs` SKIP_DIRS 加「作文」避免污染文章管线
+- **前端**：router 加 `#/writing/:docId`；`src/lib/writing.ts` 加载器 + types；`WritingPage.tsx` 桌面左目录+右正文（面包屑/上一篇下一篇/全文搜索），移动端目录按钮+底部抽屉（Escape 关闭、锁滚动）；Header/MobileTabBar 末尾「作文」替换「学习数据/数据」；HomePage 加作文横幅 + 学习数据横幅（StatsPage 保留）
+- **证据**：`npx tsc --noEmit` exit 0；`npm run build` exit 0（导出 2/2）；playwright 桌面 1280px / 移动 390px 均无横向溢出、目录 16 篇齐全、切换/搜索/翻页正常、4 图全部加载、夜间可读、控制台 0 报错；首页两横幅分别直达 #/writing 与 #/stats
+- **本次改动文件**：`scripts/extract-writing-docx.py`（新增）、`scripts/build-writing.mjs`（新增）、`src/lib/writing.ts`（新增）、`src/components/pages/WritingPage.tsx`（新增）、`public/data/writing.json`（新增）、`public/writing/img/`（新增）、`article/作文/`（用户提供的源）、`src/lib/router.ts`、`src/lib/types.ts`、`src/components/AppShell.tsx`、`src/components/Header.tsx`、`src/components/MobileTabBar.tsx`、`src/components/pages/HomePage.tsx`、`app/pages.css`、`scripts/build-content.mjs`、`package.json`、`AGENTS.md`、`feature_list.json`、`progress.md`
 
 ## 2026-12-10 全站回到顶部按钮（feat-034）
 

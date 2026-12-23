@@ -4,6 +4,7 @@ import type { ComponentType } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
   BookOpen,
   Brain,
   Briefcase,
@@ -17,6 +18,7 @@ import {
   HeartPulse,
   Landmark,
   Leaf,
+  NotebookPen,
   Plane,
   Users,
 } from 'lucide-react';
@@ -185,6 +187,28 @@ export default function HomePage() {
         </div>
         <a className="btn primary" href={hrefFor('/recite/nonfinite')}>
           去闯关 <ArrowRight size={15} />
+        </a>
+      </section>
+
+      <section className="cloze-banner writing-banner" aria-label="新增作文模板">
+        <div>
+          <span className="eyebrow">New · Writing templates</span>
+          <h2>作文模板上线：老师课堂讲义原样收录</h2>
+          <p>应用文（书信 / 演讲稿 / 通知）与议论文六大类，共 16 份模板。按原文档结构分门别类，正文未做增删改写。</p>
+        </div>
+        <a className="btn primary" href={hrefFor('/writing')}>
+          <NotebookPen size={15} /> 进入作文模板 <ArrowRight size={15} />
+        </a>
+      </section>
+
+      <section className="cloze-banner stats-banner" aria-label="学习数据入口">
+        <div>
+          <span className="eyebrow">Learning stats</span>
+          <h2>学习数据：看看这段时间的积累</h2>
+          <p>阅读时长、完成篇目、答题正确率、连续天数与近 14 天学习柱状图，都在这里。</p>
+        </div>
+        <a className="btn" href={hrefFor('/stats')}>
+          <BarChart3 size={15} /> 查看学习数据 <ArrowRight size={15} />
         </a>
       </section>
 

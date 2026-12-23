@@ -1,6 +1,6 @@
 'use client';
 
-import { BarChart3, BookOpen, GraduationCap, Home, Library, PenLine, Sparkles } from 'lucide-react';
+import { BookOpen, GraduationCap, Home, Library, NotebookPen, PenLine, Sparkles } from 'lucide-react';
 import { hrefFor } from '@/lib/router';
 
 const ITEMS = [
@@ -10,7 +10,7 @@ const ITEMS = [
   { key: 'practice', label: '单选', href: '/practice', icon: GraduationCap },
   { key: 'recite', label: '背诵', href: '/recite', icon: Sparkles },
   { key: 'grammar', label: '语法', href: '/grammar', icon: BookOpen },
-  { key: 'stats', label: '数据', href: '/stats', icon: BarChart3 },
+  { key: 'writing', label: '作文', href: '/writing', icon: NotebookPen },
 ];
 
 export default function MobileTabBar({ routeName }: { routeName: string }) {

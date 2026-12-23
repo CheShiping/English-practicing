@@ -250,3 +250,52 @@ export interface DictEntry {
   g?: string;
   f?: number;
 }
+
+// ---------- 作文模块（老师课堂作文模板，docx 原样提取） ----------
+
+/** 段内文字片段：t 原文；b 加粗 / i 斜体 / u 下划线 / c 字色（hex，渲染端映射主题色） */
+export interface WritingRun {
+  t: string;
+  b?: 1;
+  i?: 1;
+  u?: 1;
+  c?: string;
+}
+
+export interface WritingImage {
+  src: string;
+  w: number;
+  h: number;
+}
+
+/** 一个段落块。tag 为原文档强调方式映射出的标题层级（h1–h6）或 p。 */
+export interface WritingBlock {
+  tag: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p';
+  runs: WritingRun[];
+  images: WritingImage[];
+  align?: 'center' | 'right' | 'both';
+  indent?: 1;
+  num?: string;
+}
+
+export interface WritingDoc {
+  id: string;
+  title: string;
+  /** 源文件相对路径（article/作文 下），仅作溯源展示 */
+  file: string;
+  blocks: WritingBlock[];
+}
+
+/** 分类树节点：name 为原文件夹名，不发明分类名 */
+export interface WritingTreeNode {
+  name: string;
+  children: WritingTreeNode[];
+  docs: WritingDoc[];
+}
+
+export interface WritingData {
+  generatedAt: string;
+  source: string;
+  docs: WritingDoc[];
+  tree: WritingTreeNode[];
+}

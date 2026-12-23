@@ -10,6 +10,7 @@ export type Route =
   | { name: 'recite'; view?: 'book' | 'revenge' | 'nonfinite' | 'exam' }
   | { name: 'cloze'; id?: string }
   | { name: 'grammar' }
+  | { name: 'writing'; docId?: string }
   | { name: 'vocab' }
   | { name: 'stats' }
   | { name: 'import' }
@@ -49,6 +50,8 @@ export function parseRoute(hash: string): Route {
       return { name: 'cloze', id: rest[0] };
     case 'grammar':
       return { name: 'grammar' };
+    case 'writing':
+      return { name: 'writing', docId: rest[0] };
     case 'vocab':
       return { name: 'vocab' };
     case 'stats':

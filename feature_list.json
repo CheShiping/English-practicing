@@ -634,6 +634,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-23：用户明确指定「2024年广东阅读提炼」，只做这一年。题库 docx（广东专插本）段 1840–2231 只给定位句；三篇全文取自公开来源：P1 亲子农场（Organic EcoPark/Go Green Farm/Sunrise Village/Butterfly Valley/Holiday Farm）与 P2 Hayden 教室取自 2024 广东专升本英语真题公开回忆版（微信考生回忆版、人人文库/原创力文档完整版真题），题库 1–10 题依据句逐条吻合（bouncy castle / pet-friendly / make a reservation / concentration span / printed onto the ceilings / class attendance 等）；P3 淡水篇全文取自百度教育同源阅读题（76–80 题），题库 11–15 题依据句逐句吻合（only 3% is fresh / leading cause of blindness / three-quarters of the world’s surface / children have to get water 等）。第 11 题题库答案 C（依据句即公开版 B 项内容，选项顺序不同），以题库为准。答案串 BADCB/CDBAD/CBDAC 与公开回忆版一致（第 11 题顺序例外按题库）。编号：1.1=2022 不变，新增 1.2=2024，原 2025（1.2→1.3）、2026（1.3→1.4）顺延；2025 节内 6+1 条指向 2026 的「阅读广东 1.3.x」引用同步改为 1.4.x。产出：18 译句 / 69 短语 / 96 词 / 36 超纲。生成沿用模块化脚本：词表释义/序号程序化从 4449 词表取，初检 13 词未收移超纲，复检发现 frequently/typically 其实在词表已移回大纲内词（94→96 词）；最终 96 词条 0 问题、超纲 0 误判；全文档 212 条引用 0 无效。站点 node scripts/build-reading-digest.mjs → 3 省 / 12 年 / 219 译句 / 717 短语 / 1269 词 / 508 超纲（414.1KB），广东 4 年（2022/2024/2025/2026）解析正确。playwright 390px 无横向溢出、广东四卡顺序与计数正确、2024 卡原文含 Hayden 与 fresh、搜索 Hayden 命中 5 条、console 仅 favicon 404；npx tsc --noEmit exit 0。"
+    },
+    {
+      "id": "feat-070",
+      "name": "作文模块：课堂作文模板文档站（只读 docx 原样收录）",
+      "description": "基于 article/作文/ 的 16 份 docx 新增「作文」模块：分类目录（原文件夹结构：应用文/书信/8 种信 + 演讲稿 + 通知，议论文 6 类）+ 正文阅读区，只提取已有文字、不增删改写摘要编造；导航末尾替换原「学习数据」入口，学习数据页保留并在首页加按钮进入；响应式适配移动端（目录收进底部抽屉）。",
+      "dependencies": [
+        "feat-069"
+      ],
+      "status": "done",
+      "evidence": "2026-12-23：用户明确「只访问 docx，不访问 PDF」。新增 scripts/extract-writing-docx.py（python-docx 只读解析 16 份 docx，逐段保真校验：1716 个非空段 / 93240 字与原文逐段一致，0 不一致）→ public/data/writing.json（595.8KB）+ public/writing/img/ 4 张内联正文插图（图片图表类的饼图/柱状图/漫画/题目截图；1–3px 批注残迹与浮动装饰碎片跳过）。标题层级取自文档自身强调：首段居中大字→h1，整段加粗段按本文档字号排名→h2–h6；保留加粗/下划线/斜体/字色（色相映射主题色，夜间自动提亮：红69/蓝36/紫15/绿2/橙1 处）、对齐、首行缩进、Word 编号列表（邀请信 24 条 •、观点选择型 (1)(2)(3)）与段内制表符（pre-wrap+tab-size，申请信优点双栏对齐保留）。分类名全部来自原文件夹（19 个树节点），无发明。scripts/build-writing.mjs 接入 npm run content（缺 Python 时沿用现有产物并提示，不阻断 CI）；build-content.mjs SKIP_DIRS 加「作文」。前端：router 加 writing 路由（#/writing/:docId）、types.ts 加 Writing* 类型、src/lib/writing.ts 加载器、WritingPage.tsx（桌面左目录+右正文、面包屑、上一篇/下一篇、全文搜索；移动端目录按钮+底部抽屉、Escape 关闭、锁滚动）；Header/MobileTabBar 末尾「作文」替换「学习数据/数据」；HomePage 加作文横幅与学习数据横幅（原数据页保留）。验证：npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；playwright 实测桌面 1280px 与移动 390px 均无横向溢出（sw=cw）、目录 16 篇齐全、切换/搜索/翻页正常、4 张插图全部加载、夜间正文可读、控制台 0 报错；首页两横幅分别直达 #/writing 与 #/stats。"
     }
   ]
 }

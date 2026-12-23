@@ -11,7 +11,7 @@ const NAV = [
   { key: 'practice', label: '单选练习', href: '/practice' },
   { key: 'recite', label: '背诵', href: '/recite' },
   { key: 'grammar', label: '语法', href: '/grammar' },
-  { key: 'stats', label: '学习数据', href: '/stats' },
+  { key: 'writing', label: '作文', href: '/writing' },
 ];
 
 const BRAND_MARK = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/brand/moread-owl.png`;

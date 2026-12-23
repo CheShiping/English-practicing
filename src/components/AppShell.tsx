@@ -15,6 +15,7 @@ import PracticePage from '@/components/pages/PracticePage';
 import RecitePage from '@/components/pages/RecitePage';
 import ClozePage from '@/components/pages/ClozePage';
 import GrammarPage from '@/components/pages/GrammarPage';
+import WritingPage from '@/components/pages/WritingPage';
 import VocabPage from '@/components/pages/VocabPage';
 import StatsPage from '@/components/pages/StatsPage';
 import ImportPage from '@/components/pages/ImportPage';
@@ -74,6 +75,7 @@ export default function AppShell() {
         {route.name === 'recite' && <RecitePage view={route.view} />}
         {route.name === 'cloze' && <ClozePage passageId={route.id} />}
         {route.name === 'grammar' && <GrammarPage />}
+        {route.name === 'writing' && <WritingPage docId={route.docId} />}
         {route.name === 'vocab' && <VocabPage />}
         {route.name === 'stats' && <StatsPage />}
         {route.name === 'import' && <ImportPage />}
