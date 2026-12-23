@@ -36,6 +36,33 @@ export function sortCategories(cats: string[]): string[] {
   });
 }
 
+// ---------- 问 AI（千问）----------
+// 只带题干与选项，不带答案、考点、解析；用户明确要求不要把其它内容提供给这个接口。
+
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+export const QIANWEN_ASK_URL = 'https://www.qianwen.com/';
+
+// 千问网页版用 ?pre= 预填输入框（不自动发送），学生确认后再发送
+export function buildAskAiPrompt(q: PracticeQuestion): string {
+  const options = q.options
+    .map((opt, i) => `${LETTERS[i]}. ${opt || '（选项缺失）'}`)
+    .join('\n');
+  return [
+    '我在准备专升本英语，请帮我分析这道单选题：先给出正确答案，再逐项说明每个选项为什么对或错。',
+    '',
+    '题干：',
+    q.stem,
+    '',
+    '选项：',
+    options,
+  ].join('\n');
+}
+
+export function askAiUrl(q: PracticeQuestion): string {
+  return `${QIANWEN_ASK_URL}?pre=${encodeURIComponent(buildAskAiPrompt(q))}`;
+}
+
 // ---------- 错题本 ----------
 
 export function getWrongBook(): Record<string, PracticeWrongEntry> {

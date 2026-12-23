@@ -16,6 +16,7 @@ import {
   RefreshCw,
   Shuffle,
   Send,
+  Sparkles,
   Trash2,
   XCircle,
 } from 'lucide-react';
@@ -32,6 +33,7 @@ import {
   addHistory,
   addWrong,
   answeredCount,
+  askAiUrl,
   buildPaper,
   clearAllPracticeResumes,
   clearMarkBook,
@@ -76,7 +78,13 @@ function QuestionSource({ q }: { q: PracticeQuestion }) {
 function QuestionExplanation({ q }: { q: PracticeQuestion }) {
   const hasStructured = Boolean(q.point || q.right || (q.excludes && q.excludes.length));
   if (!hasStructured) {
-    return q.explanation ? <p className="practice-explanation">{q.explanation}</p> : null;
+    // 无结构化解析时也保留「问 AI」入口
+    return (
+      <div className="practice-explanation practice-explanation-rich">
+        {q.explanation && <p className="practice-explanation">{q.explanation}</p>}
+        <AskAiButton q={q} />
+      </div>
+    );
   }
   return (
     <div className="practice-explanation practice-explanation-rich">
@@ -104,6 +112,25 @@ function QuestionExplanation({ q }: { q: PracticeQuestion }) {
           </span>
         </div>
       )}
+      <AskAiButton q={q} />
+    </div>
+  );
+}
+
+// 带着题去问千问：只传题干 + 选项，新标签页打开并预填到输入框
+function AskAiButton({ q }: { q: PracticeQuestion }) {
+  return (
+    <div className="pe-ask">
+      <a
+        className="pe-ask-btn"
+        href={askAiUrl(q)}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="带着这道题去问千问（只带题干和选项）"
+      >
+        <Sparkles size={14} />
+        问 AI
+      </a>
     </div>
   );
 }
