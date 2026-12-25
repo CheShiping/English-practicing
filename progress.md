@@ -871,3 +871,17 @@
 - 三篇：Green Village 社区健身设施 / 上海森林图书馆 / 把学校变得更像幼儿园。答案 DBCAD/BABAC/CCADB；第 6 题题库 B 与原文 ensuring minimum disturbance to nature 吻合，公开答案页给 C 与原文不符，按题库并在节首注明。
 - 编号：广东.md 新增 1.2=2023，原 2024/2025/2026 顺延 1.3/1.4/1.5，文档内部引用全量同步；产出 17 译句 / 65 短语 / 77 词 / 33 超纲。
 - 校验：全文档五节 455 词条 0 问题、超纲 0 误判、273 引用 0 无效；站点 3 省/13 年/442.5KB；playwright 390px 无溢出、广东五卡计数全对、2023 卡五块 0/17/65/77/33、搜索正常；tsc exit 0。
+
+## 2026-12-25 真题短语提炼：站内基础 30 篇完型（feat-073）
+
+- 用户明确要求「项目内网站上的基础30篇的完型提炼」，随后补充「不要原文了」——只做基础 bank 这 30 篇，且不附原文段落。
+- 新增：`真题短语提炼/基础完型.md`（标签「基础完型」，30 节 = b01–b30，一篇一节），只有 `1.x.2 短语` / `1.x.3 大纲内词` / `1.x.4 超纲词` 三段，无 `1.x.1 原文`。
+- 数据源：站内 `public/data/cloze.json` 基础 bank（30 篇 / 450 空，答案、逐空解析、evidence 齐全）+ `src/data/answers/cloze-basic-*.json`。10 空 / 15 空 / 20 空各 10 篇。b11（失眠）与公共英语 1.3 同源，互引自动标出。
+- 整理量：387 短语 / 1304 大纲内词 / 139 超纲。
+- 超纲判定用程序化分类器：规则屈折（复数/三单/过去式/分词/比较级）原形在表内 → 大纲内、词表行写原形；派生 / 复合 / 整词未收 → 超纲并注明原形序号。
+- 人工修正 20 项自动误判：`hated→hate`、`leaves→leave`(b30)、`lives→live`(b25)、施事名词 attacker/performer/sufferer/fighter/gardener、动名词名词化 teaching/shopping/advertising/manufacturing/fulfilling、`offence`/`prospective` 假派生、英美拼写 favourite/skeptical、exams 缩略。
+- 复核发现 28 个初判超纲的词其实在 4449 词表内（glow 3259、radiate 2747、poisonous 1318、span 713、alcohol 2314、elementary 2599、imitate 685、infrastructure 589、prejudice 293、commercialize 488、well-being 1767、supermarket 2280、sew 3896、opera 1988、jazz 3544、hollow 2237、enhance 929、folk 1227、impatience 2080、sweat 1745、rubbish 1860、smart 1382、bacteria 205、cognitive 1250、scream 709、loyal 1390、revolving→revolve 2387），全部移回大纲内并清掉失效的「未收」说明。
+- 站点脚本扩展：`build-phrase-digest.mjs` 的 YEAR_HEAD 由 `(\d{4}\s*年|未标注年份)` 改为通用标签匹配，使「基础 01」这类题库篇号节能进站点（原正则会把 30 节整节漏掉）。
+- 站点同步：8 省 / 71 节 / 1103 短语 / 2757 词 / 361 超纲（551.7KB），基础完型 30 节解析正确且 passage 为空，其它七省年份标签未受影响。
+- 校验：1304 词条序号+释义 0 问题、139 超纲 0 整词误判、1576 条互引 0 无效、0 前向自引。
+- 验证：tsc / build 通过；out 与 public md5 一致（20f72d58…）；playwright 390px 实测 30 卡齐全、第一卡仅两个小节块（无原文）、搜索 pay attention to 命中 4 条、0 横向溢出、0 报错。

@@ -664,6 +664,16 @@
       ],
       "status": "done",
       "evidence": "2026-12-25：用户明确只指定「2023广东提炼」，只做这一年。题库 docx 段 2743–3133 只给题目+定位句；三篇全文取自 2023 广东普通专升本英语真题公开回忆版（求学考场 5iqiuxue.cn、高顿专升本、百度文库），题库 15 题依据句逐条吻合。三篇：Green Village 社区健身设施 / 上海森林图书馆 / 把学校变得更像幼儿园。第 6 题题库答案 B（making the least change to nature）对应原文 ensuring minimum disturbance to nature，高顿等公开答案页给 C（reducing disturbance to readers）与原文不符，按题库收录并在节首说明。答案 DBCAD/BABAC/CCADB。编号：广东.md 原 1.1=2022、1.2=2024、1.3=2025、1.4=2026，2023 按年份递增插入为 1.2，原 2024/2025/2026 顺延 1.3/1.4/1.5，文档内部引用全量同步（占位符法避免二次替换）。产出：17 译句 / 65 短语 / 77 词 / 33 超纲；模块化脚本自动从 4449 词表取释义与序号，16 个未收词移入超纲表并注明原形词序号。校验：全文档五节 455 词条序号+释义 0 问题、超纲 0 误判、273 条引用 0 无效；站点同步生成 3 省/13 年/236 译句/782 短语/1346 词/541 超纲（442.5KB）；playwright 390px 无横向溢出、广东五卡计数全对、2023 卡含三篇原文且五块计数 0/17/65/77/33、搜索 Osmanthus 命中 4 条、console 仅 favicon 404；npx tsc --noEmit exit 0。"
+    },
+    {
+      "id": "feat-073",
+      "name": "真题短语提炼：站内基础 30 篇完型（b01–b30）",
+      "description": "新建 真题短语提炼/基础完型.md（标签「基础完型」），收录站内完型题库基础 bank 全部 30 篇（b01–b30，10/15/20 空各 10 篇）的重难点短语与词汇，一篇一节；按用户要求不附原文段落，只有 1.x.2 短语 / 1.x.3 大纲内词 / 1.x.4 超纲词三段。同步扩展 build-phrase-digest.mjs 的 YEAR_HEAD 支持「基础 01」这类题库篇号标签，并重新生成 public/tools/phrase-digest.html。",
+      "dependencies": [
+        "feat-067"
+      ],
+      "status": "done",
+      "evidence": "2026-12-25：用户要求「项目内网站上的基础30篇的完型提炼」，随后明确「不要原文了」。数据源为站内 public/data/cloze.json 基础 bank（30 篇，450 空，答案/逐空解析/evidence 齐全）与 src/data/answers/cloze-basic-*.json。整理量 387 短语 / 1304 大纲内词 / 139 超纲。超纲判定用程序化分类器（规则屈折→原形入大纲内；派生/复合/整词未收→超纲并注明原形序号），人工修正 20 项自动误判（hated→hate、leaves→leave、lives→live、施事名词 attacker/performer/sufferer/fighter/gardener、动名词名词化 teaching/shopping/advertising/manufacturing、offence/prospective 假派生、英美拼写 favourite/skeptical、exams 缩略等）；复核发现 28 个初判超纲的词其实在 4449 词表内（glow 3259、radiate 2747、poisonous 1318、span 713、alcohol 2314、elementary 2599、imitate 685、infrastructure 589、prejudice 293、commercialize 488、well-being 1767、supermarket 2280、sew 3896、opera 1988、jazz 3544、hollow 2237、enhance 929、folk 1227、impatience 2080、sweat 1745、rubbish 1860、smart 1382、bacteria 205、cognitive 1250、scream 709、loyal 1390、revolving→revolve 2387），全部移回大纲内表并清掉失效的「未收」说明。校验：1304 词条序号+释义 0 问题、139 超纲 0 整词误判、1576 条互引 0 无效、0 前向自引。站点：build-phrase-digest.mjs YEAR_HEAD 由 (\\d{4}\\s*年|未标注年份) 改为通用标签匹配，8 省 / 71 节 / 1103 短语 / 2757 词 / 361 超纲（551.7KB），基础完型 30 节全部解析正确且 passage 为空（无原文块），其它七省年份标签未受影响。npx tsc --noEmit exit 0；npm run build exit 0（导出 2/2）；out 与 public md5 一致（20f72d58…）；playwright 390px 实测 30 卡齐全、第一卡仅两个小节块（无原文）、搜索 pay attention to 命中 4 条、0 横向溢出、0 报错。"
     }
   ]
 }

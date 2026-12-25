@@ -15,7 +15,9 @@ const ROOT = path.resolve(__dirname, '..');
 const SRC_DIR = path.join(ROOT, '真题短语提炼');
 const OUT = path.join(ROOT, 'public', 'tools', 'phrase-digest.html');
 
-const YEAR_HEAD = /^#\s+(\d+\.\d+)\s+(\d{4}\s*年|未标注年份)\s*·\s*(.+?)（\s*(\d+\s*[–—-]\s*\d+)\s*）\s*$/;
+// 节标题：# 1.x <标签> · <题型>（题号）。标签可以是四位年份、「未标注年份」，
+// 也可以是题库篇号（如「基础 01」），统一用非贪婪匹配，避免整节被漏掉。
+const YEAR_HEAD = /^#\s+(\d+\.\d+)\s+(.+?)\s*·\s*(.+?)（\s*(\d+\s*[–—-]\s*\d+)\s*）\s*$/;
 const SUB_HEAD = /^##\s+(\d+\.\d+)\.(\d)\s*(.*)$/;
 
 const norm = (s) => s.replace(/\u00a0/g, ' ').trim();
